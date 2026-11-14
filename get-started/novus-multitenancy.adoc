@@ -1,0 +1,81 @@
+---
+sidebar: sidebar
+permalink: get-started/novus-multitenancy.html
+keywords: novus tenant, novus multitenancy, multitenancy
+summary: "A tenant is a distinct customer, organization, or internal team that is authorized to use Novus. You can configure a Novus deployment to support a single tenant or multiple tenants. Multitenancy is useful for cloud providers and large customers that need to efficiently host different groups in one physical environment. All the tenants are isolated at several levels, providing strong security and resource separation."
+---
+
+= Learn about Novus storage system multitenancy
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+A tenant is a distinct customer, organization, or internal team that is authorized to use Novus. You can configure a Novus deployment to support a single tenant or multiple tenants. Multitenancy is useful for cloud providers and large customers that need to efficiently host different groups in one physical environment. All the tenants are isolated at several levels, providing strong security and resource separation.
+
+== Tenant deployment models
+
+There are two primary tenant deployment models available depending on your business needs. These models can be evaluated by considering which resources are dedicated or shared, how tenant boundaries are enforced, how capacity is allocated and monitored, and which failures can affect other tenants. A key distinction with multitenancy is that the tenants share physical hosts without sharing metadata services or the distributed metadata stores.
+
+[NOTE]
+Each tenant is identified with a unique identifier. The tenant ID is used to enforce isolation and manage resources within a Novus deployment.
+
+=== Single-tenant deployments
+
+With the single-tenant model, the tenant uses one distributed metadata store and one set of metadata services (MDS). This is the simplest way to deploy Novus. The MDS handles metadata operations and the metadata store holds the tenant's metadata catalogue. Every service and the whole catalogue serve a single tenant, so there are no isolated tenant stacks to deploy, size, or balance against each other. This baseline describes how to configure the MDS and the metadata store.
+
+The minimum required configuration has three hosts, three data nodes, and three MDS services, with three physical failure domains. Each domain runs one metadata store data node and one MDS service. The metadata store keeps three copies of each fragment in a single node group and its management service runs on one of the three hosts alongside the other services. A failure domain can be a bare-metal server or a virtual machine on its own physical server; three virtual machines on one physical server do not provide this separation. This configuration tolerates the loss of one host and keeps two metadata store replicas and two MDS services available.
+
+=== Multitenant deployments
+
+With the Novus multitenant deployment model, several tenants share a fleet of at least three dedicated bare-metal MDS hosts. Each tenant is allocated its own software stack on every host. That stack includes a metadata service, a gateway to the metadata store, and one data node of the tenant's own distributed metadata store. Each tenant's metadata store spans all three hosts; no gateway or database process is shared between tenants. This is process-native multitenancy which does not place each tenant in a dedicated virtual machine.
+
+Network separation begins with a dedicated Linux network namespace and VLAN for each tenant stack. The network fabric maps each VLAN to its own forwarding domain (VNI and VRF). Tenants can therefore use overlapping IP subnets and reuse metadata store node addresses and ports without conflict. Each tenant has a stable BGP service virtual IP address (VIP). A replica advertises that address only when its metadata service, gateway, and metadata store path are all ready. Two tenants can use the same virtual IP address only if they use different NFS ports. Once the MDS returns a file layout, bulk data moves directly between the client and the tenant's ONTAP data-server interfaces. It does not pass through the MDS.
+
+Sharing hosts requires careful capacity planning and an understanding of shared failure risk. Each tenant needs enough CPU and memory for its metadata service, gateway, and data node, and placement must preserve those minimums alongside host overhead. A failure or catalogue operation in one tenant's processes is generally confined to that tenant. A host failure, however, removes one MDS replica and one data node from every tenant on that host. The tenant stacks share a host kernel, so this isolation is not as strong as a virtual-machine security boundary.
+
+== Benefit of using multitenancy
+
+Novus multitenancy enables a provider to serve multiple customers on shared infrastructure while maintaining separate tenant services, networks, metadata stores, and storage resources. There are several benefits when using multitenancy.
+
+Efficient use of infrastructure::
+Multiple tenants can share the same physical MDS hosts rather than requiring a separate host fleet for every customer. This can reduce underused capacity and cost while improving overall infrastructure efficiency.
+
+Independent metadata and network boundaries::
+Each tenant’s metadata store uses separate encrypted volumes and keys, rather than sharing a database or metadata-encryption domain with other tenants. This allows metadata protection and key-replacement operations to be managed within the associated tenant’s scope.
+
+Tenant-scoped maintenance and recovery::
+Separate metadata stores allow backup, restore, and catalogue-management operations to target an individual tenant. Tenant-specific service failures and maintenance can therefore have a narrower impact than operations on a database shared across customers, although physical-host failures remain cross-tenant events.
+
+Resource allocation aligned to customer needs::
+Providers can size metadata processing and catalogue memory for each tenant and apply CPU, memory, and task limits to its MDS and database processes. These controls help manage competing workloads on shared hosts; data-volume throughput and IOPS controls are handled separately through ONTAP QoS.
+
+== Enforcing multitenancy through isolation
+
+Novus implements multitenancy through resource isolation. Each tenant runs in its own separate environment with defined boundaries to keep each tenant's resources and operations isolated from others, even though the tenants might share the same underlying hosts.
+
+[options="header",cols="1,5"]
+|===
+| Layer | Isolation mechanism
+
+| Network
+| Each tenant gets its own VLAN, which the switch maps to a dedicated VNI and VRF, and its own stable BGP service virtual IP address. A replica advertises that address only when its metadata service, gateway, and distributed metadata store path are ready. On the data-server side, each tenant also has its own ONTAP IPspace, VLAN, and data LIFs, so tenants can use overlapping prefixes and repeated addresses without conflict. After the MDS returns a layout, clients read and write directly to the data LIFs on the same tenant network, so the MDS is not in the bulk data path.
+
+| Metadata
+| Each tenant has its own pNFS v4.2 endpoint and distributed metadata store; they run together in a dedicated Linux network namespace and the host's root namespace holds only management and storage plumbing. Each tenant stack runs under its own service identity and the metadata service reaches its gateway over a per-tenant local socket that the gateway verifies against that identity.
+
+| Data
+| Each tenant has its own dedicated ONTAP SVM, with its own IPspace, VLAN, LIFs, export policy, and volume, so no tenant's data is stored in or served from another tenant's objects. During setup, the MDS mounts each data server over NFSv3, so the export policy must allow NFSv3 from the MDS heads' tenant addresses. Each namespace uses a fresh, empty volume, which the MDS tests with a trial mount and write.
+
+| Encryption
+| Tenant data is encrypted with self-encrypting drives and tenant-granular volume encryption under per-tenant keys. Drive and volume keys can be held in an external key manager over KMIP. Each host also holds one LUKS2 (dm-crypt, AES-XTS) logical volume per tenant for that tenant's distributed metadata store data. Each volume has its own random key, unlocked by TPM 2.0 or a root-disk keyfile, and the MDS starts only after the volume is unlocked and mounted.
+
+| Identity
+| Each tenant can use its own identity provider, for example one based on OIDC. This keeps authentication separate for each tenant, so one tenant's users and credentials are not shared with or managed through another tenant's.
+
+|===
+
+== Illustration of a Novus multitenant deployment
+
+The following figure illustrates a typical Novus multitenant deployment. Three tenants are logically separated while sharing the same physical infrastructure.
+
+image:novus-multitenancy.png[Novus multitenancy]
