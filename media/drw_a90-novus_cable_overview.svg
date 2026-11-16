@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Arial, Helvetica, sans-serif">
+  <title>AFF A90 for NetApp Novus cabling overview</title>
+  <desc>Schematic of one AFF A90 for NetApp Novus HA pair. Controller A and controller B connect directly for HA (slot 1) and cluster (slot 2). Slot 8 connects to front-end switch A and slot 11 connects to front-end switch B. Management ports connect to the management network.</desc>
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <!-- Front-end switches -->
+  <rect x="330" y="30" width="150" height="60" rx="6" fill="#e8eef7" stroke="#1f3b73" stroke-width="2"/>
+  <text x="405" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f3b73">Front-end</text>
+  <text x="405" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f3b73">switch A</text>
+  <rect x="520" y="30" width="150" height="60" rx="6" fill="#e8eef7" stroke="#1f3b73" stroke-width="2"/>
+  <text x="595" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f3b73">Front-end</text>
+  <text x="595" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f3b73">switch B</text>
+
+  <!-- Front-end links: switch A (orange), switch B (purple) -->
+  <line x1="110" y1="220" x2="380" y2="90" stroke="#d9730d" stroke-width="4"/>
+  <line x1="760" y1="220" x2="430" y2="90" stroke="#d9730d" stroke-width="4"/>
+  <line x1="260" y1="220" x2="570" y2="90" stroke="#7b3fa0" stroke-width="4"/>
+  <line x1="910" y1="220" x2="620" y2="90" stroke="#7b3fa0" stroke-width="4"/>
+  <text x="140" y="140" font-size="13" fill="#d9730d" font-weight="bold">400GbE</text>
+  <text x="780" y="140" font-size="13" fill="#d9730d" font-weight="bold">400GbE</text>
+  <text x="395" y="170" font-size="13" fill="#7b3fa0" font-weight="bold">400GbE</text>
+  <text x="520" y="170" font-size="13" fill="#7b3fa0" font-weight="bold">400GbE</text>
+
+  <!-- Controller A -->
+  <rect x="40" y="220" width="320" height="230" rx="8" fill="#f4f4f4" stroke="#333333" stroke-width="2"/>
+  <text x="200" y="245" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">Controller A</text>
+  <!-- Controller B -->
+  <rect x="640" y="220" width="320" height="230" rx="8" fill="#f4f4f4" stroke="#333333" stroke-width="2"/>
+  <text x="800" y="245" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">Controller B</text>
+
+  <!-- Front-end ports controller A (top edge) -->
+  <rect x="95" y="212" width="30" height="16" fill="#d9730d" stroke="#333333"/>
+  <text x="110" y="268" text-anchor="middle" font-size="12" fill="#222222">Slot 8</text>
+  <text x="110" y="283" text-anchor="middle" font-size="12" fill="#222222">e8a</text>
+  <rect x="245" y="212" width="30" height="16" fill="#7b3fa0" stroke="#333333"/>
+  <text x="260" y="268" text-anchor="middle" font-size="12" fill="#222222">Slot 11</text>
+  <text x="260" y="283" text-anchor="middle" font-size="12" fill="#222222">e11a</text>
+  <!-- Front-end ports controller B (top edge) -->
+  <rect x="745" y="212" width="30" height="16" fill="#d9730d" stroke="#333333"/>
+  <text x="760" y="268" text-anchor="middle" font-size="12" fill="#222222">Slot 8</text>
+  <text x="760" y="283" text-anchor="middle" font-size="12" fill="#222222">e8a</text>
+  <rect x="895" y="212" width="30" height="16" fill="#7b3fa0" stroke="#333333"/>
+  <text x="910" y="268" text-anchor="middle" font-size="12" fill="#222222">Slot 11</text>
+  <text x="910" y="283" text-anchor="middle" font-size="12" fill="#222222">e11a</text>
+
+  <!-- Direct HA links (slot 1) -->
+  <rect x="345" y="300" width="15" height="22" fill="#c0392b" stroke="#333333"/>
+  <rect x="640" y="300" width="15" height="22" fill="#c0392b" stroke="#333333"/>
+  <rect x="345" y="332" width="15" height="22" fill="#c0392b" stroke="#333333"/>
+  <rect x="640" y="332" width="15" height="22" fill="#c0392b" stroke="#333333"/>
+  <line x1="360" y1="311" x2="640" y2="311" stroke="#c0392b" stroke-width="4"/>
+  <line x1="360" y1="343" x2="640" y2="343" stroke="#c0392b" stroke-width="4"/>
+  <text x="500" y="303" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">HA: e1a to e1a, 400GbE</text>
+  <text x="500" y="335" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">HA: e1b to e1b, 400GbE</text>
+  <text x="335" y="318" text-anchor="end" font-size="12" fill="#222222">Slot 1</text>
+  <text x="665" y="318" font-size="12" fill="#222222">Slot 1</text>
+
+  <!-- Direct cluster links (slot 2) -->
+  <rect x="345" y="372" width="15" height="22" fill="#2e8b57" stroke="#333333"/>
+  <rect x="640" y="372" width="15" height="22" fill="#2e8b57" stroke="#333333"/>
+  <rect x="345" y="404" width="15" height="22" fill="#2e8b57" stroke="#333333"/>
+  <rect x="640" y="404" width="15" height="22" fill="#2e8b57" stroke="#333333"/>
+  <line x1="360" y1="383" x2="640" y2="383" stroke="#2e8b57" stroke-width="4"/>
+  <line x1="360" y1="415" x2="640" y2="415" stroke="#2e8b57" stroke-width="4"/>
+  <text x="500" y="375" text-anchor="middle" font-size="13" fill="#2e8b57" font-weight="bold">Cluster: e2a to e2a, 100GbE</text>
+  <text x="500" y="407" text-anchor="middle" font-size="13" fill="#2e8b57" font-weight="bold">Cluster: e2b to e2b, 100GbE</text>
+  <text x="335" y="390" text-anchor="end" font-size="12" fill="#222222">Slot 2</text>
+  <text x="665" y="390" font-size="12" fill="#222222">Slot 2</text>
+
+  <!-- Management ports -->
+  <rect x="185" y="442" width="30" height="16" fill="#555555" stroke="#333333"/>
+  <text x="200" y="437" text-anchor="middle" font-size="12" fill="#222222">Management (wrench)</text>
+  <rect x="785" y="442" width="30" height="16" fill="#555555" stroke="#333333"/>
+  <text x="800" y="437" text-anchor="middle" font-size="12" fill="#222222">Management (wrench)</text>
+
+  <!-- Management network -->
+  <rect x="330" y="540" width="340" height="50" rx="6" fill="#eeeeee" stroke="#555555" stroke-width="2"/>
+  <text x="500" y="570" text-anchor="middle" font-size="15" font-weight="bold" fill="#333333">Management network switch</text>
+  <line x1="200" y1="458" x2="360" y2="540" stroke="#555555" stroke-width="3"/>
+  <line x1="800" y1="458" x2="640" y2="540" stroke="#555555" stroke-width="3"/>
+  <text x="235" y="520" font-size="12" fill="#555555">1000BASE-T</text>
+  <text x="705" y="520" font-size="12" fill="#555555">1000BASE-T</text>
+
+  <!-- Legend -->
+  <text x="40" y="598" font-size="12" fill="#222222">HA and cluster links are direct (switchless). Front-end links go to two switches.</text>
+  <text x="40" y="616" font-size="12" fill="#222222">Slots 4/5 (NVRAM12) and 6/7 (NVRAM12-EX) have no external cables.</text>
+  <text x="40" y="634" font-size="11" fill="#777777">Schematic only. Port positions do not represent the physical rear panel.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Arial, Helvetica, sans-serif">
+  <title>AFF A90 for NetApp Novus front-end data cabling</title>
+  <desc>Schematic of front-end data cabling to two switches. Port e8a in slot 8 on each controller connects to front-end switch A. Port e11a in slot 11 on each controller connects to front-end switch B. All front-end links are 400GbE.</desc>
+  <rect width="900" height="420" fill="#ffffff"/>
+
+  <rect x="140" y="30" width="200" height="60" rx="6" fill="#e8eef7" stroke="#1f3b73" stroke-width="2"/>
+  <text x="240" y="66" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f3b73">Front-end switch A</text>
+  <rect x="560" y="30" width="200" height="60" rx="6" fill="#e8eef7" stroke="#1f3b73" stroke-width="2"/>
+  <text x="660" y="66" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f3b73">Front-end switch B</text>
+
+  <!-- Controller boxes -->
+  <rect x="40" y="250" width="360" height="120" rx="8" fill="#f4f4f4" stroke="#333333" stroke-width="2"/>
+  <text x="220" y="355" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">Controller A</text>
+  <rect x="500" y="250" width="360" height="120" rx="8" fill="#f4f4f4" stroke="#333333" stroke-width="2"/>
+  <text x="680" y="355" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">Controller B</text>
+
+  <!-- Ports -->
+  <rect x="105" y="242" width="40" height="16" fill="#d9730d" stroke="#333333"/>
+  <rect x="295" y="242" width="40" height="16" fill="#7b3fa0" stroke="#333333"/>
+  <rect x="565" y="242" width="40" height="16" fill="#d9730d" stroke="#333333"/>
+  <rect x="755" y="242" width="40" height="16" fill="#7b3fa0" stroke="#333333"/>
+  <text x="125" y="285" text-anchor="middle" font-size="13" fill="#222222">Slot 8</text>
+  <text x="125" y="302" text-anchor="middle" font-size="13" fill="#222222">e8a</text>
+  <text x="315" y="285" text-anchor="middle" font-size="13" fill="#222222">Slot 11</text>
+  <text x="315" y="302" text-anchor="middle" font-size="13" fill="#222222">e11a</text>
+  <text x="585" y="285" text-anchor="middle" font-size="13" fill="#222222">Slot 8</text>
+  <text x="585" y="302" text-anchor="middle" font-size="13" fill="#222222">e8a</text>
+  <text x="775" y="285" text-anchor="middle" font-size="13" fill="#222222">Slot 11</text>
+  <text x="775" y="302" text-anchor="middle" font-size="13" fill="#222222">e11a</text>
+
+  <!-- Links to switch A (orange) -->
+  <line x1="125" y1="242" x2="180" y2="90" stroke="#d9730d" stroke-width="4"/>
+  <line x1="585" y1="242" x2="290" y2="90" stroke="#d9730d" stroke-width="4"/>
+  <!-- Links to switch B (purple) -->
+  <line x1="315" y1="242" x2="610" y2="90" stroke="#7b3fa0" stroke-width="4"/>
+  <line x1="775" y1="242" x2="720" y2="90" stroke="#7b3fa0" stroke-width="4"/>
+
+  <text x="60" y="190" font-size="13" font-weight="bold" fill="#d9730d">400GbE to switch A</text>
+  <text x="640" y="190" font-size="13" font-weight="bold" fill="#7b3fa0">400GbE to switch B</text>
+  <text x="450" y="405" text-anchor="middle" font-size="11" fill="#777777">Schematic only. Port positions do not represent the physical rear panel or switch ports.</text>
+</svg>

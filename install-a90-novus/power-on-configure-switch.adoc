@@ -1,0 +1,35 @@
+---
+sidebar: sidebar
+permalink: install-a90-novus/power-on-configure-switch.html
+keywords: aff a90 for netapp novus, novus, front-end switches, switch, power on, configure switches, roce, pfc, ecn, mtu
+summary: Learn how to power on and configure the front-end switches for your AFF A90 for NetApp Novus storage system.
+---
+= Power on and configure the front-end switches for your AFF A90 for NetApp Novus storage system
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+After you cable your AFF A90 for NetApp Novus storage system, you need to power on and configure the two front-end switches. 
+
+Your network administrator typically completes the switch configuration. The NetApp Novus deployment does not configure your switches. Complete the switch configuration, VLANs, routes, ACLs, and BGP peers before you deploy NetApp Novus.
+
+.Steps
+. Plug the power cords for the switches into the power sources.
+. Power on each switch. 
+. Configure the switches to support the AFF A90 for NetApp Novus storage system.
++
+* Configure the controller-facing ports for 400GbE.
+* Configure RoCEv2, including Priority Flow Control (PFC) and Explicit Congestion Notification (ECN), consistently across the data fabric.
+* Configure the MTU to support the 9000-byte ONTAP data MTU, plus any encapsulation overhead.
+* Configure the site VLANs, routing, and ACLs.
+* Configure the eBGP peers and BFD settings for the Novus Data Director servers.
++
+For configuration instructions, see the documentation from your switch vendor.
+
+. Connect any inter-switch links that your network design requires.
+
+// Source: Novus RDMA fabric requirements (S21) and provider networking requirements (S22). Inter-switch link (ISL) requirements for the two front-end switches are not specified in the source files. Confirm with the switch team.
+
+.What's next?
+
+After configuring the front-end switches for your AFF A90 for NetApp Novus storage system, link:install-power-hardware.html[power on the AFF A90 for NetApp Novus storage system].

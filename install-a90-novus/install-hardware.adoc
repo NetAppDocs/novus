@@ -1,0 +1,48 @@
+---
+permalink: install-a90-novus/install-hardware.html
+sidebar: sidebar
+keywords: aff a90 for netapp novus, novus, install hardware, cabinet, rack
+summary: After you install the front-end switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform in a cabinet or rack.
+---
+= Install the AFF A90 for NetApp Novus hardware in a cabinet or rack
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+After you install the front-end switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform in a cabinet or rack.
+
+Skip this step if your cabinet is pre-populated.
+
+CAUTION: Always wear a grounded wrist strap connected to a verified ground point during installation and maintenance procedures. Failure to follow proper ESD precautions can cause permanent damage to controller nodes and network switches.
+
+.Before you begin
+
+* Make sure you have the instructions packaged with the rail kit.
+
+* Be aware of the safety concerns associated with the weight of the storage system.
+
+* Understand that the airflow through the storage system enters from the front where the bezel is installed and exhausts out the rear where the ports are located.
+
+* Make sure that the cabinet or rack is a standard 19-inch, four-post cabinet or rack. A two-post mounting option is not available.
+
+.Steps
+
+. Install the rail kit for your storage system, using the instructions included with the kit.
+
+. Install and secure your storage system in the cabinet or rack:
+
+.. Position the storage system onto the rails in the middle of the cabinet or rack, and then support the storage system from the bottom and slide it into place.
+
+.. Make sure that the guiding pins of the cabinet or rack are securely in the chassis guide slots.
+
+.. Secure the storage system to the cabinet or rack using the included mounting screws.
+
++
+. Attach the bezel to the front of the storage system.
++
+. Attach the cable management devices to the rear of the storage system.
++
+image::../media/drw_affa1k_install_cable_mgmt_ieops-1697.svg[Install cable management device]
+
+.What's next?
+After you’ve installed the hardware for your AFF A90 for NetApp Novus system, you link:a90-novus-cable-overview.html[review the supported cabling configuration for your AFF A90 for NetApp Novus storage system].

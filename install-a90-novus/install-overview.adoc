@@ -1,0 +1,47 @@
+---
+permalink: install-a90-novus/install-overview.html
+sidebar: sidebar
+keywords: aff a90 for netapp novus, novus, install, setup, workflow, deployment, install, deploy, installing, deploying
+summary: To install and configure your AFF A90 for NetApp Novus system, you review the hardware requirements, prepare your site, install the front-end switches, install and cable the hardware components, power on the system, and deploy NetApp Novus.
+---
+= Installation and setup workflow for AFF A90 for NetApp Novus storage systems
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+To install and configure your AFF A90 for NetApp Novus system, you review the hardware requirements, prepare your site, install the front-end switches, install and cable the hardware components, power on the system, and deploy NetApp Novus.
+
+NOTE: The November 2026 release supports two-node switchless HA and cluster connections only. HA and cluster traffic uses direct controller-to-controller cables, so no cluster or HA switches are required. Front-end data traffic is not switchless. You must connect each controller to two front-end switches.
+
+NetApp Professional Services delivers the initial deployment and bring-up of NetApp Novus systems.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png[One]link:install-requirements.html[Review installation requirements]
+[role="quick-margin-para"]
+Review the equipment and tools needed to install your storage system and review the lifting and safety precautions.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png[Two]link:install-prepare.html[Prepare to install the AFF A90 for NetApp Novus storage system]
+[role="quick-margin-para"]
+To prepare to install your system, you need to get the site ready, check the environmental and electrical requirements, and ensure there's enough rack space for the storage system, the front-end switches, and the Novus Data Director servers. Then, unpack the equipment, compare its contents to the packing slip, and register the hardware to access support benefits.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three]link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system]
+[role="quick-margin-para"]
+Install the two front-end switches in the cabinet or rack. The switches must support 400GbE and RoCEv2 and meet the switch requirements for NetApp Novus.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four]link:install-hardware.html[Install the hardware for the AFF A90 for NetApp Novus storage system]
+[role="quick-margin-para"]
+To install the hardware, install the rail kits for your storage system, and then install and secure your storage system in the cabinet or rack. Finally, attach cable management devices to the rear of the storage system for organized cable routing.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five]link:install-cable.html[Cable the controllers for the AFF A90 for NetApp Novus storage system]
+[role="quick-margin-para"]
+Review the link:a90-novus-cable-overview.html[supported configurations] and link:install-network-reqs.html[network requirements]. Then connect the controllers directly to each other for HA and cluster traffic, and connect the controllers to the two front-end switches and the management network.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png[Six]link:power-on-configure-switch.html[Power on and configure the front-end switches]
+[role="quick-margin-para"]
+Power on and configure the front-end switches to support RoCEv2 data traffic for your AFF A90 for NetApp Novus storage system.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-7.png[Seven]link:install-power-hardware.html[Power on the AFF A90 for NetApp Novus storage system]
+[role="quick-margin-para"]
+Connect the laptop or console to the controller, and connect the controllers to the power sources.
+
+.What's next?
+After you've powered on your storage system, you deploy NetApp Novus. Leave the controller nodes unclustered. The NetApp Novus deployment creates one two-node ONTAP cluster for each HA pair.

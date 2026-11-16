@@ -1,0 +1,40 @@
+---
+sidebar: sidebar
+permalink: install-a90-novus/install-requirements.html
+keywords: aff a90 for netapp novus, novus, install, setup, cautions
+summary: Review the equipment needed and the lifting precautions for your AFF A90 for NetApp Novus storage system.
+---
+= Review requirements for installing an AFF A90 for NetApp Novus storage system
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+Review the equipment needed and the lifting precautions for your AFF A90 for NetApp Novus storage system.
+
+== Equipment needed for install
+To install your storage system, you need the following equipment and tools. 
+
+** Access to a Web browser to configure your storage system
+** Electrostatic discharge (ESD) strap 
+** Flashlight
+** Laptop or console with a USB/serial connection
+** Phillips #2 screwdriver 
+
+== Lifting precautions 
+Storage systems are heavy. Exercise caution when lifting and moving them.
+
+=== Storage system weight
+Take the necessary precautions when moving or lifting your storage system.
+
+The storage system can weigh up to 170.4 lbs (77.3 kg), depending on the installed drives and I/O modules. To lift the storage system, use four people or a hydraulic lift.
+
+// Source: AFF A90 mechanical reference value (48 SSDs, six I/O modules per controller). The A90 for Novus dual-NVRAM weight is not confirmed. Verify against Hardware Universe before publishing. The AFF A70/A90 install guide lists 151.68 lbs (68.8 kg) and the key specifications page lists 118 lbs (53.5 kg).
+
+image::../media/drw_a70-90_weight_icon_ieops-1730.svg[AFF A90 for NetApp Novus weight caution icon]
+
+.Related information
+
+*  https://library.netapp.com/ecm/ecm_download_file/ECMP12475945[Safety information and regulatory notices^]
+
+.What's next?
+After you've reviewed the hardware requirements, you link:install-prepare.html[prepare to install your AFF A90 for NetApp Novus storage system].

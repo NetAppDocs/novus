@@ -12,6 +12,8 @@ indexpage:
           url: /get-started/novus-architecture.html
         - title: Requirements
           url: /get-started/requirements.html
+        - title: Install A90 for NetApp Novus
+          url: /install-a90-novus/install-overview.html
     - title: Use the Novus Data Director
       links: 
         - title: Learn about using the NDD

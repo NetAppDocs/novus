@@ -1,0 +1,86 @@
+---
+sidebar: sidebar
+permalink: install-a90-novus/install-switches.html
+keywords: aff a90 for netapp novus, novus, install, setup, switches, front-end switches, cisco, arista, nvidia, roce
+summary: Learn how to install the two front-end switches for the AFF A90 for NetApp Novus storage system.
+---
+= Install the front-end switches for your AFF A90 for NetApp Novus storage system
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+After you complete your preparation for the AFF A90 for NetApp Novus storage system installation, you should install the two front-end switches in the cabinet or rack.
+
+NOTE: The AFF A90 for NetApp Novus storage system in the November 2026 release supports switchless HA and cluster connections only. The HA and cluster connections are direct controller-to-controller cables, so you do not install cluster or HA switches. Front-end data traffic still requires two switches. Each controller connects to both front-end switches.
+
+== Supported front-end switches
+The front-end switches carry data traffic between your clients, the Novus Data Director servers, and the AFF A90 for NetApp Novus controllers. Install switches from one of the following vendors.
+
+[cols="20%,40%,40%",options="header",width="100%"]
+|===
+| Vendor | Supported switches | Recommended switch software
+
+| Cisco
+a|
+* Cisco Nexus 9332D
+* Cisco Nexus 9364D
+| NX-OS 10.6(3)F or 10.6(4)M or later
+
+| Arista
+a|
+* 7060X family, 400GbE models
+| EOS 4.35.5M or later
+
+| NVIDIA
+a|
+* Confirm the supported model in the https://hwu.netapp.com[NetApp Hardware Universe^]
+| Cumulus Linux 5.15.1 or later
+|===
+
+// Source: Switch Support Dashboard (Novus front-end section) and Networking TOI. No specific NVIDIA model is established. Confirm the exact Cisco and Arista SKUs, optics, and software qualification before publishing.
+
+Confirm the exact switch model, optics, and software version in the https://hwu.netapp.com[NetApp Hardware Universe^] before you order.
+
+== Switch requirements
+The front-end switches must meet the following requirements.
+
+* Support 400GbE connections to the controllers and the Novus Data Director servers.
+* Support an end-to-end RoCEv2 path between your clients and the data interfaces on the storage system.
+* Use Priority Flow Control (PFC) and Explicit Congestion Notification (ECN) consistently across the data fabric.
+* Support the 9000-byte data MTU used by ONTAP, plus any encapsulation overhead.
+* Provide non-oversubscribed RDMA bandwidth that is sized for your workload.
+* Use cables and optics that the switch vendor supports and that are compatible with the controller optics.
+
+Redundant two-switch and spine and leaf front-end topologies are supported.
+
+CAUTION: Always wear a grounded wrist strap connected to a verified ground point during installation and maintenance procedures. Failure to follow proper ESD precautions can cause permanent damage to controller nodes and network switches.
+
+== Install the front-end switches
+
+.Before you begin
+Make sure you have the following components available: 
+
+* The hardware installation guide and rail kit for your switch model.
+* The switch power cords or jumper cords.
+* A management network connection for each switch.
+
+.Steps
+. Determine the locations of the two switches in the cabinet or rack.
++
+Mount the two switches in cabinet locations that provide efficient access to the controllers, such as the middle rows. The airflow direction of the switch affects how you orient the switch in the cabinet. Make sure that the cables are long enough to run from the switch ports to the controller ports.
+
+. Install the switches in the cabinet or rack by following the hardware installation instructions from your switch vendor.
++
+This step requires two people: one person to support the switch from the front and another to guide the switch into the rear slider rails.
+
+. Connect the power cords to the switch power inlets.
+. Connect the other end of each power cord to the closest available PDU outlet.
++
+To maintain redundancy, connect the two power cords of each switch to different PDUs.
++
+Do not power on the switches yet. You power on and configure the switches after you cable the storage system.
+
+. Connect the management port on each switch to either of the management switches (if ordered) or connect them directly to your management network.
+
+.What's next?
+After you install the front-end switches in the cabinet or rack, you link:install-hardware.html[install the AFF A90 for NetApp Novus storage system in the cabinet or rack].

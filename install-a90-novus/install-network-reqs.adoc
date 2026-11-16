@@ -1,0 +1,96 @@
+---
+sidebar: sidebar
+permalink: install-a90-novus/install-network-reqs.html
+keywords: aff a90 for netapp novus, novus, network requirements, front-end network, roce, vlan, mtu, bgp, data director
+summary: Record the required information for each network you connect to your AFF A90 for NetApp Novus storage system and make sure that your front-end network meets the requirements.
+---
+= Network requirements for your AFF A90 for NetApp Novus storage system
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ../media/
+
+[.lead]
+Record the required information for each network you connect to your AFF A90 for NetApp Novus storage system, and make sure that your front-end network meets the requirements for RDMA data traffic. 
+
+Your network administrator must complete the switch configuration, VLANs, routes, access control lists (ACLs), and BGP peers before you deploy NetApp Novus. The NetApp Novus deployment does not configure your switches.
+
+== Gather network information
+Before you begin the installation of your AFF A90 for NetApp Novus storage system, gather the required network information.
+
+* Node management IP addresses (one per controller) and the credentials for the controllers
++
+You use the baseboard management controller (BMC) on each controller to assign the node management IP address. Most storage system controllers are managed through the Ethernet service port (wrench icon). Use the same credentials on all nodes.
++
+Refer to the https://hwu.netapp.com[Hardware Universe^] for the latest information.
+
+* Management network CIDR and gateway IP address
+
+* Cluster management IP address for each HA pair
++
+The cluster management IP address is a unique IP address for the cluster management interface used by the cluster administrator to access the admin storage VM and manage the cluster. You can obtain this IP address from the administrator responsible for assigning IP addresses in your organization.
+
+* Management IP addresses for each of the three Novus Data Director servers and for all applicable switches
+
+* Data IP addresses
++
+Each data logical interface (LIF) requires a unique IP address. By default, each tenant storage VM has one data LIF on port e8a and one data LIF on port e11a.
+
+* Tenant VLAN ID, data subnet CIDR, gateway, and any static routes
++
+Use one data VLAN, subnet, and gateway for each tenant for each ONTAP cluster. Share the VLAN across the data ports of the cluster. Maintain the same Layer 2 broadcast domain across both nodes of the HA pair so that LIFs can fail over.
+
+* DNS domain names
+
+* DNS name server IP addresses
+
+* NTP server IP addresses
+
+* IP subnet for management network traffic.
+
+== Network requirements for the front-end network
+The front-end network carries data traffic between your clients, the Novus Data Director servers, and the storage system controllers. You connect each controller to two front-end switches. For supported switches, see link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system].
+
+Make sure that the front-end network meets the following requirements.
+
+* The network supports 400GbE connections for the controller data ports.
+* The network supports RoCEv2 from end to end between your clients and the data interfaces of the storage system.
+* Priority Flow Control (PFC) and Explicit Congestion Notification (ECN) are configured consistently across the fabric.
++
+By default, the controller data ports e8a and e11a use PFC flow control on PFC queue 3.
+
+* The entire network path supports the default ONTAP data MTU of 9000 bytes, plus any encapsulation overhead.
+* The network provides non-oversubscribed RDMA bandwidth.
+* Ports e8a and e11a are not configured as an interface group or an LACP bond. NFSv3 over RDMA is not supported on bonded ports.
+* Your clients can reach both the Novus Data Director service address and the data LIFs of the storage system. Clients read and write file data directly to the storage system, so access to the Data Director alone is not sufficient.
+
+== Network requirements for the Novus Data Director servers
+Prepare the following information for the three physical Novus Data Director servers.
+
+* The operating system and network configuration for each server must be complete before you deploy NetApp Novus.
+* A /31 point-to-point prefix for each eBGP peering session between a Data Director server and the switch.
+* A Data Director service anycast virtual IP (VIP) address, advertised as a /32 prefix.
+* The local and peer IP addresses, the local and peer AS numbers, the VLAN information, and the BFD settings for each BGP peer.
+
+== Access requirements
+Make sure that the following access is available.
+
+* The deployment host can reach the management interfaces of all controllers and all three Data Director servers.
+* The control plane can reach the cluster management interface of each HA pair over HTTPS (TCP port 443).
+* The deployment host and control plane can reach the Data Director servers over SSH (TCP port 22 by default).
+* The Novus Data Director software uses TCP ports 2049, 50051, and 1186.
+* Clients and the Data Director servers can access the NFS over RDMA services on the data LIFs of the storage system. Use tenant-scoped export policies to isolate tenant access.
+
+// Source: Novus deployment specification (S2, S22). The firewall matrix is not complete. Confirm the transport, direction, and source and destination of the Data Director ports, BGP and BFD access, and any key server connectivity for the released version.
+
+== Cabling requirements
+
+* You have the appropriate number and type of cables and cable connectors for your storage system and switches. See the https://hwu.netapp.com[Hardware Universe^].
+
+* You have the appropriate 400GbE optics for the controllers and switches. The optics at each end of a link must be compatible with each other and supported by the switch vendor.
+
+* Depending on the type of switch you are initially configuring, you need to connect to the switch console port with the included console cable.
+
+.What's next?
+After reviewing the network requirements, you link:install-cable.html[cable the controllers for your AFF A90 for NetApp Novus storage system].

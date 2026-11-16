@@ -1,0 +1,141 @@
+---
+permalink: install-a90-novus/install-cable.html
+sidebar: sidebar
+keywords: aff a90 for netapp novus, novus, prepare installation, cable the hardware, switchless, front-end
+summary: After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, and management cables for the controllers.
+---
+= Cable the AFF A90 for NetApp Novus hardware for network connectivity
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, and management network cables for the controllers.
+
+NOTE: The November 2026 release supports switchless HA and cluster connections only. You connect the HA and cluster ports directly between the two controllers, and you do not use a cluster or HA switch. Front-end data connections are switched. You must connect each controller to two front-end switches.
+
+.Before you begin
+
+* Contact your network administrator for information about connecting the storage system to the front-end switches.
+* Review the link:a90-novus-cable-overview.html[supported configurations] and the link:install-network-reqs.html[network requirements].
+* Obtain the cables and optics for your configuration. See link:https://hwu.netapp.com[NetApp Hardware Universe^] for the approved part numbers.
+
+.About this task
+* These procedures show the required connections for the AFF A90 for NetApp Novus storage system. Do not use the rear port layout or cabling of a standard AFF A90 system. The slot functions of the AFF A90 for NetApp Novus system are different. For comprehensive configuration and slot priority details, see link:https://hwu.netapp.com[NetApp Hardware Universe^].
+
+* The I/O slots on AFF A90 for NetApp Novus controllers are numbered 1 through 11. The slot functions are the same on each controller.
++
+image::../media/drw_a1K_back_slots_labeled_ieops-2162.svg[Slot numbering on AFF A90 for NetApp Novus controllers]
++
+[cols="10%,30%,60%",options="header"]
+|===
+| Slot | Function | Cabling
+
+| 1
+| HA (400GbE dual-port)
+| Connect ports e1a and e1b directly to the partner controller.
+
+| 2
+| Cluster (100GbE dual-port)
+| Connect ports e2a and e2b directly to the partner controller.
+
+| 3
+| Not used for the required cabling
+| No required cable connection.
+
+| 4 and 5
+| NVRAM12
+| No external network cable.
+
+| 6 and 7
+| NVRAM12-EX
+| No external network cable. Slot 7 is not available for a separate network card.
+
+| 8
+| Front-end data (400GbE dual-port)
+| Connect port e8a to front-end switch A.
+
+| 9
+| Not used for the required cabling
+| No required cable connection.
+
+| 10
+| Not used for the required cabling
+| No required cable connection. Verify the installed card or blank against your ordered configuration.
+
+| 11
+| Front-end data (400GbE dual-port)
+| Connect port e11a to front-end switch B.
+|===
+
+* The cabling graphics have arrow icons showing the proper orientation (up or down) of the cable connector pull-tab when inserting a connector into a port.
++
+As you insert the connector, you should feel it click into place; if you do not feel it click, remove it, turn it over and try again.
++
+image::../media/drw_cable_pull_tab_direction_ieops-1699.svg[Cable pull tab orientation example]
+
+* Insert the optical transceiver into the controller port before cabling to the switch port or to the partner controller.
+
+* Use optical media for the 400GbE HA and front-end connections. 400G active optical cables (AOC) and passive 400G copper cables are not supported.
+
+* The cabling graphics show the connections for one HA pair. They do not show the physical positions of the ports on the rear panel.
+
+== Step 1: Cable the HA and cluster connections
+Cable the controllers directly to each other for HA and cluster traffic. The HA and cluster ports use separate adapters. You must connect all four cables.
+
+.Steps
+
+. Cable the HA connections.
++
+Use MPO-12 APC to MPO-12 APC optical fiber cables with an X50221A QSFP112 400G DR4 transceiver at both ends. Each link must negotiate at 400GbE.
+
+.. Connect port e1a on Controller A to port e1a on Controller B.
+.. Connect port e1b on Controller A to port e1b on Controller B.
+
+. Cable the cluster connections.
++
+Use the X-QSFP-100Gb-CU1M copper cables. These cables do not require separate optical transceivers. Each link must negotiate at 100GbE.
+
+.. Connect port e2a on Controller A to port e2a on Controller B.
+.. Connect port e2b on Controller A to port e2b on Controller B.
++
+*100 GbE cable*
++
+image::../media/oie_cable100_gbe_qsfp28.png[100 GbE cable]
++
+image::../media/drw_a90-novus_ha_cluster_cabling.svg[Two-node switchless HA and cluster cabling diagram]
+
+== Step 2: Cable the front-end data network connections
+Connect the front-end data ports to your two front-end switches. Each controller connects to both switches, so that the loss of one switch does not interrupt data access.
+
+Front-end switch A and front-end switch B are labels for the two redundant data paths. They do not represent specific switch port numbers. Use the switch port plan for your site.
+
+.Steps
+. Connect port e8a on Controller A and port e8a on Controller B to front-end switch A.
+. Connect port e11a on Controller A and port e11a on Controller B to front-end switch B.
++
+Use 400GbE optical connections. On the controller side, use an X50221A QSFP112 400G DR4 transceiver with an X66320A-5 MPO-12 APC to MPO-12 APC fiber cable. Use a switch-side optic that is compatible with the controller optic and supported by the switch vendor.
++
+image::../media/drw_a90-novus_frontend_cabling.svg[Front-end data cabling to two switches]
+
++
+Do not configure ports e8a and e11a as an interface group or LACP bond. You do not need to connect ports e8b and e11b.
+
+== Step 3: Cable the management network connections
+Use the 1000BASE-T RJ-45 cables to connect the management (wrench) ports on each controller to the management network switches.
+
+*1000BASE-T RJ-45 cables*
+
+image::../media/oie_cable_rj45.png[RJ45 cables]
+
+image::../media/drw_70-90_management_connection_ieops-1656.svg[Connect to your management network]
+
+The RJ-45 serial console port is next to the management port. Do not connect the Ethernet management cable to the serial console port.
+
+CAUTION: Do not plug in the power cords yet.
+
+== Storage shelves
+The AFF A90 for NetApp Novus storage system in the November 2026 release supports internal drives only. External storage shelves are not supported, so do not cable storage shelves.
+
+.What's next?
+
+After you've cabled the hardware for your AFF A90 for NetApp Novus system, you link:power-on-configure-switch.html[power on and configure the front-end switches].
