@@ -11,15 +11,33 @@ summary: After you install the rack hardware for your AFF A90 for NetApp Novus s
 [.lead]
 After you install the rack hardware for your AFF A90 for NetApp Novus storage system and install the cables for the controllers, you should power on your controllers and prepare for the NetApp Novus deployment.
 
-The AFF A90 for NetApp Novus storage system in the November 2026 release uses internal drives only. You do not power on storage shelves or assign shelf IDs. The internal drives are assigned a fixed shelf ID of 00.
+If your configuration includes NS224 storage shelves, power on the shelves and assign their shelf IDs before you power on the controllers. The internal drives use the fixed shelf ID 00, so assign each NS224 shelf a different ID.
 
 .Before you begin
 
-* Make sure that you completed the racking, power preparation, and the HA, cluster, front-end, and management cabling.
-* Make sure that you powered on and configured the front-end switches.
+* Make sure that you completed the racking, power preparation, and the HA, cluster, front-end, management, and storage shelf cabling.
+* Make sure that you powered on the front-end switches.
 * Make sure you have a laptop, terminal emulation software, the console cable provided with your storage system, and an available IP address on the management subnet.
 
-== Step 1: Power on the controllers
+== Step 1: Power on the storage shelves
+
+Skip this step if your configuration has no NS224 storage shelves. Power on the shelves and assign each shelf a unique ID before you power on the controllers, so that you can identify each shelf.
+
+.Steps
+
+. Plug the power cords into the power supplies on each shelf, and then connect them to power sources on different circuits.
+
+. Secure the power cords using the securing device on each power supply.
+
+. Power on each shelf.
+
+. Assign a unique shelf ID to each shelf.
++
+Do not use shelf ID 00, which is assigned to the internal drives.
+
+// Source: The shelf power-on and shelf ID steps are based on the standard NS224 procedure. They are not independently verified for the A90 for Novus system. Confirm the shelf ID values and the power-on behavior of the NSM modules before publishing.
+
+== Step 2: Power on the controllers
 
 Power on the storage controllers.
 
@@ -59,7 +77,7 @@ image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 for NetAp
 
 // Source: Eight minutes is the AFF A90 reference boot duration. It is not independently verified for the A90 for Novus system. The Novus hardware TOI states that power-up is similar to the A90. A finalized Novus power-on procedure is not established.
 
-== Step 2: Verify the connections
+== Step 3: Verify the connections
 
 After the controllers start, verify the following connections.
 
@@ -69,7 +87,7 @@ After the controllers start, verify the following connections.
 
 . Verify that the controllers can reach your management network.
 
-== Step 3: Prepare for the NetApp Novus deployment
+== Step 4: Prepare for the NetApp Novus deployment
 
 After you power on your storage system, prepare the controllers for the NetApp Novus deployment. NetApp Professional Services performs the initial deployment.
 

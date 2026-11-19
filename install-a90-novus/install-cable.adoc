@@ -2,14 +2,14 @@
 permalink: install-a90-novus/install-cable.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, prepare installation, cable the hardware, switchless, front-end
-summary: After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, and management cables for the controllers.
+summary: After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, management, and storage shelf cables for the controllers.
 ---
 = Cable the AFF A90 for NetApp Novus hardware for network connectivity
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, and management network cables for the controllers.
+After you install the rack hardware for your AFF A90 for NetApp Novus storage system, install the HA, cluster, front-end, management network, and storage shelf cables for the controllers.
 
 NOTE: The November 2026 release supports switchless HA and cluster connections only. You connect the HA and cluster ports directly between the two controllers, and you do not use a cluster or HA switch. Front-end data connections are switched. You must connect each controller to two front-end switches.
 
@@ -24,47 +24,35 @@ NOTE: The November 2026 release supports switchless HA and cluster connections o
 
 * The I/O slots on AFF A90 for NetApp Novus controllers are numbered 1 through 11. The slot functions are the same on each controller.
 +
-image::../media/drw_a1K_back_slots_labeled_ieops-2162.svg[Slot numbering on AFF A90 for NetApp Novus controllers]
+image::../media/drw_novus_a90_restricted_rear_slots_numbered_ieops-3146.svg[Slot numbering on AFF A90 for NetApp Novus controllers]
 +
-[cols="10%,30%,60%",options="header"]
+[cols="10%,23%,10%,24%,10%,23%", options="header"]
 |===
-| Slot | Function | Cabling
+| Slot Number | I/O Slot | Slot Number | I/O Slot | Slot Number | I/O Slot
 
-| 1
+a| image::../media/icon_round_1.svg[Callout number 1]
 | HA (400GbE dual-port)
-| Connect ports e1a and e1b directly to the partner controller.
-
-| 2
-| Cluster (100GbE dual-port)
-| Connect ports e2a and e2b directly to the partner controller.
-
-| 3
-| Not used for the required cabling
-| No required cable connection.
-
-| 4 and 5
+a| image::../media/icon_round_4.svg[Callout number 4]
+image::../media/icon_round_5.svg[Callout number 5]
 | NVRAM12
-| No external network cable.
+a| image::../media/icon_round_9.svg[Callout number 9]
+| Shelf storage
 
-| 6 and 7
+a| image::../media/icon_round_2.svg[Callout number 2]
+| Cluster (100GbE dual-port)
+a| image::../media/icon_round_6.svg[Callout number 6]
+image::../media/icon_round_7.svg[Callout number 7]
 | NVRAM12-EX
-| No external network cable. Slot 7 is not available for a separate network card.
+a| image::../media/icon_round_10.svg[Callout number 10]
+| Shelf storage
 
-| 8
-| Front-end data (400GbE dual-port)
-| Connect port e8a to front-end switch A.
+a| image::../media/icon_round_3.svg[Callout number 3]
+| Not Applicable
+a| image::../media/icon_round_8.svg[Callout number 8]
+| Front-end switch storage
+a| image::../media/icon_round_11.svg[Callout number 11]
+| Front-end switch storage
 
-| 9
-| Not used for the required cabling
-| No required cable connection.
-
-| 10
-| Not used for the required cabling
-| No required cable connection. Verify the installed card or blank against your ordered configuration.
-
-| 11
-| Front-end data (400GbE dual-port)
-| Connect port e11a to front-end switch B.
 |===
 
 * The cabling graphics have arrow icons showing the proper orientation (up or down) of the cable connector pull-tab when inserting a connector into a port.
@@ -75,67 +63,180 @@ image::../media/drw_cable_pull_tab_direction_ieops-1699.svg[Cable pull tab orien
 
 * Insert the optical transceiver into the controller port before cabling to the switch port or to the partner controller.
 
-* Use optical media for the 400GbE HA and front-end connections. 400G active optical cables (AOC) and passive 400G copper cables are not supported.
+== Step 1: Connect the controllers to the management network
+Connect the management (wrench) port on each controller to either of the management switches or connect them directly to your management network.
 
-* The cabling graphics show the connections for one HA pair. They do not show the physical positions of the ports on the rear panel.
+Use the 1000BASE-T RJ-45 cables to connect the management (wrench) ports on each controller to the management network switches.
 
-== Step 1: Cable the HA and cluster connections
-Cable the controllers directly to each other for HA and cluster traffic. The HA and cluster ports use separate adapters. You must connect all four cables.
+image::../media/oie_cable_rj45.png[RJ-45 cables,width=100px]
+*1000BASE-T RJ-45 cables*
+
+image::../media/drw_a90-novus_management_connection_ieops_temp.svg[Connect to your management network,width=800px]
+
+NOTE: Do not plug in the power cords yet.
 
 .Steps
 
-. Cable the HA connections.
-+
-Use MPO-12 APC to MPO-12 APC optical fiber cables with an X50221A QSFP112 400G DR4 transceiver at both ends. Each link must negotiate at 400GbE.
+. Connect to the management network. 
 
+== Step 2: Cable the HA connections
+Cable the controllers directly to each other for HA traffic. 
+
+.Steps
+
+. Cable the HA connections to the A ports on each controller.
 .. Connect port e1a on Controller A to port e1a on Controller B.
-.. Connect port e1b on Controller A to port e1b on Controller B.
-
-. Cable the cluster connections.
 +
-Use the X-QSFP-100Gb-CU1M copper cables. These cables do not require separate optical transceivers. Each link must negotiate at 100GbE.
+*400 GbE cable*
++
+image::../media/oie_cable100_gbe_qsfp28.png[400 GbE optical cable]
++
+image::../media/drw_a90-novus_ha_a_cluster_cabling_temp.svg[Two-node switchless HA cabling diagram]
 
+. Cable the HA connections to the B ports on each controller.
+.. Connect port e1b on Controller A to port e1b on Controller B.
++
+*400 GbE cable*
++
+image::../media/oie_cable100_gbe_qsfp28.png[400 GbE optical cable]
++
+image::../media/drw_a90-novus_ha_b_cluster_cabling_temp.svg[Two-node switchless HA cabling diagram]
+
+== Step 3: Cable the cluster connections
+Cable the controllers directly to each other for cluster traffic.
+
+.Steps
+
+. Cable the cluster connections to the A ports on each controller.
 .. Connect port e2a on Controller A to port e2a on Controller B.
++
+*100 GbE direct-attach cable*
++
+image::../media/oie_cable100_gbe_qsfp28.png[100 GbE copper direct-attach cable]
++
+image::../media/drw_a90-novus_cluster_a_cluster_cabling_temp.svg[Two-node switchless cluster cabling diagram]
+
+. Cable the cluster connections to the B ports on each controller.
 .. Connect port e2b on Controller A to port e2b on Controller B.
 +
-*100 GbE cable*
+*100 GbE direct-attach cable*
 +
-image::../media/oie_cable100_gbe_qsfp28.png[100 GbE cable]
+image::../media/oie_cable100_gbe_qsfp28.png[100 GbE copper direct-attach cable]
 +
-image::../media/drw_a90-novus_ha_cluster_cabling.svg[Two-node switchless HA and cluster cabling diagram]
+image::../media/drw_a90-novus_cluster_b_cluster_cabling_temp.svg[Two-node switchless cluster cabling diagram]
 
-== Step 2: Cable the front-end data network connections
+== Step 4: Cable the front-end switch data network connections
 Connect the front-end data ports to your two front-end switches. Each controller connects to both switches, so that the loss of one switch does not interrupt data access.
 
 Front-end switch A and front-end switch B are labels for the two redundant data paths. They do not represent specific switch port numbers. Use the switch port plan for your site.
 
 .Steps
 . Connect port e8a on Controller A and port e8a on Controller B to front-end switch A.
++
+*400 GbE fiber cable*
++
+image::../media/oie_cable100_gbe_qsfp28.png[400 GbE optical cable]
++
+image::../media/drw_a90-novus_frontend_a_cabling_temp.svg[Front-end switch A cabling diagram]
+
 . Connect port e11a on Controller A and port e11a on Controller B to front-end switch B.
 +
-Use 400GbE optical connections. On the controller side, use an X50221A QSFP112 400G DR4 transceiver with an X66320A-5 MPO-12 APC to MPO-12 APC fiber cable. Use a switch-side optic that is compatible with the controller optic and supported by the switch vendor.
+*400 GbE fiber cable*
 +
-image::../media/drw_a90-novus_frontend_cabling.svg[Front-end data cabling to two switches]
-
+image::../media/oie_cable100_gbe_qsfp28.png[400 GbE optical cable]
 +
-Do not configure ports e8a and e11a as an interface group or LACP bond. You do not need to connect ports e8b and e11b.
+image::../media/drw_a90-novus_frontend_b_cabling_temp.svg[Front-end switch B cabling diagram]
 
-== Step 3: Cable the management network connections
-Use the 1000BASE-T RJ-45 cables to connect the management (wrench) ports on each controller to the management network switches.
+== Step 5: Cable the storage shelf connections
+Connect the controllers of your AFF A90 for NetApp Novus storage system to one or two NS224 storage shelves through the storage ports in slots 9 and 10. Choose the cabling option that matches your setup.
 
-*1000BASE-T RJ-45 cables*
+For the maximum number of shelves supported for your storage system and for all of your cabling options, see link:https://hwu.netapp.com[NetApp Hardware Universe^].
 
-image::../media/oie_cable_rj45.png[RJ45 cables]
+.About this task
 
-image::../media/drw_70-90_management_connection_ieops-1656.svg[Connect to your management network]
+* Each controller connects to both NSM modules on each shelf through two different I/O adapters, one in slot 9 and one in slot 10. If one adapter fails, the controller still reaches the shelf.
 
-The RJ-45 serial console port is next to the management port. Do not connect the Ethernet management cable to the serial console port.
+* NS224 shelves use either NSM100 or NSM100B modules. The shelf module ports are different for each module type:
 
-CAUTION: Do not plug in the power cords yet.
+** NSM100 modules use ports e0a and e0b.
 
-== Storage shelves
-The AFF A90 for NetApp Novus storage system in the November 2026 release supports internal drives only. External storage shelves are not supported, so do not cable storage shelves.
+** NSM100B modules use ports e1a and e1b.
+
+* Each step lists the shelf module port for both module types. Use the port that matches the module type installed in your shelves.
+
+* Use only the storage ports in slots 9 and 10 for the shelf connections. Slots 8 and 11 are for the front-end switch connections.
+
+// Source: Novus_AFF_A90_NS224_Cabling_Tables.txt. The port pairs are a proposed mapping based on the Novus A90N networking plan section 3.1 and the storage cabling redundancy rules. Engineering confirmation is required before publishing. The cable type is not confirmed. The shelf cabling diagrams are temporary drafts. Verify that each diagram matches the ports listed in the steps.
+
+// start tabbed area
+
+[role="tabbed-block"]
+====
+
+.Option 1: One NS224 storage shelf
+--
+Connect each controller to both NSM modules on the NS224 shelf. This option uses four cables. Leave ports e9b and e10a uncabled on both controllers.
+
+*100 GbE direct-attach cables*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100 GbE QSFP28 copper cable]
+
+.Steps
+
+. Cable the port a connections on both controllers:
+.. Connect controller A port e9a to NSM A port e0a (NSM100) or e1a (NSM100B).
+.. Connect controller B port e9a to NSM B port e0a (NSM100) or e1a (NSM100B).
++
+*Port A cabling*
++
+image::../media/drw_a90-novus_shelf_a_cabling_temp.svg[Port a connections from both controllers to a single NS224 shelf]
+
+. Cable the port b connections on both controllers:
+.. Connect controller A port e10b to NSM B port e0b (NSM100) or e1b (NSM100B).
+.. Connect controller B port e10b to NSM A port e0b (NSM100) or e1b (NSM100B).
++
+*Port B cabling*
++
+image::../media/drw_a90-novus_shelf_b_cabling_temp.svg[Port b connections from both controllers to a single NS224 shelf]
+
+--
+
+.Option 2: Two NS224 storage shelves
+--
+Connect each controller to both NSM modules on each of the two NS224 shelves. This option uses eight cables.
+
+*100 GbE direct-attach cables*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100 GbE QSFP28 copper cable]
+
+.Steps
+
+. Cable the port a connections on both controllers:
+.. Connect controller A port e9a to shelf 1, NSM A port e0a (NSM100) or e1a (NSM100B).
+.. Connect controller A port e10a to shelf 2, NSM A port e0a (NSM100) or e1a (NSM100B).
+.. Connect controller B port e9a to shelf 1, NSM B port e0a (NSM100) or e1a (NSM100B).
+.. Connect controller B port e10a to shelf 2, NSM B port e0a (NSM100) or e1a (NSM100B).
++
+*Port A cabling*
+
+image::../media/drw_a90-novus_storage_a_two_shelf_temp.svg[Port a connections from both controllers to two NS224 shelves]
+
+. Cable the port b connections on both controllers:
+.. Connect controller A port e10b to shelf 1, NSM B port e0b (NSM100) or e1b (NSM100B).
+.. Connect controller A port e9b to shelf 2, NSM B port e0b (NSM100) or e1b (NSM100B).
+.. Connect controller B port e10b to shelf 1, NSM A port e0b (NSM100) or e1b (NSM100B).
+.. Connect controller B port e9b to shelf 2, NSM A port e0b (NSM100) or e1b (NSM100B).
++
+*Port B cabling*
++
+image::../media/drw_a90-novus_storage_b_two_shelf_temp.svg[Port b connections from both controllers to two NS224 shelves]
+
+--
+
+====
+
+// end tabbed area
 
 .What's next?
 
-After you've cabled the hardware for your AFF A90 for NetApp Novus system, you link:power-on-configure-switch.html[power on and configure the front-end switches].
+After you've cabled the hardware for your AFF A90 for NetApp Novus system, you link:power-on-configure-switch.html[power on the front-end switches].

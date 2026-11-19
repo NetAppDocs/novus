@@ -18,9 +18,10 @@ To install your storage system, ensure that the site and the cabinet or rack tha
 
 . Use https://hwu.netapp.com[NetApp Hardware Universe^] to confirm that your site meets the environmental and electrical requirements for your storage system.
 
-. Make sure you have adequate cabinet or rack space for your storage system, the front-end switches, and the Novus Data Director servers:
+. Make sure you have adequate cabinet or rack space for your storage system, any storage shelves, the front-end switches, and the Novus Data Director servers:
 +
 ** 4U for the storage system (one HA pair)
+** 2U for each NS224 storage shelf (one or two shelves)
 ** Space for the two front-end switches
 ** Space for the three physical Novus Data Director servers
 +
@@ -30,7 +31,7 @@ NOTE: The storage system requires a standard 19-inch, four-post cabinet or rack.
 
 . Make sure the two front-end switches that support your storage system are available for installation.
 +
-See link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system] for switch requirements, and the https://docs.netapp.com/us-en/ontap-systems-switches/index.html[Switch documentation^] and link:https://hwu.netapp.com[NetApp Hardware Universe^] for compatibility information.
+See link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system] for the supported switch models, and the https://docs.netapp.com/us-en/ontap-systems-switches/index.html[Switch documentation^] and link:https://hwu.netapp.com[NetApp Hardware Universe^] for compatibility information.
 
 == Step 2: Unpack the boxes
 After you've ensured that the site and the cabinet or rack that you plan to use for your storage system meet the required specifications, unpack all boxes and compare the contents to the items on the packing slip.
@@ -58,6 +59,7 @@ Ensure that everything in the boxes matches the list on the packing slip. If the
 a|* Bezel
 * Cable management device
 * Storage system
+* NS224 storage shelves (optional)
 * Rail kits with instructions (optional)
 a|
 * Management Ethernet cables (RJ-45 cables)
@@ -65,14 +67,6 @@ a|
 * Power cords
 * USB-C serial console cable |
 |===
-
-. Verify that the storage system includes the following components:
-+
-** Two controllers, each with two power supplies
-** Drives installed as ordered, with blanks in any unused drive bays
-** The I/O modules, dual NVRAM modules, and blanks for your ordered configuration
-+
-Compare the installed components to your ordered bill of materials.
 
 == Step 3: Register your storage system
 After you've ensured that your site meets the requirements for your storage system specifications, and you've verified that you have all the parts you ordered, you should register your storage system.

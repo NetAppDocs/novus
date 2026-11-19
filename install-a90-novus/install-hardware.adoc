@@ -2,24 +2,22 @@
 permalink: install-a90-novus/install-hardware.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, install hardware, cabinet, rack
-summary: After you install the front-end switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform in a cabinet or rack.
+summary: After you install the switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform and any NS224 shelves in a cabinet or rack.
 ---
 = Install the AFF A90 for NetApp Novus hardware in a cabinet or rack
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-After you install the front-end switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform in a cabinet or rack.
+After you install the switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform and any NS224 storage shelves in a cabinet or rack.
 
-Skip this step if your cabinet is pre-populated.
-
-CAUTION: Always wear a grounded wrist strap connected to a verified ground point during installation and maintenance procedures. Failure to follow proper ESD precautions can cause permanent damage to controller nodes and network switches.
+CAUTION: Always wear a grounded wrist strap connected to a verified ground point during installation and maintenance procedures. Failure to follow proper ESD precautions can cause permanent damage to controller nodes, storage shelves, and network switches.
 
 .Before you begin
 
-* Make sure you have the instructions packaged with the rail kit.
+* Make sure you have the instructions packaged with the rail kits for the storage system and the storage shelves.
 
-* Be aware of the safety concerns associated with the weight of the storage system.
+* Be aware of the safety concerns associated with the weight of the storage system and the storage shelves.
 
 * Understand that the airflow through the storage system enters from the front where the bezel is installed and exhausts out the rear where the ports are located.
 
@@ -27,7 +25,7 @@ CAUTION: Always wear a grounded wrist strap connected to a verified ground point
 
 .Steps
 
-. Install the rail kit for your storage system, using the instructions included with the kit.
+. Install the rail kits for your storage system and for each NS224 storage shelf, using the instructions included with the kits.
 
 . Install and secure your storage system in the cabinet or rack:
 
@@ -37,6 +35,8 @@ CAUTION: Always wear a grounded wrist strap connected to a verified ground point
 
 .. Secure the storage system to the cabinet or rack using the included mounting screws.
 
++
+. If your configuration includes NS224 storage shelves, slide each shelf onto the installed rails, and then secure the shelf to the cabinet or rack using the mounting screws included with the rail kit.
 +
 . Attach the bezel to the front of the storage system.
 +

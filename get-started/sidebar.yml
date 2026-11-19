@@ -27,7 +27,7 @@ entries:
       entries:
         - title: Install switches
           url: /install-a90-novus/install-switches.html
-        - title: Install storage system
+        - title: Install storage system and shelves
           url: /install-a90-novus/install-hardware.html
     - title: Cabling
       entries:
@@ -37,7 +37,7 @@ entries:
           url: /install-a90-novus/install-network-reqs.html
         - title: Cable hardware
           url: /install-a90-novus/install-cable.html
-    - title: Power on and configure switches
+    - title: Power on switches
       url: /install-a90-novus/power-on-configure-switch.html
     - title: Power on system
       url: /install-a90-novus/install-power-hardware.html
