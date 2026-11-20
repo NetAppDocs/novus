@@ -2,7 +2,7 @@
 permalink: install-a90-novus/a90-novus-cable-overview.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, cable, overview, cabling, hardware, switches, switchless, controller nodes
-summary: Learn how to cable your controller nodes to each other, the front-end switches, the management network, and NS224 storage shelves.
+summary: Review supported front-end switches, cable types, and NS224 storage shelf connections for cabling your AFF A90 for NetApp Novus storage system.
 ---
 = Supported configurations for your AFF A90 for NetApp Novus storage system
 :icons: font
@@ -12,15 +12,17 @@ summary: Learn how to cable your controller nodes to each other, the front-end s
 Learn about the supported hardware components and cabling options for the AFF A90 for NetApp Novus storage system, including compatible front-end switches, NS224 storage shelves, and cable types required for proper system setup.
 
 == Supported AFF A90 for NetApp Novus cabling configuration
-The initial configuration of the AFF A90 for NetApp Novus storage system supports a minimum of two controller nodes, which form one HA pair. Each HA pair is a two-node switchless cluster. The controller nodes connect directly to each other for HA and cluster traffic. The controller nodes connect through two front-end switches for data traffic.
+The AFF A90 for NetApp Novus storage system is the ONTAP data server in a Novus deployment. The current configuration supports a minimum of two controller nodes, which form one HA pair. Each HA pair is a two-node switchless cluster. The controller nodes connect directly to each other for HA and cluster traffic. The controller nodes connect through two front-end switches for data traffic. The front-end switches are the storage-side leaf switches of the high performance storage (HPS) network, which carries data traffic between the controllers and the Novus Data Director (NDD) servers.
 
-The switches connect each AFF A90 Novus controller’s e8a (slot 8) and e11a (slot 11) ports at 400GbE to separate front-end leaf switches. Each front-end leaf switch connects to both spine switches, providing redundant paths between the Novus A90 storage-side leaves and the front-end switches. The spine switches connect to the Novus Data Director servers through leaf switches on the other side of the spine switches.
+Connect the e8a (slot 8) and e11a (slot 11) ports on each AFF A90 for NetApp Novus controller at 400GbE to separate front-end switches. Each front-end switch connects to both spine switches of the HPS network, providing redundant paths between the controllers and the NDD servers. The spine switches connect to the NDD servers through the leaf switches on the other side of the spine switches. For an example of the HPS network architecture, see link:../get-started/deployment-example.html[Example of a Novus storage system deployment].
 
-NOTE: The November 2026 release supports switchless HA and cluster connections only. Do not use a cluster or HA switch. Switchless applies only to the HA and cluster connections. You must still connect each controller to two front-end switches for data traffic.
+The NDD servers do not connect directly to the controllers. Each of the minimum three NDD servers connects to two different leaf switches on the HPS network, so that the loss of one link or switch does not interrupt access. The fabric must let every NDD server reach the controller data LIFs. Clients then transfer file data directly to the controllers, not through the NDD servers.
+
+NOTE: NetApp Novus for AFF A90 only supports switchless HA and cluster connections. Do not use a cluster or HA switch. Switchless applies only to the HA and cluster connections. You must still connect each controller to two front-end switches on the HPS network for data traffic.
 
 The configuration also supports one or two NS224 storage shelves. You cable each controller directly to the NSM modules on the shelves, so the shelf connections do not use a switch.
 
-image:../media/drw_a90-novus_cable_overview_temp.svg[AFF A90 for NetApp Novus storage system example cabling, width=1000px]
+image:../media/drw_a90_novus_cable_overview_ieops-3154.svg[AFF A90 for NetApp Novus storage system example cabling, width=1000px]
 
 == Supported hardware components
 Review the compatible front-end switches and cable types for the AFF A90 for NetApp Novus storage system.
@@ -39,11 +41,13 @@ a|
 * 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (HA connections)
 * 100GbE QSFP-to-QSFP copper direct-attach cable (cluster connections)
 * 100GbE cables (disk shelf to controller connections)
-* 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (controller to front-end switch connections)
+* 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (controller to front-end switch connections on the HPS network)
 * RJ-45 cables for management connections
 |===
 
-Confirm the cable and optic part numbers for your configuration in the https://hwu.netapp.com[NetApp Hardware Universe^].
+Confirm the cable part numbers for your configuration in the https://hwu.netapp.com[NetApp Hardware Universe^].
+
+NOTE: The cables in the above table apply to the Novus AFF A90 controllers only. Use your approved site cabling plan for interface names, switch ports, and cable part numbers for the NDD servers.
 
 .What's next?
 After reviewing the supported system configuration and hardware components, link:install-network-reqs.html[review the network requirements for your AFF A90 for NetApp Novus storage system].

@@ -2,20 +2,20 @@
 permalink: install-a90-novus/install-power-hardware.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, power controllers, power on, deployment
-summary: After you install the rack hardware for your AFF A90 for NetApp Novus storage system and install the cables for the controllers, you should power on your controllers and prepare for the NetApp Novus deployment.
+summary: "Power on the AFF A90 for NetApp Novus storage shelves and controllers, verify the connections, and prepare the controllers for the NetApp Novus deployment."
 ---
 = Power on an AFF A90 for NetApp Novus storage system
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-After you install the rack hardware for your AFF A90 for NetApp Novus storage system and install the cables for the controllers, you should power on your controllers and prepare for the NetApp Novus deployment.
+After you install the rack hardware and cables for your AFF A90 for NetApp Novus storage system, power on the shelves and controllers, and then prepare the controllers for the NetApp Novus deployment.
 
 If your configuration includes NS224 storage shelves, power on the shelves and assign their shelf IDs before you power on the controllers. The internal drives use the fixed shelf ID 00, so assign each NS224 shelf a different ID.
 
 .Before you begin
 
-* Make sure that you completed the racking, power preparation, and the HA, cluster, front-end, management, and storage shelf cabling.
+* Make sure that you completed the racking, power preparation, and the HA, cluster, HPS network, management, and storage shelf cabling.
 * Make sure that you powered on the front-end switches.
 * Make sure you have a laptop, terminal emulation software, the console cable provided with your storage system, and an available IP address on the management subnet.
 
@@ -43,21 +43,21 @@ Power on the storage controllers.
 
 .Steps
 
-. Connect your laptop to the serial console port. This will allow you to monitor the boot sequence when the controllers are powered on.
+. Connect your laptop to the serial console port so that you can monitor the boot sequence when you power on the controllers.
 
 .. Set the serial console port on the laptop to 115,200 baud with N-8-1.
 +
 NOTE: See your laptop's online help for instructions on how to configure the serial console port.
 
-.. Using the console cable provided with your storage system, connect one end of the console cable to your laptop and the other end to the serial console port on controller A.
+.. Connect one end of the console cable provided with your storage system to your laptop and the other end to the serial console port on Controller A.
 +
-Arrange console access to controller B as needed to verify startup on both controllers.
+Arrange console access to Controller B as needed to verify startup on both controllers.
  
 .. Connect the laptop to the switch on the management subnet.
 +
 image::../media/drw_a1k_70-90_console_connection_ieops-1702.svg[Console connections]
 
-. Assign a TCP/IP address to the laptop, using one that is on the management subnet.
+. Assign a TCP/IP address on the management subnet to the laptop.
 
 . Plug the two power cords into the controller power supplies on each controller, and then connect them to power sources on different circuits.
 +
@@ -69,7 +69,7 @@ image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 for NetAp
 +
 * The LEDs flash on and the fans start, which indicates that the controllers are powering on.
 +
-* The fans might be very noisy when they first start up. The fan noise during start-up is normal.
+* The fans might be very noisy when they first start up, which is normal.
 
 . Secure the power cords using the securing device on each power supply.
 
@@ -79,18 +79,17 @@ image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 for NetAp
 
 == Step 3: Verify the connections
 
-After the controllers start, verify the following connections.
+After the controllers start, verify the HPS network and management connections.
 
 .Steps
 
-. Verify at the front-end switches that the front-end links from each controller negotiate at 400GbE on both switches.
+. Verify at the front-end switches that the HPS network links from each controller negotiate at 400GbE on both switches.
 
 . Verify that the controllers can reach your management network.
 
 == Step 4: Prepare for the NetApp Novus deployment
 
-After you power on your storage system, prepare the controllers for the NetApp Novus deployment. NetApp Professional Services performs the initial deployment.
-
+After you power on your storage system, prepare the controllers for the NetApp Novus deployment.
 .Steps
 
 . Access the BMC on each controller and assign the node management IP address.
@@ -99,13 +98,13 @@ After you power on your storage system, prepare the controllers for the NetApp N
 +
 The NetApp Novus deployment expects the same credentials on all nodes.
 
-. Verify that the deployment host can reach the management interfaces of both controllers and all three Novus Data Director servers.
+. Verify that the deployment host can reach the management interfaces of both controllers and all three Novus Data Director (NDD) servers.
 
-. Confirm that the three Novus Data Director servers are powered on and that the operating system and networking are prepared.
+. Confirm that the three NDD servers are powered on and that the operating system and networking are prepared.
 
 . Leave the controllers unclustered.
 +
-Do not continue with the manual cluster creation procedure for a standard AFF A90 system. The NetApp Novus deployment creates one two-node ONTAP cluster for each HA pair, and then it creates the storage exports and the metadata services and registers the exports in the Novus namespace.
+Do not continue with the manual cluster creation procedure for a standard AFF A90 system. The NetApp Novus deployment creates one two-node ONTAP cluster for each HA pair, creates the storage exports and the metadata services, and registers the exports in the Novus namespace.
 
 .What's next?
 After you've turned on your AFF A90 for NetApp Novus storage system and prepared the controllers, you deploy NetApp Novus.

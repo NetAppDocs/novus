@@ -2,7 +2,7 @@
 permalink: install-a90-novus/install-hardware.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, install hardware, cabinet, rack
-summary: After you install the switches for your AFF A90 for NetApp Novus storage system, install the hardware for the system. First, install the rail kits. Then install and secure your platform and any NS224 shelves in a cabinet or rack.
+summary: "Install the rail kits, then install and secure the AFF A90 for NetApp Novus storage system and any NS224 storage shelves in a cabinet or rack."
 ---
 = Install the AFF A90 for NetApp Novus hardware in a cabinet or rack
 :icons: font

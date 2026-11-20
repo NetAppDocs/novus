@@ -2,7 +2,7 @@
 permalink: install-a90-novus/install-prepare.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, prepare installation
-summary: Prepare to install your AFF A90 for NetApp Novus storage system by getting the site ready, unpacking the boxes and comparing the contents of the boxes to the packing slip, and registering the system to access support benefits.
+summary: "Prepare the site, unpack and verify the boxes against the packing slip, and register your AFF A90 for NetApp Novus storage system to access support benefits."
 ---
 = Prepare to install an AFF A90 for NetApp Novus storage system
 :icons: font
@@ -12,7 +12,7 @@ summary: Prepare to install your AFF A90 for NetApp Novus storage system by gett
 Prepare to install your AFF A90 for NetApp Novus storage system by getting the site ready, unpacking the boxes and comparing the contents of the boxes to the packing slip, and registering the system to access support benefits.
 
 == Step 1: Prepare the site
-To install your storage system, ensure that the site and the cabinet or rack that you plan to use meet specifications for your configuration.
+To install your storage system, confirm that the site and the cabinet or rack that you plan to use meet specifications for your configuration.
 
 .Steps
 
@@ -27,14 +27,14 @@ To install your storage system, ensure that the site and the cabinet or rack tha
 +
 NOTE: The storage system requires a standard 19-inch, four-post cabinet or rack.
 
-. Plan the cable lengths, the controller and switch optics, the management access, and the IP addresses, VLANs, and routes for your network before the equipment arrives. For more information, see link:install-network-reqs.html[Network requirements for your AFF A90 for NetApp Novus storage system].
+. Plan the cable lengths, the management access, and the IP addresses, VLANs, and routes for your network before the equipment arrives. For more information, see link:install-network-reqs.html[Network requirements for your AFF A90 for NetApp Novus storage system].
 
 . Make sure the two front-end switches that support your storage system are available for installation.
 +
 See link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system] for the supported switch models, and the https://docs.netapp.com/us-en/ontap-systems-switches/index.html[Switch documentation^] and link:https://hwu.netapp.com[NetApp Hardware Universe^] for compatibility information.
 
 == Step 2: Unpack the boxes
-After you've ensured that the site and the cabinet or rack that you plan to use for your storage system meet the required specifications, unpack all boxes and compare the contents to the items on the packing slip.
+After you've confirmed that the site and the cabinet or rack that you plan to use for your storage system meet the required specifications, unpack all boxes and compare the contents to the items on the packing slip.
 
 .Steps
 
@@ -49,7 +49,7 @@ NOTE: You can get your packing list by scanning the QR code on the side of the s
 The following items are some of the contents you might see in the boxes. 
 
 +
-Ensure that everything in the boxes matches the list on the packing slip. If there are any discrepancies, note them down for further action.
+Confirm that everything in the boxes matches the list on the packing slip. If there are any discrepancies, note them down for further action.
 +
 
 [%rotate, grid="none", frame="none", cols="12,9,4"]
@@ -69,7 +69,7 @@ a|
 |===
 
 == Step 3: Register your storage system
-After you've ensured that your site meets the requirements for your storage system specifications, and you've verified that you have all the parts you ordered, you should register your storage system.
+After you've confirmed that your site meets the specifications for your storage system and verified that you have all the parts you ordered, register your storage system.
 
 .Steps
 
@@ -98,13 +98,13 @@ a|
  .. Sign in with your username and password.
  .. Select *Systems* > *My Systems*.
  .. Confirm that the new serial numbers are listed.
- .. If it is not, follow the instructions for new NetApp customers.
+ .. If they are not listed, follow the instructions for new NetApp customers.
 
 a|
 New NetApp customer
 a|
 
- .. Click *Register Now*, and create an account.
+ .. Select *Register Now*, and create an account.
  .. Select *Systems* > *Register Systems*.
  .. Enter the storage system's serial numbers and requested details.
 
