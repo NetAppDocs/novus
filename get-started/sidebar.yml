@@ -15,7 +15,7 @@ entries:
     url: /get-started/novus-multitenancy.html
   - title: Novus deployment example
     url: /get-started/deployment-example.html
-  - title: Install A90 for NetApp Novus
+  - title: Install AFF A90 for NetApp Novus
     entries:
     - title: Install workflow
       url: /install-a90-novus/install-overview.html

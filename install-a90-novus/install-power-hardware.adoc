@@ -21,10 +21,9 @@ If your configuration includes NS224 storage shelves, power on the shelves and a
 
 == Step 1: Power on the storage shelves
 
-Skip this step if your configuration has no NS224 storage shelves. Power on the shelves and assign each shelf a unique ID before you power on the controllers, so that you can identify each shelf.
+If your configuration includes NS224 storage shelves, power on the shelves and assign each shelf a unique ID before you power on the controllers, so that you can identify each shelf.
 
 .Steps
-
 . Plug the power cords into the power supplies on each shelf, and then connect them to power sources on different circuits.
 
 . Secure the power cords using the securing device on each power supply.
@@ -42,7 +41,6 @@ Do not use shelf ID 00, which is assigned to the internal drives.
 Power on the storage controllers.
 
 .Steps
-
 . Connect your laptop to the serial console port so that you can monitor the boot sequence when you power on the controllers.
 
 .. Set the serial console port on the laptop to 115,200 baud with N-8-1.
@@ -82,7 +80,6 @@ image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 for NetAp
 After the controllers start, verify the HPS network and management connections.
 
 .Steps
-
 . Verify at the front-end switches that the HPS network links from each controller negotiate at 400GbE on both switches.
 
 . Verify that the controllers can reach your management network.
@@ -91,7 +88,6 @@ After the controllers start, verify the HPS network and management connections.
 
 After you power on your storage system, prepare the controllers for the NetApp Novus deployment.
 .Steps
-
 . Access the BMC on each controller and assign the node management IP address.
 
 . Set the node management credentials.

@@ -24,7 +24,6 @@ CAUTION: Always wear a grounded wrist strap connected to a verified ground point
 * Make sure that the cabinet or rack is a standard 19-inch, four-post cabinet or rack. A two-post mounting option is not available.
 
 .Steps
-
 . Install the rail kits for your storage system and for each NS224 storage shelf, using the instructions included with the kits.
 
 . Install and secure your storage system in the cabinet or rack:
@@ -35,11 +34,10 @@ CAUTION: Always wear a grounded wrist strap connected to a verified ground point
 
 .. Secure the storage system to the cabinet or rack using the included mounting screws.
 
-+
 . If your configuration includes NS224 storage shelves, slide each shelf onto the installed rails, and then secure the shelf to the cabinet or rack using the mounting screws included with the rail kit.
-+
+
 . Attach the bezel to the front of the storage system.
-+
+
 . Attach the cable management devices to the rear of the storage system.
 +
 image::../media/drw_affa1k_install_cable_mgmt_ieops-1697.svg[Install cable management device]

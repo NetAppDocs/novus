@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: install-a90-novus/install-network-reqs.html
-keywords: aff a90 for netapp novus, novus, network requirements, hps network, high performance storage, front-end switches, roce, vlan, mtu, bgp, data director
+keywords: aff a90 for netapp novus, novus, network requirements, hps network, high-performance storage, front-end switches, roce, vlan, mtu, bgp, data director
 summary: Gather network information and confirm that your HPS network, NDD server, access, and cabling requirements are met before you install an AFF A90 for NetApp Novus storage system.
 ---
 = Network requirements for your AFF A90 for NetApp Novus storage system
@@ -12,7 +12,7 @@ summary: Gather network information and confirm that your HPS network, NDD serve
 :imagesdir: ../media/
 
 [.lead]
-Record the required information for each network you connect to your AFF A90 for NetApp Novus storage system, and make sure that your high performance storage (HPS) network meets the requirements for RDMA data traffic.
+Record the required information for each network you connect to your AFF A90 for NetApp Novus storage system, and make sure that your high-performance storage (HPS) network meets the requirements for RDMA data traffic.
 
 Your network administrator must complete the switch configuration, VLANs, routes, access control lists (ACLs), and BGP peers before you deploy NetApp Novus. The NetApp Novus deployment does not configure your switches.
 
@@ -88,7 +88,7 @@ Make sure that the following access is available.
 
 * You have the appropriate number and type of cables and cable connectors for your storage system and switches. See the https://hwu.netapp.com[Hardware Universe^].
 
-* You have the appropriate 400GbE cables for the controllers and switches. The cables at each end of a link must be compatible with each other and supported by the switch vendor.
+* You have the appropriate 400GbE cables for the controllers and switches. The transceivers and cable at both ends of each link must be mutually compatible and supported by the switch vendor
 
 .What's next?
 After reviewing the network requirements, you link:install-cable.html[cable the controllers for your AFF A90 for NetApp Novus storage system].

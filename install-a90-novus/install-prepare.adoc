@@ -15,7 +15,6 @@ Prepare to install your AFF A90 for NetApp Novus storage system by getting the s
 To install your storage system, confirm that the site and the cabinet or rack that you plan to use meet specifications for your configuration.
 
 .Steps
-
 . Use https://hwu.netapp.com[NetApp Hardware Universe^] to confirm that your site meets the environmental and electrical requirements for your storage system.
 
 . Make sure you have adequate cabinet or rack space for your storage system, any storage shelves, the front-end switches, and the Novus Data Director servers:
@@ -37,21 +36,14 @@ See link:install-switches.html[Install the front-end switches for your AFF A90 f
 After you've confirmed that the site and the cabinet or rack that you plan to use for your storage system meet the required specifications, unpack all boxes and compare the contents to the items on the packing slip.
 
 .Steps
-
 . Carefully open all the boxes and lay out the contents in an organized manner.
 
-. Compare the contents you’ve unpacked with the list on the packing slip. 
-
+. Compare the contents you’ve unpacked with the list on the packing slip.
 +
 NOTE: You can get your packing list by scanning the QR code on the side of the shipping carton.
-
 +
-The following items are some of the contents you might see in the boxes. 
-
+The following items are some of the contents you might see in the boxes.
 +
-Confirm that everything in the boxes matches the list on the packing slip. If there are any discrepancies, note them down for further action.
-+
-
 [%rotate, grid="none", frame="none", cols="12,9,4"]
 |===
 |*Hardware*
@@ -68,22 +60,21 @@ a|
 * USB-C serial console cable |
 |===
 
+. Confirm that everything in the boxes matches the list on the packing slip. If there are any discrepancies, note them down for further action.
+
 == Step 3: Register your storage system
 After you've confirmed that your site meets the specifications for your storage system and verified that you have all the parts you ordered, register your storage system.
 
 .Steps
-
 . Locate the System Serial Numbers (SSN) for every controller being installed.
 +
 You can find the serial numbers in the following locations:
-
-- On the packing slip
-- In your confirmation email
-- On each controller's System Management module
-
++
+* On the packing slip
+* In your confirmation email
+* On each controller's System Management module
 +
 image::../media/drw_ssn_label.svg[Example of the system serial number showing location of the number,width=200]
-+
 
 . Go to the http://mysupport.netapp.com/[NetApp Support Site^].
 . Determine whether you need to register your storage system:

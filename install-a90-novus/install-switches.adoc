@@ -13,7 +13,7 @@ After you complete your preparation for the AFF A90 for NetApp Novus storage sys
 
 Install Cisco Nexus 9332D-GX2B or 9364D-GX2A switches in the cabinet or rack. Install a pass-through panel kit if using the Cisco Nexus 9364D-GX2A switch.
 
-NOTE: NetApp Novus for AFF A90 only supports switchless HA and cluster connections. The HA and cluster connections are direct controller-to-controller cables, so you do not install cluster or HA switches. Data traffic on the high performance storage (HPS) network still requires two front-end switches. Each controller connects to both front-end switches.
+NOTE: AFF A90 for NetApp Novus only supports switchless HA and cluster connections. The HA and cluster connections are direct controller-to-controller cables, so you do not install cluster or HA switches. Data traffic on the high-performance storage (HPS) network still requires two front-end switches. Each controller connects to both front-end switches.
 
 .Before you begin
 Make sure you have the following components available: 
