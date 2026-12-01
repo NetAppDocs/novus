@@ -13,6 +13,7 @@ sidebar:
   - section: release-notes
   - section: get-started
   - section: use-ndd
+  - section: administer
   - section: learn-more
   - title: FAQ
     url: /faq-novus.html

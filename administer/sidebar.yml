@@ -1,0 +1,5 @@
+section: administer
+title: Administer
+entries:
+  - title: Manage and monitor tenant namespaces
+    url: /administer/task-manage-tenant-namespaces.html

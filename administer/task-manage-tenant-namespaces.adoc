@@ -1,0 +1,179 @@
+---
+sidebar: sidebar
+permalink: administer/task-manage-tenant-namespaces.html
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, delete
+summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, and delete a tenant namespace."
+---
+= Manage and monitor tenant namespaces
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+List, monitor, and remove tenant namespaces with `ndd-admin` to inventory tenants, plan capacity, find the cause of slow performance, and off-board tenants.
+
+.About this task
+A tenant has one global namespace, so a namespace and a tenant instance map one to one. The `ndd-admin` command wraps `mds-admin`, so you don't call `mds-admin` directly.
+
+.Before you begin
+
+* The tenant and its global namespace exist.
+* The end-to-end validation run is complete.
+* You have access to the Novus Data Director (NDD) command-line interface.
+
+== List tenants and namespaces
+
+Listing tenants and namespaces gives you an inventory of the tenants in your deployment and where each namespace is served. Use it for inventory, root cause analysis, and break-fix work.
+
+.Steps
+. List the tenants, with their name, state, and virtual IP address. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant list
+----
++
+A state of `inactive` means the tenant's daemon isn't running.
+
+. List the data servers:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- ds list
+----
+
+. Browse the contents of a namespace. Replace `<path>` with the path to browse:
++
+[source,cli]
+----
+pmds-ls <path>
+----
+
+. Optionally, find paths by metadata tag. Replace `<key=value>` with the tag:
++
+[source,cli]
+----
+pmds-find --tag <key=value>
+----
+
+.Result
+The list is complete and reflects the current state, including newly created and deleted tenants.
+
+== Monitor tenant namespace usage and health
+
+Monitoring a tenant's namespace shows whether the NDD instance is healthy and how much of its quota and capacity the tenant uses. Use it for routine monitoring, capacity planning, and root cause analysis.
+
+Usage for a tenant is assembled from several commands. There's no per-tenant usage report.
+
+.Steps
+. Check the status of the head and the cluster. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- status
+----
+
+. List the tenant states:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant list
+----
+
+. Show the details of the tenant. Replace `<name>` with the tenant name:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant show <name>
+----
+
+. View live metrics for the namespace:
++
+[source,cli]
+----
+ndd-admin namespace mds-top --namespace <ns>
+----
+
+.Result
+You can tell whether the namespace is healthy and how much of its quota and capacity is used, so you can act before a limit is reached.
+
+== Monitor tenant namespace performance
+
+Monitoring performance shows how a tenant's metadata operations, layout grants, and data server health are behaving. Use it to narrow a slow tenant or client down to the NDD, the data server, or the client.
+
+.Steps
+. View the live performance of the namespace, and refresh it every two seconds. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-top --namespace <ns> -- -w 2
+----
+
+. Review the metadata operations, layout grants, and data server health in the output.
+
+. Compare the results with the expected performance of the tenant to determine whether the slowdown is in the NDD, the data server, or the client.
+
+.Result
+You know whether the tenant's metadata and layout path is performing normally and where a slowdown originates.
+
+== Delete a tenant namespace
+
+Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. Use it to off-board a tenant, reclaim capacity, or recover from a failure.
+
+[CAUTION]
+Deleting a namespace is destructive. Deleting a whole tenant also requires manual cleanup of the AFF A90 for NetApp Novus systems and ONTAP.
+
+.Before you begin
+
+* Confirm that the cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+* Take a recovery point. Replace `<name>` with a name for the snapshot:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant snapshot <name>
+----
+
+* Confirm the data servers:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- ds list
+----
+
+.Steps
+. Stop the namespace and keep its data. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace offline --config site.py --namespace <ns> --yes
+----
+
+. Destroy the namespace:
++
+[source,cli]
+----
+ndd-admin namespace destroy --config site.py --namespace <ns> --yes
+----
++
+If this is the last namespace in the metadata store, add the `--destroy-metadata-store` option to the command.
+
+.Result
+The command completes and displays the following message:
+
+----
+Destroyed namespace <ns>
+----
+
+.What's next
+If you used the `--destroy-metadata-store` option and you want to reuse the name, wipe the volume through Tenancy first.
