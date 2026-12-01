@@ -1,16 +1,16 @@
 ---
 sidebar: sidebar
 permalink: administer/task-manage-tenant-namespaces.html
-keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, delete
-summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, and delete a tenant namespace."
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete
+summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, update a tenant namespace, and delete a tenant namespace."
 ---
-= Manage and monitor tenant namespaces
+= Manage and monitor Novus tenant namespaces
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-List, monitor, and remove tenant namespaces with `ndd-admin` to inventory tenants, plan capacity, find the cause of slow performance, and off-board tenants.
+List, monitor, update, and remove Novus tenant namespaces with `ndd-admin` to inventory tenants, plan capacity, find the cause of slow performance, maintain namespaces, and off-board tenants.
 
 .About this task
 A tenant has one global namespace, so a namespace and a tenant instance map one to one. The `ndd-admin` command wraps `mds-admin`, so you don't call `mds-admin` directly.
@@ -115,6 +115,101 @@ ndd-admin namespace mds-top --namespace <ns> -- -w 2
 
 .Result
 You know whether the tenant's metadata and layout path is performing normally and where a slowdown originates.
+
+== Update a tenant namespace
+
+Update a tenant namespace to pause or resume it, back up its metadata store, or rotate the volume keys of the store. Use these updates to adjust capacity and performance, repair failures, or resize your Novus cluster. Other tenants aren't affected.
+
+Before you change a namespace, confirm that the cluster is healthy, and then take a recovery point.
+
+. Confirm that the cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+. Take a recovery point. Replace `<name>` with a name for the snapshot:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant snapshot <name>
+----
+
+=== Pause and resume a tenant namespace
+
+Pausing a tenant namespace stops it and keeps its data. You resume the namespace by applying its configuration again.
+
+.Steps
+. Pause the namespace:
++
+[source,cli]
+----
+ndd-admin namespace offline --config site.py --namespace <ns> --yes
+----
+
+. When you're ready to resume the namespace, apply its configuration:
++
+[source,cli]
+----
+ndd-admin namespace apply --config site.py --namespace <ns> --yes
+----
++
+The command completes and displays a message like the following, where `N` is the generation number:
++
+----
+Applied namespace <ns> (generation N)
+----
+
+. Check the status of the namespace:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- status
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant list
+----
+
+.Result
+The namespace is running again, and its tenant isn't listed as `inactive`.
+
+=== Back up the metadata store
+
+Backing up the metadata store protects the metadata for the namespaces that use it.
+
+.Steps
+. Back up the metadata store. Replace `<store>` with the name of the metadata store before you run the command:
++
+[source,cli]
+----
+ndd-admin metadata-store backup --config site.py --metadata-store <store>
+----
+
+.Result
+The command completes without errors.
+
+=== Rotate the volume keys of the metadata store
+
+Rotating the volume keys replaces the encryption keys of the metadata store volume.
+
+.Steps
+. Rotate the keys. Replace `<store>` with the name of the metadata store before you run the command:
++
+[source,cli]
+----
+ndd-admin metadata-store rotate-key --config site.py --metadata-store <store> --yes
+----
+
+.Result
+The command completes without errors.
 
 == Delete a tenant namespace
 
