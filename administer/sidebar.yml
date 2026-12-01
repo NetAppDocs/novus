@@ -1,0 +1,7 @@
+section: administer
+title: Administer
+entries:
+  - title: Manage AFF A90 for NetApp Novus systems
+    url: /administer/task-manage-a90-systems.html
+  - title: Manage tenants in Deployment Manager
+    url: /administer/task-manage-ndd-tenants.html
