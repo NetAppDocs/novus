@@ -1,0 +1,5 @@
+section: administer
+title: Administer
+entries:
+  - title: Upgrade ONTAP software
+    url: /administer/upgrade-ontap.html
