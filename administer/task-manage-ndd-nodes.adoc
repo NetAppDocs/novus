@@ -90,7 +90,7 @@ ndd-admin namespace mds-admin --namespace <ns> -- cluster status
 Draining a healthy node moves its subtrees to other nodes before you remove it, so the namespace keeps serving.
 
 [CAUTION]
-A drain refuses to run on an NDD node that owns the namespace root. There's no supported graceful decommission for the node that owns the root. Move the ownership of the root first, or plan an outage.
+A drain refuses to run on an NDD node that owns the namespace root, and there's no supported graceful decommission for that node. Move the ownership of the root first, or plan an outage.
 
 .Steps
 . Move the subtrees off the node. Replace `<mds_id>` with the ID of the node before you run the command:
