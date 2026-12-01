@@ -1,0 +1,174 @@
+---
+sidebar: sidebar
+permalink: administer/task-manage-ndd-nodes.html
+keywords: novus, novus data director, ndd, node, status, view, remove, drain, force-remove, node leave
+summary: "View the status of the Novus Data Director nodes in a Novus cluster, and remove a node permanently, after a failure, or in an emergency."
+---
+= View and remove Novus Data Director nodes
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+View the status of the Novus Data Director (NDD) nodes in a Novus cluster, and remove a node permanently or after a failure to keep metadata traffic serving.
+
+.About this task
+The `ndd-admin` command wraps `mds-admin`. Some operations run the `mds-admin` command through `ndd-admin`, in the form `ndd-admin namespace mds-admin --namespace <ns> --`.
+
+.Before you begin
+
+* The end-to-end validation run is complete.
+* You have access to the NDD command-line interface.
+
+== View NDD node status
+
+Viewing the status of the NDD nodes shows which nodes serve metadata traffic and whether the cluster is healthy. Use it for root cause analysis and break-fix work.
+
+.Steps
+. Check the status of all the nodes. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- status
+----
+
+. Optionally, check the status of one node. Replace `<ADDR>` with the address of the node:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> --host <ADDR> -- status
+----
+
+. List the tenants:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant list
+----
+
+. List the data servers that the namespace serves:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- ds list
+----
+
+. View the live metrics, including readiness and backend health:
++
+[source,cli]
+----
+ndd-admin namespace mds-top --namespace <ns>
+----
++
+To refresh the view every two seconds, add `-- -w 2` to the command.
+
+.Result
+Every node is listed at the expected lifecycle state, and every data server is online.
+
+== Remove an NDD node
+
+Removing an NDD node takes it out of the Novus cluster. Choose the variation that matches the condition of the node: permanent removal of a healthy node, removal of a node that's known to be dead, or emergency removal.
+
+[CAUTION]
+Removing a node is destructive. After a permanent removal, `ndd-admin` has no command to drop the host from the remaining nodes.
+
+.Before you begin
+Confirm that the cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
+
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
+
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+=== Remove a healthy NDD node permanently
+
+Draining a healthy node moves its subtrees to other nodes before you remove it, so the namespace keeps serving.
+
+[CAUTION]
+A drain refuses to run on an NDD node that owns the namespace root. There's no supported graceful decommission for the node that owns the root. Move the ownership of the root first, or plan an outage.
+
+.Steps
+. Move the subtrees off the node. Replace `<mds_id>` with the ID of the node before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- node drain <mds_id>
+----
+
+. Wait until the migration is idle:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- migration progress
+----
+
+. Confirm that the node owns nothing:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- subtree owned <mds_id>
+----
+
+. Remove the node:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- node leave <mds_id>
+----
+
+. Verify that the cluster is healthy:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+.Result
+The node is removed, and the cluster is healthy.
+
+=== Remove an NDD node that is known to be dead
+
+A node that's known to be dead can't be drained, so you remove it from a live node.
+
+.Steps
+. Confirm that a live node still answers. Replace `<live-host>` with the address of the live node before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- cluster status
+----
+
+. Remove the dead node from the live node. Replace `<mds_id>` with the ID of the dead node:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- node force-remove <mds_id>
+----
+
+.Result
+The dead node is removed from the cluster.
+
+=== Remove an NDD node in an emergency
+
+An emergency removal removes a node without draining it first. Use it only when you can't wait for a drain.
+
+.Steps
+. Remove the node from a live node. Replace `<live-host>` and `<mds_id>` with the address of the live node and the ID of the node to remove before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- node force-remove <mds_id>
+----
+
+.Result
+The node is removed from the cluster without a drain.

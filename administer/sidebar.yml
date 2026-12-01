@@ -1,0 +1,7 @@
+section: administer
+title: Administer
+entries:
+  - title: Add a Novus Data Director node group
+    url: /administer/task-add-ndd-node-group.html
+  - title: View and remove Novus Data Director nodes
+    url: /administer/task-manage-ndd-nodes.html
