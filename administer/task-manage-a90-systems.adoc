@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: administer/task-manage-a90-systems.html
-keywords: novus, deployment manager, aff a90, ontap data server, add, view, remove, inventory
-summary: "Use Deployment Manager to add, view, and remove AFF A90 for NetApp Novus systems so you can expand and maintain the storage capacity and performance of a Novus cluster."
+keywords: novus, deploy manager, aff a90, ontap data server, add, view, remove, inventory
+summary: "Use Novus Deploy Manager to add, view, and remove AFF A90 for NetApp Novus systems so you can expand and maintain the storage capacity and performance of a Novus cluster."
 ---
 = Manage AFF A90 for NetApp Novus systems
 :hardbreaks:
@@ -10,35 +10,13 @@ summary: "Use Deployment Manager to add, view, and remove AFF A90 for NetApp Nov
 :imagesdir: ../media/
 
 [.lead]
-Add, view, and remove AFF A90 for NetApp Novus systems in Deployment Manager to expand and maintain the storage capacity and performance of a Novus cluster.
+View, add, or remove AFF A90 for NetApp Novus systems in Novus Deploy Manager to expand and maintain the storage capacity and performance of a Novus cluster.
 
 .Before you begin
 
-* You're signed in to Deployment Manager.
+* You're signed in to Novus Deploy Manager.
 * The Novus cluster is already running.
 
-== Add an AFF A90 for NetApp Novus HA pair
-
-Adding an HA pair expands the storage and performance capacity of your Novus cluster. Each pair that you add appears as its own row on the Storage page.
-
-[NOTE]
-Deployment Manager can't add a node or another HA pair to an AFF A90 for NetApp Novus cluster that's already deployed. *Deploy Cluster* creates a separate two-node system, and *Use Existing Cluster* configures storage on a pair that's already running. Neither action joins a new pair into that cluster.
-
-.Steps
-. Open *ONTAP Data Servers*.
-. Select *Deploy Cluster*.
-. Choose how to add the HA pair:
-** To deploy a new HA pair, leave *Use Existing Cluster* cleared.
-** To onboard an HA pair that's already installed, select *Use Existing Cluster*.
-. Complete *Configure*.
-+
-Deployment Manager rejects a duplicate cluster name.
-. If you're deploying a new HA pair, complete *Validate network*.
-. Complete *Review and deploy*.
-. To add another HA pair, repeat these steps.
-
-.Result
-When the deployment finishes, its status is *Ready* with progress of 100, and the HA pair appears as a new row on the Storage page with its cluster management IP, node management IPs, and data LIF IPs. If the deployment fails, the status is *Failed* and the progress dialog shows the step that failed.
 
 == View AFF A90 for NetApp Novus systems
 
@@ -50,15 +28,38 @@ View the systems that are deployed in your Novus cluster and the configuration t
 The page lists every cluster, with its cluster name, cluster management IP, node management IPs, storage VMs, data LIF IPs, protocol, and status.
 . To see the saved configuration for a system, select the cluster name or select *View details*.
 
-== Remove an AFF A90 for NetApp Novus system from Deployment Manager
+== Add an AFF A90 for NetApp Novus HA pair
 
-Removing a system deletes its row from Deployment Manager. The system itself remains as it is.
+Adding an HA pair expands the storage and performance capacity of your Novus cluster. Each pair that you add appears as its own row on the Storage page.
 
 [NOTE]
-Delete removes the row from Deployment Manager only. It doesn't remove the HA pair from the Novus cluster.
+Novus Deploy Manager can't add a node or another HA pair to an AFF A90 for NetApp Novus cluster that's already deployed. *Deploy Cluster* creates a separate two-node system, and *Use Existing Cluster* configures storage on a pair that's already running. Neither action joins a new pair into that cluster.
+
+.Steps
+. Open *ONTAP Data Servers*.
+. Select *Deploy Cluster*.
+. Choose how to add the HA pair:
+** To deploy a new HA pair, leave *Use Existing Cluster* cleared.
+** To onboard an HA pair that's already installed, select *Use Existing Cluster*.
+. Complete *Configure*.
++
+Novus Deploy Manager rejects a duplicate cluster name.
+. If you're deploying a new HA pair, complete *Validate network*.
+. Complete *Review and deploy*.
+. To add another HA pair, repeat these steps.
+
+.Result
+When the deployment finishes, the HA pair appears as a new row on the Storage page with its cluster management IP, node management IPs, and data LIF IPs. If the deployment fails, the status is *Failed* and the progress dialog shows the step that failed.
+
+== Remove an AFF A90 for NetApp Novus system from Novus Deploy Manager
+
+Removing a system deletes its row from Novus Deploy Manager. The system itself remains as it is.
+
+[NOTE]
+Delete removes the row from Novus Deploy Manager only. It doesn't remove the HA pair from the Novus cluster.
 
 .Before you begin
-No Novus Data Director deployment uses the system. Deployment Manager refuses to delete a system that a Novus Data Director deployment still uses.
+Make sure that no Novus Data Director uses the system. Novus Deploy Manager refuses to delete a system that a Novus Data Director deployment still uses.
 
 .Steps
 . Open *ONTAP Data Servers*.
