@@ -10,20 +10,18 @@ summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace
 :imagesdir: ../media/
 
 [.lead]
-List, monitor, update, and remove Novus tenant namespaces with `ndd-admin` to inventory tenants, plan capacity, find the cause of slow performance, maintain namespaces, and off-board tenants.
+List, monitor, update, and remove Novus tenant namespaces to inventory tenants, plan capacity, find the cause of slow performance, maintain namespaces, and off-board tenants.
 
 .About this task
-A tenant has one global namespace, so a namespace and a tenant instance map one to one. The `ndd-admin` command wraps `mds-admin`, so you don't call `mds-admin` directly.
+A tenant has one global namespace, so a namespace and a tenant instance map one to one. 
 
 .Before you begin
 
-* The tenant and its global namespace exist.
-* The end-to-end validation run is complete.
-* You have access to the Novus Data Director (NDD) command-line interface.
+You must have access to the Novus Data Director (NDD) command-line interface.
 
 == List tenants and namespaces
 
-Listing tenants and namespaces gives you an inventory of the tenants in your deployment and where each namespace is served. Use it for inventory, root cause analysis, and break-fix work.
+Listing tenants and namespaces gives you an inventory of the tenants in your deployment and where each namespace is served. You can use it for inventory, root cause analysis, and break-fix work.
 
 .Steps
 . List the tenants, with their name, state, and virtual IP address. Replace `<ns>` with the namespace name before you run the command:
@@ -56,12 +54,9 @@ pmds-ls <path>
 pmds-find --tag <key=value>
 ----
 
-.Result
-The list is complete and reflects the current state, including newly created and deleted tenants.
-
 == Monitor tenant namespace usage and health
 
-Monitoring a tenant's namespace shows whether the NDD instance is healthy and how much of its quota and capacity the tenant uses. Use it for routine monitoring, capacity planning, and root cause analysis.
+Monitoring a tenant's namespace shows whether the NDD instance is healthy and how much of its quota and capacity the tenant uses. You can use it for routine monitoring, capacity planning, and root cause analysis.
 
 Usage for a tenant is assembled from several commands. There's no per-tenant usage report.
 
@@ -94,12 +89,9 @@ ndd-admin namespace mds-admin --namespace <ns> -- tenant show <name>
 ndd-admin namespace mds-top --namespace <ns>
 ----
 
-.Result
-You can tell whether the namespace is healthy and how much of its quota and capacity is used, so you can act before a limit is reached.
-
 == Monitor tenant namespace performance
 
-Monitoring performance shows how a tenant's metadata operations, layout grants, and data server health are behaving. Use it to narrow a slow tenant or client down to the NDD, the data server, or the client.
+Monitoring performance shows how a tenant's metadata operations, layout grants, and data server health are behaving. You can use it to narrow a slow tenant or client down to the NDD, the data server, or the client.
 
 .Steps
 . View the live performance of the namespace, and refresh it every two seconds. Replace `<ns>` with the namespace name before you run the command:
@@ -112,9 +104,6 @@ ndd-admin namespace mds-top --namespace <ns> -- -w 2
 . Review the metadata operations, layout grants, and data server health in the output.
 
 . Compare the results with the expected performance of the tenant to determine whether the slowdown is in the NDD, the data server, or the client.
-
-.Result
-You know whether the tenant's metadata and layout path is performing normally and where a slowdown originates.
 
 == Update a tenant namespace
 
@@ -178,9 +167,6 @@ ndd-admin namespace mds-admin --namespace <ns> -- status
 ndd-admin namespace mds-admin --namespace <ns> -- tenant list
 ----
 
-.Result
-The namespace is running again, and its tenant isn't listed as `inactive`.
-
 === Back up the metadata store
 
 Backing up the metadata store protects the metadata for the namespaces that use it.
@@ -192,9 +178,6 @@ Backing up the metadata store protects the metadata for the namespaces that use 
 ----
 ndd-admin metadata-store backup --config site.py --metadata-store <store>
 ----
-
-.Result
-The command completes without errors.
 
 === Rotate the volume keys of the metadata store
 
@@ -208,12 +191,9 @@ Rotating the volume keys replaces the encryption keys of the metadata store volu
 ndd-admin metadata-store rotate-key --config site.py --metadata-store <store> --yes
 ----
 
-.Result
-The command completes without errors.
-
 == Delete a tenant namespace
 
-Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. Use it to off-board a tenant, reclaim capacity, or recover from a failure.
+Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. You can use it to off-board a tenant, reclaim capacity, or recover from a failure.
 
 [CAUTION]
 Deleting a namespace is destructive. Deleting a whole tenant also requires manual cleanup of the AFF A90 for NetApp Novus systems and ONTAP.
