@@ -17,15 +17,13 @@ You have reported the problem and asked Customer Support to open a case.
 
 == Send an AutoSupport message from an AFF A90 for NetApp Novus system
 
-An AutoSupport message sends the log package from every node of the AFF A90 for NetApp Novus system to NetApp Support. Customer Support opens the case in SmartSolve with the category ONTAP or Platforms and uses the package. NetApp owns the case.
+An AutoSupport message sends the log package from every node of the AFF A90 for NetApp Novus system to NetApp Support. 
 
 .Before you begin
 
 * AutoSupport is enabled. It's enabled by default.
 * The cluster can reach NetApp Support.
-* You're signed in to NetApp Console local on the system as the cluster administrator.
-
-You can send the message from NetApp Console local or from the ONTAP command line.
+* You can send the message from NetApp Console local or from the ONTAP command line. If you are using NetApp Console local, you should be signed in on the AFF A90 for NetApp Novus system as the cluster administrator.
 
 [role="tabbed-block"]
 ====
@@ -67,12 +65,6 @@ AutoSupport sends a message from every node, and the history shows the status `s
 == Collect an NDD support bundle
 
 An NDD support bundle gives NetApp Support the diagnostic data of your Novus Data Director deployment. Tag the bundle with the case number so that it's associated with your case.
-
-[NOTE]
-The current Deployment Manager installation doesn't enable NDD ASUP, so Deployment Manager doesn't send this bundle. You send it with `ndd-admin`.
-
-.Before you begin
-NDD is installed.
 
 .Steps
 . Collect the bundle for your case. Replace `<ns>` with the namespace name and `<N>` with the case number before you run the command:
