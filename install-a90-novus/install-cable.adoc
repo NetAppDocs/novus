@@ -241,9 +241,9 @@ Connect the controllers and the NS224 storage shelves to a pair of storage switc
 
 * The storage switches are separate from the front-end switches on the HPS network. They connect the controllers to the NS224 storage shelves only.
 
-* The storage connections use 100GbE ports. Both shelf storage I/O cards, in slot 9 and slot 10, must be installed in each controller.
+* The storage connections use the 100GbE ports on the shelf storage I/O card in slot 9 of each controller.
 
-* Use one a-suffix port and one b-suffix port from different I/O cards on each controller. Connect the a-suffix ports to storage switch A and the b-suffix ports to storage switch B. Leave ports e9b and e10a uncabled.
+* Connect port e9a on each controller to storage switch A and port e9b on each controller to storage switch B.
 
 * Storage switch A and storage switch B are labels for the two redundant storage paths. They do not represent specific switch port numbers. Connect the cables to the storage switch ports that are identified in the NetApp-approved cabling worksheet for your AFF A90 for NetApp Novus configuration. Make sure that the worksheet matches the installed switch model and reference configuration file (RCF) version.
 
@@ -258,17 +258,17 @@ Connect the controllers and the NS224 storage shelves to a pair of storage switc
 .Steps
 . Connect the following controller storage ports to storage switch A:
 +
-* Controller A: e9a (slot 9)
-* Controller B: e9a (slot 9)
+* Controller A: e9a
+* Controller B: e9a
 +
 *100GbE cables*
 +
-image::../media/drw_novus_a90_restricted_storage_switch_controllers_ieops-3160.svg[Controller storage ports connected to storage switch A and storage switch B,width=800px]
+image::../media/drw_novus_a90_restricted_storage_switch_controllers_ieops-3160.svg[Controller slot 9 ports connected to storage switch A and storage switch B,width=800px]
 
 . Connect the following controller storage ports to storage switch B:
 +
-* Controller A: e10b (slot 10)
-* Controller B: e10b (slot 10)
+* Controller A: e9b
+* Controller B: e9b
 +
 *100GbE cables*
 
