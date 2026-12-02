@@ -21,7 +21,7 @@ Before you install your AFF A90 for NetApp Novus storage system, gather the requ
 
 * Node management IP addresses (one per controller) and the credentials for the controllers
 +
-You use the baseboard management controller (BMC) on each controller to assign the node management IP address. Most storage system controllers are managed through the Ethernet service port (wrench icon). Use the same credentials on all nodes.
+You assign the node management IP address when you link:install-power-hardware.html#step-5-prepare-for-the-netapp-novus-deployment[prepare for the NetApp Novus deployment]. The controllers are managed through the Ethernet service port (wrench icon). Use the same credentials on both controllers of an HA pair.
 +
 Refer to the https://hwu.netapp.com[Hardware Universe^] for the latest information.
 
@@ -39,7 +39,7 @@ Each data logical interface (LIF) requires a unique IP address. By default, each
 
 * Tenant VLAN ID, data subnet CIDR, gateway, and any static routes
 +
-Use one data VLAN, subnet, and gateway for each tenant for each ONTAP cluster. Share the VLAN across the data ports of the cluster. Maintain the same Layer 2 broadcast domain across both nodes of the HA pair so that LIFs can fail over.
+Use one data VLAN, subnet, and gateway for each tenant for each ONTAP cluster. Share the VLAN across the data ports of the cluster. Maintain the same Layer 2 broadcast domain across both controllers of the HA pair so that LIFs can fail over.
 
 * DNS domain names
 
@@ -47,48 +47,74 @@ Use one data VLAN, subnet, and gateway for each tenant for each ONTAP cluster. S
 
 * NTP server IP addresses
 
-* IP subnet for management network traffic.
-
 == Network requirements for the HPS network
-The HPS network carries data traffic between your clients, the NDD servers, and the storage system controllers. The two front-end switches are the storage-side leaf switches of the HPS network, and you connect each controller to both of them. For supported switches, see link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system].
+The HPS network carries data traffic between your clients, the NDD servers, and the storage system controllers. The two front-end switches are the storage-side leaf switches of the HPS network, and you connect each controller to both of them. The storage system supports any compatible 100G/400G front-end switches. For the switch installation steps, see link:install-hardware.html[Install the front-end switches and AFF A90 for NetApp Novus hardware in a cabinet or rack].
 
-Make sure that the HPS network meets the following requirements.
+Make sure that the HPS network meets the following requirements:
 
-* The network supports 400GbE connections for the controller data ports.
-* The network supports RoCEv2 from end to end between your clients and the data interfaces of the storage system.
-* Priority Flow Control (PFC) and Explicit Congestion Notification (ECN) are configured consistently across the fabric.
+* The network must support 400GbE connections for the controller data ports (e8a and e11a).
+* The network must support RoCEv2 from end to end between your clients and the data interfaces of the storage system.
+* Priority Flow Control (PFC) and Explicit Congestion Notification (ECN) must be configured consistently across the fabric.
 +
 By default, the controller data ports e8a and e11a use PFC flow control on PFC queue 3.
 
-* The entire network path supports the default ONTAP data MTU of 9000 bytes, plus any encapsulation overhead.
-* The network provides non-oversubscribed RDMA bandwidth.
-* Ports e8a and e11a are not configured as an interface group or an LACP bond. NFSv3 over RDMA is not supported on bonded ports.
-* Your clients can reach both the NDD service address and the data LIFs of the storage system. Clients read and write file data directly to the ONTAP data servers, so access to the NDD alone is not sufficient.
+* The entire network path must support the default ONTAP data MTU of 9000 bytes, plus any encapsulation overhead.
+* The network must provide non-oversubscribed RDMA bandwidth.
+* Ports e8a and e11a must not be configured as an interface group or an LACP bond. NFSv3 over RDMA is not supported on bonded ports.
+* Your clients must be able to reach both the NDD service address and the data LIFs of the storage system. Clients read and write file data directly to the ONTAP data servers, so access to the NDD alone is not sufficient.
 
 == Network requirements for the NDD servers
-Prepare the following information for the three physical NDD servers.
+The NDD servers are separate servers that run the metadata service. You or your partner provide them. They are not part of the AFF A90 for NetApp Novus storage system, and they are not the deployment host. The NDD servers are installed and configured separately, so this section lists the NDD server prerequisites only. Make sure that the NDD servers meet the following requirements:
 
-* The operating system and network configuration for each server must be complete before you deploy NetApp Novus.
+* You must have at least three NDD servers for each Novus deployment. Three NDD servers support at least one HA pair, so you do not need three servers for each controller.
+* The three NDD servers must be in three separate failure domains.
+* The NDD servers must be x86 servers that meet NetApp specifications. Bare metal servers are recommended for production. Virtual machines require NetApp approval.
+* Each NDD server must have two 400GbE network interface cards (NICs) with OSFP ports.
+* Each NDD server must run RHEL 9.8. Install the operating system and configure the host networking on each NDD server before you deploy NetApp Novus.
+
+Confirm the server model, CPU configuration, firmware, NICs, and sizing with your NetApp account team before you order the servers.
+
+Gather the following information for the three physical NDD servers:
+
 * A /31 point-to-point prefix for each eBGP peering session between an NDD server and the switch.
 * An NDD service anycast virtual IP (VIP) address, advertised as a /32 prefix.
 * The local and peer IP addresses, the local and peer AS numbers, the VLAN information, and the BFD settings for each BGP peer.
 
 == Access requirements
-Make sure that the following access is available.
+The deployment host and the Novus control plane are different components with different access requirements.
 
-* The deployment host can reach the management interfaces of all controllers and all three NDD servers.
-* The control plane can reach the cluster management interface of each HA pair over HTTPS (TCP port 443).
-* The deployment host and control plane can reach the NDD servers over SSH (TCP port 22 by default).
+Deployment host::
+The Linux computer that contains the deployment scripts, configuration files, packages, and tools. You run the deployment from this host. It deploys the AFF A90 for NetApp Novus storage system first, and then the NDD servers. The deployment scripts require Python 3.10 or later.
+
+Novus control plane::
+The management software that coordinates Novus inventory, resource placement, and provisioning across the AFF A90 for NetApp Novus storage systems and the NDD servers. The Novus control plane is not the routing control plane of your spine and leaf switches. The control plane access requirements apply only if you use the Novus control plane.
+
+Make sure that the deployment host has the following access:
+
+* Access to the management interfaces of all controllers, including the node management addresses and, after the cluster is created, the cluster management address of each HA pair. You also need valid ONTAP administrator credentials.
+* The data LIF addresses of the storage system. The deployment uses these addresses to define the NFS export locations (`<data-LIF-IP>:/<volume>`) in the NDD deployment configuration.
+* Network access to the data LIF addresses. Management access alone is not sufficient.
+// Source: Novus_AFF_A90_Deployment_Host_Data_Address_Requirements.txt. The script runbook requires deployment host access to the data LIFs but does not specify the operation, protocol, or port. Confirm with engineering whether this access is still required for the released script version.
+* SSH access to all three NDD servers (TCP port 22 by default). The account must have the privileges to install packages and configure local storage without an additional password prompt.
+
+If you use the Novus control plane, make sure that it has the following access:
+
+* Access to the cluster management interface of each HA pair over HTTPS (TCP port 443).
+* Access to the management interfaces of the NDD servers over SSH (TCP port 22 by default).
+
+Make sure that the following access is also available:
+
+* Each NDD server can reach each data LIF of the storage system over TCP port 2049. The NDD servers test-mount the NFS exports, verify write access, and register the volumes as data stores.
 * The NDD software uses TCP ports 2049, 50051, and 1186.
-* Clients and the NDD servers can access the NFS over RDMA services on the data LIFs of the storage system. Use tenant-scoped export policies to isolate tenant access.
+* Clients and the NDD servers can access the NFS over RDMA services on the data LIFs of the AFF A90 for NetApp Novus storage system. Use tenant-scoped export policies to isolate tenant access.
 
 // Source: Novus deployment specification (S2, S22). The firewall matrix is not complete. Confirm the transport, direction, and source and destination of the Data Director ports, BGP and BFD access, and any key server connectivity for the released version.
 
 == Cabling requirements
 
-* You have the appropriate number and type of cables and cable connectors for your storage system and switches. See the https://hwu.netapp.com[Hardware Universe^].
+* You have the appropriate number and type of cables and cable connectors for your storage system and front-end switches. See the https://hwu.netapp.com[Hardware Universe^].
 
-* You have the appropriate 400GbE cables for the controllers and switches. The transceivers and cable at both ends of each link must be mutually compatible and supported by the switch vendor
+* You have the appropriate 400GbE cables for the connections between the controllers and the front-end switches. The transceivers and cable at both ends of each link must be mutually compatible and supported by the switch vendor.
 
 .What's next?
 After reviewing the network requirements, you link:install-cable.html[cable the controllers for your AFF A90 for NetApp Novus storage system].

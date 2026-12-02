@@ -1,25 +1,34 @@
 ---
 permalink: install-a90-novus/install-power-hardware.html
 sidebar: sidebar
-keywords: aff a90 for netapp novus, novus, power controllers, power on, deployment
-summary: "Power on the AFF A90 for NetApp Novus storage shelves and controllers, verify the connections, and prepare the controllers for the NetApp Novus deployment."
+keywords: aff a90 for netapp novus, novus, front-end switches, power controllers, power on, deployment
+summary: "Power on the front-end switches and the AFF A90 for NetApp Novus storage shelves and controllers, verify the connections, and prepare the controllers for the NetApp Novus deployment."
 ---
 = Power on an AFF A90 for NetApp Novus storage system
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-After you install the rack hardware and cables for your AFF A90 for NetApp Novus storage system, power on the shelves and controllers, and then prepare the controllers for the NetApp Novus deployment.
+After you rack the hardware and install the cables for your AFF A90 for NetApp Novus storage system, power on the front-end switches, shelves, and controllers, and then prepare the controllers for the NetApp Novus deployment.
 
 If your configuration includes NS224 storage shelves, power on the shelves and assign their shelf IDs before you power on the controllers. The internal drives use the fixed shelf ID 00, so assign each NS224 shelf a different ID.
 
 .Before you begin
 
 * Make sure that you completed the racking, power preparation, and the HA, cluster, HPS network, management, and storage shelf cabling.
-* Make sure that you powered on the front-end switches.
+* Make sure that the three Novus Data Director (NDD) servers are installed, cabled, and powered on, and that the operating system and networking are prepared on each server. The NDD servers are installed separately from the AFF A90 for NetApp Novus storage system, and this topic does not cover them.
 * Make sure you have a laptop, terminal emulation software, the console cable provided with your storage system, and an available IP address on the management subnet.
 
-== Step 1: Power on the storage shelves
+== Step 1: Power on the front-end switches
+
+Power on the two front-end switches before you power on the storage system. Your network administrator typically completes the switch configuration. The NetApp Novus deployment does not configure your switches. Complete the switch configuration, VLANs, routes, ACLs, and BGP peers before you deploy NetApp Novus.
+
+.Steps
+. If the front-end switches are not yet powered on, plug the power cords for the switches into the power sources.
+
+. Power on each switch.
+
+== Step 2: Power on the storage shelves
 
 If your configuration includes NS224 storage shelves, power on the shelves and assign each shelf a unique ID before you power on the controllers, so that you can identify each shelf.
 
@@ -36,7 +45,7 @@ Do not use shelf ID 00, which is assigned to the internal drives.
 
 // Source: The shelf power-on and shelf ID steps are based on the standard NS224 procedure. They are not independently verified for the A90 for Novus system. Confirm the shelf ID values and the power-on behavior of the NSM modules before publishing.
 
-== Step 2: Power on the controllers
+== Step 3: Power on the controllers
 
 Power on the storage controllers.
 
@@ -75,7 +84,7 @@ image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 for NetAp
 
 // Source: Eight minutes is the AFF A90 reference boot duration. It is not independently verified for the A90 for Novus system. The Novus hardware TOI states that power-up is similar to the A90. A finalized Novus power-on procedure is not established.
 
-== Step 3: Verify the connections
+== Step 4: Verify the connections
 
 After the controllers start, verify the HPS network and management connections.
 
@@ -84,9 +93,10 @@ After the controllers start, verify the HPS network and management connections.
 
 . Verify that the controllers can reach your management network.
 
-== Step 4: Prepare for the NetApp Novus deployment
+== Step 5: Prepare for the NetApp Novus deployment
 
 After you power on your storage system, prepare the controllers for the NetApp Novus deployment.
+
 .Steps
 . Access the BMC on each controller and assign the node management IP address.
 
@@ -94,13 +104,12 @@ After you power on your storage system, prepare the controllers for the NetApp N
 +
 The NetApp Novus deployment expects the same credentials on all nodes.
 
-. Verify that the deployment host can reach the management interfaces of both controllers and all three Novus Data Director (NDD) servers.
-
-. Confirm that the three NDD servers are powered on and that the operating system and networking are prepared.
+. Verify that the deployment host can reach the management interfaces of both controllers.
 
 . Leave the controllers unclustered.
 +
 Do not continue with the manual cluster creation procedure for a standard AFF A90 system. The NetApp Novus deployment creates one two-node ONTAP cluster for each HA pair, creates the storage exports and the metadata services, and registers the exports in the Novus namespace.
 
 .What's next?
+// TODO: Link to the Deploy NetApp Novus topic when it is published.
 After you've turned on your AFF A90 for NetApp Novus storage system and prepared the controllers, you deploy NetApp Novus.

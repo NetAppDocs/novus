@@ -2,16 +2,16 @@
 permalink: install-a90-novus/install-overview.html
 sidebar: sidebar
 keywords: aff a90 for netapp novus, novus, install, setup, workflow, deployment, install, deploy, installing, deploying
-summary: "Review requirements, prepare your site, install the front-end switches, then install, cable, and power on each HA pair to set up an AFF A90 for NetApp Novus system."
+summary: "Prepare your site, install the front-end switches, install and cable each HA pair, power on the front-end switches and each HA pair, and then deploy NetApp Novus on your AFF A90 for NetApp Novus system."
 ---
 = Installation and setup workflow for AFF A90 for NetApp Novus storage systems
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-To install your AFF A90 for NetApp Novus system, you review the hardware requirements, prepare your site, install the front-end switches, and then install, cable, and power on each HA pair. You repeat the procedure for every HA pair in your Novus configuration before you deploy NetApp Novus.
+To install your AFF A90 for NetApp Novus system, first prepare the site. Then install the front-end switches, install and cable each HA pair in your Novus configuration, power on the front-end switches, and power on each HA pair. After all HA pairs are powered on, deploy NetApp Novus.
 
-NOTE: You always install an AFF A90 storage system as an HA pair of two controllers. Complete steps 4 through 7 for the first HA pair, and then repeat them for each additional HA pair in your Novus configuration.
+NOTE: You always install an AFF A90 storage system as an HA pair of two controllers. Install and power on the front-end switches only once. Repeat the storage system installation, cabling, and power-on tasks for each HA pair in your Novus configuration.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png[One]link:install-requirements.html[Review installation requirements]
 [role="quick-margin-para"]
@@ -19,24 +19,16 @@ Review the equipment and tools needed to install your storage system and review 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png[Two]link:install-prepare.html[Prepare to install the AFF A90 for NetApp Novus storage system]
 [role="quick-margin-para"]
-To prepare to install your system, you need to get the site ready, check the environmental and electrical requirements, and confirm there's enough rack space for the storage system, any storage shelves, the front-end switches, and the Novus Data Director servers. Then, unpack the equipment, compare its contents to the packing slip, and register the hardware to access support benefits.
+To prepare to install your system, you need to get the site ready, check the environmental and electrical requirements, and confirm there's enough rack space for the storage system, any storage shelves, and the front-end switches. Then, unpack the equipment, compare its contents to the packing slip, and register the hardware to access support benefits.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three]link:install-switches.html[Install the front-end switches for your AFF A90 for NetApp Novus storage system]
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three]link:install-hardware.html[Install the front-end switches and the hardware for the AFF A90 for NetApp Novus storage system]
 [role="quick-margin-para"]
-Install the two Cisco Nexus front-end switches in the cabinet or rack. The switches must support 400GbE and RoCEv2.
+Install the two front-end switches once. The switches must be compatible 100G/400G front-end switches that support RoCEv2. Then, for each HA pair, install the rail kits for the two controllers and any storage shelves, and install and secure your storage system and shelves in the cabinet or rack. Finally, attach cable management devices to the rear of the storage system for organized cable routing.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four]link:install-hardware.html[Install the hardware for the AFF A90 for NetApp Novus storage system]
-[role="quick-margin-para"]
-For each HA pair, install the rail kits for the two controllers and any storage shelves, and then install and secure your storage system and shelves in the cabinet or rack. Finally, attach cable management devices to the rear of the storage system for organized cable routing.
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five]link:install-cable.html[Cable the controllers for the AFF A90 for NetApp Novus storage system]
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four]link:install-cable.html[Cable the controllers for the AFF A90 for NetApp Novus storage system for each HA pair]
 [role="quick-margin-para"]
 Review the link:a90-novus-cable-overview.html[supported configurations] and link:install-network-reqs.html[network requirements]. Then, for each HA pair, connect the two controllers directly to each other for HA and cluster traffic, and connect the controllers to the two front-end switches, the management network, and any NS224 storage shelves.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png[Six]link:power-on-configure-switch.html[Power on the front-end switches]
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five]link:install-power-hardware.html[Power on the front-end switches and the AFF A90 for NetApp Novus storage system]
 [role="quick-margin-para"]
-Power on the two front-end switches for your AFF A90 for NetApp Novus storage system. Your network administrator completes the switch configuration.
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-7.png[Seven]link:install-power-hardware.html[Power on the AFF A90 for NetApp Novus storage system]
-[role="quick-margin-para"]
-For each HA pair, power on any storage shelves and assign their shelf IDs. Then connect the laptop or console to a controller, and connect both controllers to the power sources. After you power on the last HA pair, deploy NetApp Novus.
+Power on the two front-end switches once. Your network administrator completes the switch configuration. Then, for each HA pair, power on any storage shelves and assign their shelf IDs. Then connect the laptop or console to a controller, and connect both controllers to the power sources. After you power on the last HA pair, deploy NetApp Novus.
