@@ -10,22 +10,18 @@ summary: "Delete a Novus tenant to off-board a customer, remove its namespace wi
 :imagesdir: ../media/
 
 [.lead]
-Delete a tenant to off-board a customer and reclaim the capacity of the AFF A90 for NetApp Novus systems that backed it.
+Delete a tenant to reclaim the capacity of the AFF A90 for NetApp Novus systems that backed it.
 
 .About this task
-Deleting a tenant is a multi-step process that is partly manual. The `ndd-admin` command removes the namespace and, optionally, the metadata store, but it doesn't remove the ONTAP storage that backed the tenant. You delete that storage yourself. Deployment Manager has no delete-tenant workflow, so you delete a tenant from the command line.
-
-[NOTE]
-No single command or user interface removes a tenant end to end. You must delete the ONTAP volumes and storage VMs manually.
+When you delete a tenant, you use the `ndd-admin` command to remove the namespace and, optionally, the metadata store, but it doesn't remove the ONTAP storage that backed the tenant. You delete that storage yourself. 
 
 [CAUTION]
-Deleting a tenant is destructive. You can't undo it with this procedure.
+Deleting a tenant is destructive. You can't undo this procedure.
 
 .Before you begin
 
-* The tenant namespace exists and is applied.
 * You have the site configuration file and root SSH access to the NDD admin host.
-* You have ONTAP administrator access to the data servers that back the tenant.
+* You have ONTAP administrator access to the ONTAP data servers that back the tenant.
 
 .Steps
 . List the data servers that the namespace uses. Replace `<ns>` with the namespace name before you run the command:
@@ -35,7 +31,7 @@ Deleting a tenant is destructive. You can't undo it with this procedure.
 ndd-admin namespace mds-admin --namespace <ns> -- ds list
 ----
 +
-Each entry is a data server, shown as a LIF and a junction path. Note the data servers and the metadata store, because you need them later. Run this command before you destroy the namespace, because the list isn't available afterward.
+Each entry is an ONTAP data server, shown as a LIF and a junction path. Note the data servers and the metadata store, because you need them later. Run this command before you destroy the namespace, because the list isn't available afterward.
 
 . Stop the namespace and keep its data:
 +
@@ -59,7 +55,7 @@ When the command completes, it displays the following message:
 Destroyed namespace <ns>
 ----
 
-. On each data server that you noted in the first step, delete the volumes that backed the tenant. Replace `<svm_name>` and `<volume_name>` with the names of the storage VM and the volume before you run the commands:
+. On each ONTAP data server that you noted in the first step, delete the volumes that backed the tenant. Replace `<svm_name>` and `<volume_name>` with the names of the storage VM and the volume before you run the commands:
 +
 [source,cli]
 ----
@@ -79,7 +75,7 @@ vserver delete -vserver <svm_name>
 ----
 
 .Result
-The namespace is removed, and the volumes and storage VMs that backed the tenant are deleted. The capacity is reclaimed.
+The namespace is removed, and the ONTAP volumes and storage VMs that backed the tenant are deleted. The capacity is reclaimed.
 
 .What's next
 If you used the `--destroy-metadata-store` option and you want to reuse the tenant name, wipe the metadata store volume through Tenancy first.
