@@ -255,8 +255,6 @@ Connect the controllers and the NS224 storage shelves to a pair of storage switc
 
 * For the maximum number of shelves supported with storage switches and the supported cables, see the link:https://hwu.netapp.com[NetApp Hardware Universe^].
 
-// Source: Novus_AFF_A90_Slot_9_Slot_10_Switch_Storage_Cabling.txt and Novus_AFF_A90_Switch_Storage_Cabling_Qualifications.txt. The e9a/e10b controller pair is the candidate pair from the general ONTAP port-pairing rules and requires engineering approval for Novus. The maximum shelf count, numbered switch ports, cable and optic types, and any copper and optical media-mixing restriction are not confirmed. The cabling diagrams for this step are new drafts. Verify that each diagram matches the ports listed in the steps.
-
 .Steps
 . Connect the following controller storage ports to storage switch A:
 +
