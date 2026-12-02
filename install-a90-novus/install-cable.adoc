@@ -272,19 +272,19 @@ image::../media/drw_novus_a90_restricted_storage_switch_controllers_ieops-3160.s
 +
 *100GbE cables*
 
-. Connect the NSM A ports on each shelf to storage switch A and storage switch B:
+. Connect the following ports on each shelf to storage switch A:
 +
-* NSM A to storage switch A: e0a (NSM100) or e1a (NSM100B)
-* NSM A to storage switch B: e0b (NSM100) or e1b (NSM100B)
+* NSM A: e0a (NSM100) or e1a (NSM100B)
+* NSM B: e0a (NSM100) or e1a (NSM100B)
 +
 *100GbE cables*
 +
 image::../media/drw_novus_a90_restricted_storage_switch_shelf_ieops-3161.svg[NSM A and NSM B ports connected to storage switch A and storage switch B,width=800px]
 
-. Connect the NSM B ports on each shelf to storage switch A and storage switch B:
+. Connect the following ports on each shelf to storage switch B:
 +
-* NSM B to storage switch A: e0a (NSM100) or e1a (NSM100B)
-* NSM B to storage switch B: e0b (NSM100) or e1b (NSM100B)
+* NSM A: e0b (NSM100) or e1b (NSM100B)
+* NSM B: e0b (NSM100) or e1b (NSM100B)
 +
 *100GbE cables*
 
