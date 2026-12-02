@@ -22,6 +22,7 @@ To install your storage system, confirm that the site and the cabinet or rack th
 ** 4U for the storage system (one HA pair)
 ** 2U for each NS224 storage shelf (one or two shelves)
 ** Space for the two front-end switches
+** Space for the two storage switches, if you connect the storage shelves through storage switches
 +
 NOTE: The storage system requires a standard 19-inch, four-post cabinet or rack.
 
@@ -51,10 +52,12 @@ a|* Bezel
 * Cable management device
 * Storage system
 * NS224 storage shelves (optional)
+* Storage switches for switch-attached storage shelves (optional)
 * Rail kits with instructions (optional)
 a|
 * Management Ethernet cables (RJ-45 cables)
 * Network cables
+* 100GbE cables for storage switch connections (optional)
 * Power cords
 * USB-C serial console cable |
 |===

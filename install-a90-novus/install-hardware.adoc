@@ -59,6 +59,8 @@ NOTE: If the airflow for your switches is configured for port-side intake, insta
 
 .. Connect the management port on each switch to a management switch (if ordered) or directly to your management network. If you installed a pass-through panel, route each management cable through the panel.
 
+. If you connect the storage shelves through storage switches, install the two storage switches in the cabinet or rack near the storage shelves, using the instructions from your switch vendor. Connect the power and management cables in the same way as for the front-end switches.
+
 . Install the rail kits for your storage system and for each NS224 storage shelf, using the instructions included with the kits.
 
 . Install and secure your storage system in the cabinet or rack:

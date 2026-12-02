@@ -31,7 +31,7 @@ Refer to the https://hwu.netapp.com[Hardware Universe^] for the latest informati
 +
 The cluster management IP address is a unique IP address for the cluster management interface used by the cluster administrator to access the admin storage VM and manage the cluster. You can obtain this IP address from the administrator responsible for assigning IP addresses in your organization.
 
-* Management IP addresses for each of the three Novus Data Director (NDD) servers and for all applicable switches
+* Management IP addresses for each of the three Novus Data Director (NDD) servers and for all applicable switches.
 
 * Data IP addresses
 +

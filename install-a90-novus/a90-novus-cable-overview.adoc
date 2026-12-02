@@ -18,7 +18,7 @@ The e8a (slot 8) and e11a (slot 11) ports on each AFF A90 for NetApp Novus contr
 
 NOTE: The AFF A90 for NetApp Novus storage system supports only switchless HA and cluster connections. Do not use a cluster or HA switch. Switchless applies only to the HA and cluster connections. You must still connect each controller to two front-end switches on the HPS network for data traffic.
 
-Each AFF A90 for NetApp Novus HA pair also supports one or two NS224 storage shelves. You cable each controller directly to the NSM modules on the shelves, so the shelf connections do not use a switch.
+Each AFF A90 for NetApp Novus HA pair also supports one or two NS224 storage shelves. You cable each controller directly to the NSM modules on the shelves, so the shelf connections do not use a switch. As an additional option, you can cable the controllers and shelves through a pair of storage switches to connect more shelves. The storage switches are separate from the front-end switches.
 
 image:../media/drw_a90_novus_cable_overview_ieops-3154.svg[AFF A90 for NetApp Novus storage system example cabling, width=1000px]
 
@@ -26,6 +26,21 @@ image:../media/drw_a90_novus_cable_overview_ieops-3154.svg[AFF A90 for NetApp No
 The NDD servers are cabled separately from the controllers, and the cables listed for the controllers in this topic do not apply to them. The NDD servers do not connect directly to the controllers. Each of the minimum three NDD servers connects through its two 400GbE NICs to two different leaf switches on the HPS network, so that the loss of one link or switch does not interrupt access. The fabric must let every NDD server reach the controller data LIFs. Clients then transfer file data directly to the controllers, not through the NDD servers.
 
 For NDD server interface names, switch ports, and cable part numbers, use your approved site cabling plan. For information about the NDD requirements, see the Novus Data Director section in link:../get-started/requirements.html#novus-data-director[Novus requirements].
+
+== NDD server hardware specifications
+The NDD servers are qualified third-party x86 servers. Each NDD server must meet the following hardware specifications.
+
+[cols="1,2",options="header"]
+|===
+| Component | Specification
+| CPU | Single-socket x86 with 128 cores
+| Memory | 1TB RAM
+| Storage fabric network interface cards (NICs) | Two 400GbE ports for each NDD server
+| Metadata persistence | Local NVMe drives
+| NVMe protection | Mirrored (RAID1)
+| Security hardware | Trusted Platform Module (TPM), used to hold the metadata encryption keys
+| Deployment unit | Three NDD servers for each node group
+|===
 
 == Supported hardware components
 Review the compatible front-end switches and cable types for the AFF A90 for NetApp Novus storage system.
@@ -39,10 +54,12 @@ a|
 NS224
 a|
 * Compatible 100G/400G front-end switches
+* Storage switches for switch-attached storage shelves (optional). See the https://hwu.netapp.com[NetApp Hardware Universe^] for supported switches.
 a|
 * 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (HA connections)
 * 100GbE QSFP-to-QSFP copper direct-attach cable (cluster connections)
 * 100GbE cables (disk shelf to controller connections)
+* 100GbE cables (controller and disk shelf to storage switch connections, for switch-attached storage shelves)
 * 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (controller to front-end switch connections on the HPS network)
 * RJ-45 cables for management connections
 |===

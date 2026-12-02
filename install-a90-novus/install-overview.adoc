@@ -23,11 +23,11 @@ To prepare to install your system, you need to get the site ready, check the env
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three]link:install-hardware.html[Install the front-end switches and the hardware for the AFF A90 for NetApp Novus storage system]
 [role="quick-margin-para"]
-Install the two front-end switches once. The switches must be compatible 100G/400G front-end switches that support RoCEv2. Then, for each HA pair, install the rail kits for the two controllers and any storage shelves, and install and secure your storage system and shelves in the cabinet or rack. Finally, attach cable management devices to the rear of the storage system for organized cable routing.
+Install the two front-end switches once. The switches must be compatible 100G/400G front-end switches that support RoCEv2. Then, for each HA pair, install the rail kits for the two controllers and any storage shelves, and install and secure your storage system and shelves in the cabinet or rack. If you use storage switches for the shelf connections, install them as well. Finally, attach cable management devices to the rear of the storage system for organized cable routing.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four]link:install-cable.html[Cable the controllers for the AFF A90 for NetApp Novus storage system for each HA pair]
 [role="quick-margin-para"]
-Review the link:a90-novus-cable-overview.html[supported configurations] and link:install-network-reqs.html[network requirements]. Then, for each HA pair, connect the two controllers directly to each other for HA and cluster traffic, and connect the controllers to the two front-end switches, the management network, and any NS224 storage shelves.
+Review the link:a90-novus-cable-overview.html[supported configurations] and link:install-network-reqs.html[network requirements]. Then, for each HA pair, connect the two controllers directly to each other for HA and cluster traffic, and connect the controllers to the two front-end switches, the management network, and any NS224 storage shelves. You can cable the shelves directly to the controllers or through two storage switches.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five]link:install-power-hardware.html[Power on the front-end switches and the AFF A90 for NetApp Novus storage system]
 [role="quick-margin-para"]

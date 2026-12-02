@@ -21,7 +21,7 @@ If your configuration includes NS224 storage shelves, power on the shelves and a
 
 == Step 1: Power on the front-end switches
 
-Power on the two front-end switches before you power on the storage system. Your network administrator typically completes the switch configuration. The NetApp Novus deployment does not configure your switches. Complete the switch configuration, VLANs, routes, ACLs, and BGP peers before you deploy NetApp Novus.
+Power on the two front-end switches before you power on the storage system. If you connect the storage shelves through storage switches, also power on the two storage switches. Your network administrator typically completes the switch configuration. The NetApp Novus deployment does not configure your switches. Complete the switch configuration, VLANs, routes, ACLs, and BGP peers before you deploy NetApp Novus.
 
 .Steps
 . If the front-end switches are not yet powered on, plug the power cords for the switches into the power sources.
