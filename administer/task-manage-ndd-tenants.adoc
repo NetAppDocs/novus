@@ -23,28 +23,23 @@ Provisioning an NDD deployment reserves AFF A90 for NetApp Novus nodes for the t
 
 .Before you begin
 
-* Enough free nodes remain for the throughput that you need. A node that's assigned to another tenant can't be used.
-* The three NDD hosts, one primary and two replicas, are reachable by SSH from the console server.
-* The NDD package is available to install on the hosts.
+* You must have enough free nodes remain for the throughput that you need. A node that's assigned to another tenant can't be used.
+* The three NDD hosts, one primary and two replicas, must be reachable by SSH from the console server.
+* The NDD package must be available to install on the hosts.
 
 .Steps
 . Open *Novus Data Director*.
 . Select *Provision Novus Data Director*.
-. Enter the tenant name, the primary IP, the two replica IPs, the SSH user, and the target throughput.
+. Enter the tenant name and required information, and then select *Save*.
 +
-Provisioning uses the three management IPs.
-. Optionally, enter up to three client IPs.
-+
-Client IPs are kept for reference only.
-. Optionally, enter the IOPS.
-+
-IOPS doesn't determine which nodes are selected.
+* Provisioning uses the three management IPs. You can optionally enter up to three client IPs. Client IPs are kept for reference only.
+
 . Select the AFF A90 for NetApp Novus clusters, and then select the nodes.
 +
 The throughput that you entered sets how many nodes are required. Nodes that are already assigned to another tenant aren't offered.
 . Validate your entries.
 +
-The form rejects a duplicate tenant name, a duplicate IP, a wrong node count, and a node that's already reserved.
+You can't use a duplicate tenant name, a duplicate IP, a wrong node count, or a node that's already reserved.
 . Review your entries, and then submit.
 
 .Result
@@ -73,4 +68,3 @@ After a deployment finishes, you can't change the tenant. Delete removes the Nov
 . Open *Novus Data Director*.
 . Select the deployment that you want to delete.
 . Select *Delete*.
-
