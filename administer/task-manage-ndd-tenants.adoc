@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
 permalink: administer/task-manage-ndd-tenants.html
-keywords: novus, deployment manager, tenant, novus data director, ndd, provision, delete
-summary: "Use Deployment Manager to provision a Novus Data Director deployment for a tenant, view tenant deployments and their data server nodes, and delete a deployment."
+keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete
+summary: "Use Novus Deploy Manager to provision a Novus Data Director deployment for a tenant, view tenant deployments and their data server nodes, and delete a deployment."
 ---
-= Manage tenants in Deployment Manager
+= Manage tenants in Novus Deploy Manager
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/
@@ -14,7 +14,7 @@ Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp
 
 .Before you begin
 
-* You're signed in to Deployment Manager.
+* You're signed in to Novus Deploy Manager.
 * At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:task-manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
 
 == Provision an NDD deployment for a tenant
@@ -67,12 +67,10 @@ The record shows the saved name, IPs, throughput, and selected AFF A90 for NetAp
 Deleting an NDD deployment releases the nodes that were dedicated to the tenant. There's no separate step that only detaches the nodes.
 
 [NOTE]
-After a deployment finishes, you can't change the tenant. Delete removes the Deployment Manager record only. NDD remains installed on the three hosts.
+After a deployment finishes, you can't change the tenant. Delete removes the Novus Deploy Manager record only. NDD remains installed on the three hosts.
 
 .Steps
 . Open *Novus Data Director*.
 . Select the deployment that you want to delete.
 . Select *Delete*.
 
-.Result
-The record is removed from the list.
