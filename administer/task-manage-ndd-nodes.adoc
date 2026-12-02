@@ -10,10 +10,7 @@ summary: "View the status of the Novus Data Director nodes in a Novus cluster, a
 :imagesdir: ../media/
 
 [.lead]
-View the status of the Novus Data Director (NDD) nodes in a Novus cluster, and remove a node permanently or after a failure to keep metadata traffic serving.
-
-.About this task
-The `ndd-admin` command wraps `mds-admin`. Some operations run the `mds-admin` command through `ndd-admin`, in the form `ndd-admin namespace mds-admin --namespace <ns> --`.
+You can view the status of the Novus Data Director (NDD) nodes to determine if your cluster is healthy and remove nodes that are unhealthy or that are no longer needed.
 
 .Before you begin
 
@@ -62,12 +59,10 @@ ndd-admin namespace mds-top --namespace <ns>
 +
 To refresh the view every two seconds, add `-- -w 2` to the command.
 
-.Result
-Every node is listed at the expected lifecycle state, and every data server is online.
 
 == Remove an NDD node
 
-Removing an NDD node takes it out of the Novus cluster. Choose the variation that matches the condition of the node: permanent removal of a healthy node, removal of a node that's known to be dead, or emergency removal.
+Removing an NDD node takes it out of the Novus cluster. Choose the variation that matches the condition of the node: permanent removal of a healthy node, removal of a node that's known to be nonresponsive, or emergency removal.
 
 [CAUTION]
 Removing a node is destructive. After a permanent removal, `ndd-admin` has no command to drop the host from the remaining nodes.
@@ -87,10 +82,10 @@ ndd-admin namespace mds-admin --namespace <ns> -- cluster status
 
 === Remove a healthy NDD node permanently
 
-Draining a healthy node moves its subtrees to other nodes before you remove it, so the namespace keeps serving.
+Before removing a healthy node, you should transfer its metadata-serving responsibilities to another node a healthy node, so the namespace keeps serving.
 
 [CAUTION]
-A drain refuses to run on an NDD node that owns the namespace root, and there's no supported graceful decommission for that node. Move the ownership of the root first, or plan an outage.
+You cannot transfer the metadata-serving responsibilities of an NDD node that owns the namespace root.  There's no supported graceful decommission for that node. Move the ownership of the root first, or plan an outage.
 
 .Steps
 . Move the subtrees off the node. Replace `<mds_id>` with the ID of the node before you run the command:
@@ -133,42 +128,33 @@ ndd-admin namespace mds-admin --namespace <ns> -- doctor
 ndd-admin namespace mds-admin --namespace <ns> -- cluster status
 ----
 
-.Result
-The node is removed, and the cluster is healthy.
+=== Remove an unhealthy NDD node that is known to be nonresponsive
 
-=== Remove an NDD node that is known to be dead
-
-A node that's known to be dead can't be drained, so you remove it from a live node.
+When a node becomes unhealthy and loses its metadata service heartbeat, it also loses its ability to transfer its metadata-serving responsibilities to another node. When this happens, you must use another operational node to remove the unhealthy, nonresponsive node from the cluster.
 
 .Steps
-. Confirm that a live node still answers. Replace `<live-host>` with the address of the live node before you run the command:
+. Confirm that a operational node still answers. Replace `<operational-host>` with the address of the operational node before you run the command:
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- cluster status
+ndd-admin namespace mds-admin --namespace <ns> --host <operational-host> -- cluster status
 ----
 
-. Remove the dead node from the live node. Replace `<mds_id>` with the ID of the dead node:
+. Remove the nonresponsive node from the operational node. Replace `<mds_id>` with the ID of the nonresponsive node:
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- node force-remove <mds_id>
+ndd-admin namespace mds-admin --namespace <ns> --host <operational-host> -- node force-remove <mds_id>
 ----
-
-.Result
-The dead node is removed from the cluster.
 
 === Remove an NDD node in an emergency
 
-An emergency removal removes a node without draining it first. Use it only when you can't wait for a drain.
+It is best practice to transfer a node’s metadata-servicing responsibilities to another operational node, before removing the node from the cluster. You should remove a node without first transferring its metadata-serving responsibilities in an emergency only.
 
 .Steps
-. Remove the node from a live node. Replace `<live-host>` and `<mds_id>` with the address of the live node and the ID of the node to remove before you run the command:
+. Remove the node from an operational node. Replace `<operational-host>` and `<mds_id>` with the address of the operational node and the ID of the node to remove before you run the command:
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> --host <live-host> -- node force-remove <mds_id>
+ndd-admin namespace mds-admin --namespace <ns> --host <operational-host> -- node force-remove <mds_id>
 ----
-
-.Result
-The node is removed from the cluster without a drain.
