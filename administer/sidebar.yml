@@ -3,5 +3,8 @@ title: Administer
 entries:
   - title: Upgrade ONTAP software
     url: /administer/upgrade-ontap.html
+  - title: Upgrade NDD software
+    url: /administer/upgrade-ndd.html      
   - title: Delete a Novus tenant
     url: /administer/task-delete-tenant.html
+ 
