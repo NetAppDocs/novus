@@ -47,7 +47,7 @@ Tenant-scoped maintenance and recovery::
 Separate metadata stores allow backup, restore, and catalogue-management operations to target an individual tenant. Tenant-specific service failures and maintenance can therefore have a narrower impact than operations on a database shared across customers, although physical-host failures remain cross-tenant events.
 
 Resource allocation aligned to customer needs::
-Providers can size metadata processing and catalogue memory for each tenant and apply CPU, memory, and task limits to its MDS and database processes. These controls help manage competing workloads on shared hosts; data-volume throughput and IOPS controls are handled separately through ONTAP QoS.
+Providers can size metadata processing and catalogue memory for each tenant and apply CPU, memory, and task limits to its MDS and database processes. These controls help manage competing workloads on shared hosts; data-volume throughput and IOPS controls are handled separately through ONTAP.
 
 == Enforcing multitenancy through isolation
 
