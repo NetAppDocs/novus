@@ -1,7 +1,7 @@
 section: administer
 title: Administer
 entries:
+  - title: Upgrade ONTAP software
+    url: /administer/upgrade-ontap.html
   - title: Delete a Novus tenant
     url: /administer/task-delete-tenant.html
-  - title: Send support data to NetApp Support
-    url: /administer/task-send-support-data.html
