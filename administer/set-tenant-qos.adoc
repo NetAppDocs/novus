@@ -1,0 +1,34 @@
+---
+sidebar: sidebar
+permalink: administer/set-tenant-qos.html
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager
+summary: "Set the read and write throughput for a tenant namespace when you add the tenant in Deploy Manager so that the tenant gets the performance that you allocate."
+---
+= Set the QoS for a Novus tenant namespace
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+To guarantee performance for each tenant, set the read and write throughput, which is the quality of service (QoS), for the tenant's namespace when you add the tenant.
+
+.About this task
+* You must be running ONTAP 9.18.1 or later to set QoS throughputs.
+* One tenant is one namespace. The QoS settings for the namespace are the *Read throughput* and *Write throughput* values in *Tenant details*. 
+
+Novus Deploy Manager sets a shared QoS ceiling on the SVM of the tenant and a QoS floor on each FlexVol volume. 
+
+A node can take up to 50 GB/s of read throughput and 15 GB/s of write throughput. For example, if you select both nodes, the cluster shows 100 GBps of read throughput and 30 GBps of write throughput.
+
+.Steps
+. On the *Configure* page, under *Tenants*, select *Add details*.
++
+Select *Add tenant* first if the namespace is for a new tenant.
+. In *Tenant details*, under *Namespace*, select *Create new ODS tenant*.
+. Select the ONTAP data server cluster and the nodes.
+. Enter the *Read throughput (GBps)* and *Write throughput (GBps)* values.
+. Enter the SVM name, data ports, subnet, gateway, and LIF addresses.
+. Select *Save*.
+
+.Result
+Deploy Manager sets a shared QoS ceiling on the SVM of the tenant and a QoS floor on each FlexVol volume.
