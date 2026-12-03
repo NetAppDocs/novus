@@ -262,8 +262,7 @@ Connect the controllers and the NS224 storage shelves to a pair of storage switc
 * Controller B: e9a
 +
 *100GbE cables*
-+
-image::../media/drw_novus_a90_restricted_storage_switch_controllers_ieops-3160.svg[Controller slot 9 ports connected to storage switch A and storage switch B,width=800px]
+
 
 . Connect the following controller storage ports to storage switch B:
 +
@@ -278,8 +277,6 @@ image::../media/drw_novus_a90_restricted_storage_switch_controllers_ieops-3160.s
 * NSM B: e0a (NSM100) or e1a (NSM100B)
 +
 *100GbE cables*
-+
-image::../media/drw_novus_a90_restricted_storage_switch_shelf_ieops-3161.svg[NSM A and NSM B ports connected to storage switch A and storage switch B,width=800px]
 
 . Connect the following ports on each shelf to storage switch B:
 +
