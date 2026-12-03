@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-send-support-data.html
+permalink: get-help/task-send-support-data.html
 keywords: novus, support, autosupport, support bundle, ndd, case, netapp support
 summary: "Send AutoSupport data and Novus Data Director support bundles to NetApp Support so that Customer Support can open and work a case for your Novus system."
 ---
