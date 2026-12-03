@@ -12,6 +12,7 @@ sidebar:
     url: /index.html
   - section: release-notes
   - section: get-started
+  - section: administer
   - section: use-ndd
   - section: learn-more
   - title: FAQ

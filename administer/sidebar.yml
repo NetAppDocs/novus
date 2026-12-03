@@ -1,0 +1,5 @@
+section: administer
+title: Administer
+entries:
+  - title: Create a global namespace for a tenant
+    url: /administer/create-tenant-global-namespace.html
