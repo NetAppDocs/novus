@@ -92,7 +92,7 @@ You cannot transfer the metadata-serving responsibilities of an NDD node that ow
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> -- node drain <mds_id>
+ndd-admin namespace mds-admin --namespace <ns> -- node drain --drain <mds_id>
 ----
 
 . Wait until the migration is idle:
