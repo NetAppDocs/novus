@@ -234,7 +234,7 @@ image::../media/drw_novus_a90_restricted_storage_b_two_shelf_ieops-3159.svg[Cont
 
 // end tabbed area
 
-=== Step 5b: Cable switch-attached storage shelves (optional)
+=== Step 5b: Cable switch-attached storage shelves (alternate option)
 Connect the controllers and the NS224 storage shelves to a pair of storage switches. Each controller connects to both storage switches, and both NSM modules on each shelf connect to both storage switches.
 
 .About this task
@@ -255,35 +255,38 @@ Connect the controllers and the NS224 storage shelves to a pair of storage switc
 
 * For the maximum number of shelves supported with storage switches and the supported cables, see the link:https://hwu.netapp.com[NetApp Hardware Universe^].
 
+*100GbE direct-attach cables*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE QSFP28 copper cable]
+
 .Steps
 . Connect the following controller storage ports to storage switch A:
 +
 * Controller A: e9a
 * Controller B: e9a
 +
-*100GbE cables*
-
+image::../media/drw_novus_a90_restricted_storage_connection_a_ieops-3172.svg[Controller connections to storage switch A,width=800px]
 
 . Connect the following controller storage ports to storage switch B:
 +
 * Controller A: e9b
 * Controller B: e9b
 +
-*100GbE cables*
+image::../media/drw_novus_a90_restricted_storage_connection_b_ieops-3173.svg[Controller connections to storage switch B,width=800px]
 
 . Connect the following ports on each shelf to storage switch A:
 +
 * NSM A: e0a (NSM100) or e1a (NSM100B)
 * NSM B: e0a (NSM100) or e1a (NSM100B)
 +
-*100GbE cables*
+image::../media/drw_novus_a90_storage_a_connections_ieops-3174.svg[Shelf connections to storage switch A,width=800px]
 
 . Connect the following ports on each shelf to storage switch B:
 +
 * NSM A: e0b (NSM100) or e1b (NSM100B)
 * NSM B: e0b (NSM100) or e1b (NSM100B)
 +
-*100GbE cables*
+image::../media/drw_novus_a90_storage_b_connections_ieops-3175.svg[Shelf connections to storage switch B,width=800px]
 
 . Repeat steps 3 and 4 for each additional shelf.
 

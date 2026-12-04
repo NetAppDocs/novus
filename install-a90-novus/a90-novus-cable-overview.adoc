@@ -54,7 +54,7 @@ a|
 NS224
 a|
 * Compatible 100G/400G front-end switches
-* Storage switches for switch-attached storage shelves (optional). See the https://hwu.netapp.com[NetApp Hardware Universe^] for supported switches.
+* Storage switches for switch-attached storage shelves. See the https://hwu.netapp.com[NetApp Hardware Universe^] for supported switches.
 a|
 * 400GbE QSFP112 DR4 optics with MPO-12 APC fiber (HA connections)
 * 100GbE QSFP-to-QSFP copper direct-attach cable (cluster connections)
