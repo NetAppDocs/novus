@@ -40,20 +40,6 @@ A state of `inactive` means the tenant's daemon isn't running.
 ndd-admin namespace mds-admin --namespace <ns> -- ds list
 ----
 
-. Browse the contents of a namespace. Replace `<path>` with the path to browse:
-+
-[source,cli]
-----
-pmds-ls <path>
-----
-
-. Optionally, find paths by metadata tag. Replace `<key=value>` with the tag:
-+
-[source,cli]
-----
-pmds-find --tag <key=value>
-----
-
 == Monitor tenant namespace usage and health
 
 Monitoring a tenant's namespace shows whether the NDD instance is healthy and how much of its quota and capacity the tenant uses. You can use it for routine monitoring, capacity planning, and root cause analysis.
@@ -121,13 +107,6 @@ ndd-admin namespace mds-admin --namespace <ns> -- doctor
 [source,cli]
 ----
 ndd-admin namespace mds-admin --namespace <ns> -- cluster status
-----
-
-. Take a recovery point. Replace `<name>` with a name for the snapshot:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- tenant snapshot <name>
 ----
 
 === Pause and resume a tenant namespace
@@ -210,13 +189,6 @@ ndd-admin namespace mds-admin --namespace <ns> -- doctor
 [source,cli]
 ----
 ndd-admin namespace mds-admin --namespace <ns> -- cluster status
-----
-
-* Take a recovery point. Replace `<name>` with a name for the snapshot:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- tenant snapshot <name>
 ----
 
 * Confirm the data servers:
