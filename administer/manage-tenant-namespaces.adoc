@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-manage-tenant-namespaces.html
+permalink: administer/manage-tenant-namespaces.html
 keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete
 summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, update a tenant namespace, and delete a tenant namespace."
 ---

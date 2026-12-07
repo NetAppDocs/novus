@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-manage-a90-systems.html
+permalink: administer/manage-a90-systems.html
 keywords: novus, deploy manager, aff a90, ontap data server, add, view, remove, inventory
 summary: "Use Novus Deploy Manager to add, view, and remove AFF A90 for NetApp Novus systems so you can expand and maintain the storage capacity and performance of a Novus cluster."
 ---

@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-manage-ndd-nodes.html
+permalink: administer/manage-ndd-nodes.html
 keywords: novus, novus data director, ndd, node, status, view, remove, drain, force-remove, node leave
 summary: "View the status of the Novus Data Director nodes in a Novus cluster, and remove a node permanently, after a failure, or in an emergency."
 ---

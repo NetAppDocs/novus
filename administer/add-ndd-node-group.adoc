@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-add-ndd-node-group.html
+permalink: administer/add-ndd-node-group.html
 keywords: novus, novus data director, ndd, node group, add, host prepare, namespace apply
 summary: "Add a node group of Novus Data Director nodes to an existing Novus cluster to expand its metadata capacity or replace failed nodes."
 ---

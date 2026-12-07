@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-manage-ndd-tenants.html
+permalink: administer/manage-ndd-tenants.html
 keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete
 summary: "Use Novus Deploy Manager to provision a Novus Data Director deployment for a tenant, view tenant deployments and their data server nodes, and delete a deployment."
 ---
@@ -15,7 +15,7 @@ Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp
 .Before you begin
 
 * You're signed in to Novus Deploy Manager.
-* At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:task-manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
+* At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
 
 == Provision an NDD deployment for a tenant
 

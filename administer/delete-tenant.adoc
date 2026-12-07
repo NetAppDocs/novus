@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/task-delete-tenant.html
+permalink: administer/delete-tenant.html
 keywords: novus, tenant, delete, off-board, ndd-admin, namespace destroy, ontap cleanup, volume, svm
 summary: "Delete a Novus tenant to off-board a customer, remove its namespace with ndd-admin, and reclaim the capacity of the ONTAP volumes and SVMs that backed it."
 ---
