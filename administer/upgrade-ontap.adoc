@@ -1,0 +1,353 @@
+---
+sidebar: sidebar
+permalink: administer/upgrade-ontap.html
+keywords: novus, upgrade, update, ndu, ontap, software, automatic, automated, nondisruptively, non-disuptive, cluster
+summary: "When you perform an automated nondisruptive upgrade (ANDU), ONTAP automatically installs the target ONTAP image on each node, validates that the cluster can be upgraded successfully, and then executes the upgrade. "
+---
+
+= Upgrade ONTAP software on Novus systems
+:toclevels: 1
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ../media/
+
+[.lead]
+When you upgrade ONTAP on an AFF A90 for Novus system, ONTAP automatically installs the new image on each node, checks that the cluster can be upgraded, and then runs the upgrade. 
+
+[NOTE]
+If you are upgrading ONTAP through the NetApp Console, follow the link:https://docs.netapp.com/us-en/console-software-updates/get-started/software-updates.html[upgrade procedure in the NetApp Console documentation^].
+
+.Before you begin
+
+AFF A90 for Novus systems require specific ONTAP software images that are provided on the NetApp support site as a component of the NetApp Novus software. Review any listed cautions or known issues on the NetApp Novus software download page before upgrading the ONTAP software image on AFF A90 for Novus systems.
+
+== Step 1: Download the ONTAP software image
+
+Before you upgrade ONTAP on your AFF A90 for Novus system, download the ONTAP software image to an HTTPs, HTTP or FTP server on your network, or to a local folder. If you download the image to an HTTPS server, the server's CA certificate must be installed on the local system.
+
+.About this task
+
+If you are upgrading an AFF A90 for Novus system with data-at-rest encryption, you must download the ONTAP software image for non-restricted countries. If you use the ONTAP software image for restricted countries, the system panics and you lose access to your volumes.
+
+.Steps
+
+. Locate the latest Netapp Novus software in the link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab[Software Downloads^] area of the NetApp Support Site.
+
+. Copy the ONTAP software image to the appropriate location.
+
+== Step 2: Optionally, pre-stage firmware for a single-reboot upgrade
+
+You aren't required to download firmware separately, but you can do so to prepare your system for a single-reboot upgrade. 
+
+The ONTAP upgrade package includes firmware for your cluster and copies it to each node’s boot device. ONTAP compares the BIOS and LOADER firmware versions on each boot device with the versions in the target ONTAP image. If the boot device has newer firmware, ONTAP skips the bundled firmware, and the upgrade finishes in a single reboot. If the bundled firmware is newer, an additional reboot is required.
+
+.Before you begin
+
+You must download the newer BIOS or LOADER service image from the link:https://mysupport.netapp.com/site/downloads/firmware/system-firmware-diagnostics[NetApp Support Site^]. 
+
+.Steps
+
+. Set the privilege level to advanced:
++
+[source,cli]
+----
+set -privilege advanced
+----
+
+. Download the newer service image to each node's boot device:
++
+[source,cli]
+----
+system node firmware download -node <node_name> -package
+----
++
+Repeat this step for each node in the cluster that should receive the newer firmware.
+
+. Return to admin privilege:
++
+[source,cli]
+----
+set -privilege admin
+----
+
+. Verify the firmware version currently on each node's boot device:
++
+[source,cli]
+----
+system node firmware bootmedia show
+----
++
+The pre-staged firmware version should be higher than the version bundled in your target ONTAP image.
+
+
+== Step 3: Reboot the SP or BMC
+
+To prepare for a smooth update, you should reboot the SP or BMC before the upgrade begins. Only reboot one SP or BMC at a time. Wait for the rebooted SP or BMC to completely recycle before rebooting the next.
+
+Use the ONTAP, SP or BMC CLI to reboot.
+
+[role="tabbed-block"]
+====
+
+.CLI
+--
+Reboot the SP or BMC: 
+
+[source,cli]
+----
+system service-processor reboot-sp -node <node_name>
+----
+--
+
+.SP
+--
+Reboot the SP: 
+
+[source,cli]
+----
+sp reboot
+----
+--
+
+.BMC
+--
+Reboot the BMC: 
+
+[source,cli]
+----
+bmc reboot
+----
+--
+====
+
+== Step 4: Upgrade the ONTAP software
+
+During a software upgrade, ONTAP automatically installs the target ONTAP image on each node, validates that the cluster can be upgraded successfully, and then executes either a batch or rolling upgrade in the background based on the number of nodes in the cluster.
+
+link:https://docs.netapp.com/us-en/ontap/upgrade/concept_upgrade_methods.html[Learn about the batch and rolling upgrade processes.^]
+
+[NOTE]
+Modifying the setting of the `storage failover modify-auto-giveback` command option before the start of an ANDU has no impact on the upgrade process. The ANDU process ignores any preset value to this option during the takeover/giveback required for the update. For example, setting `-autogiveback` to false prior to beginning ANDU does not interrupt the automatic upgrade before giveback. Learn more about `storage failover modify-auto-giveback` in the link:https://docs.netapp.com/us-en/ontap-cli/search.html?q=storage+failover+modify-auto-giveback[ONTAP command reference^].
+
+.Steps
+
+[role="tabbed-block"]
+====
+
+.System Manager
+--
+. Validate the ONTAP target image: 
+
+
+.. Select *Cluster > Overview*.
+
+.. In the right corner of the *Overview* pane, select image:icon_kabob.gif[Menu options icon], and then select *ONTAP Update*.
+
+.. In the *Cluster Update* tab, add a new image or select an available image.
++
+
+|===
+
+h| If you want to... h| Then...
+
+a|
+Add a new software image from a local folder
+
+You should have already downloaded the image to the local client.
+
+a|
+
+... Under *Available Software Images*, select *Add from Local*.
+... Browse to the location you saved the software image, select the image, and then select *Open*.
+
+
+a|
+Add a new software image from an HTTP or FTP server
+a|
+
+... Select *Add from Server*.
+... In the *Add a New Software Image* dialog box, enter the URL of the HTTP or FTP server to which you downloaded the ONTAP software image from the NetApp Support Site.
++
+For anonymous FTP, you must specify the URL in the \ftp://anonymous@ftpserver format.
+
+... Select *Add*.
+
+a|
+Select an available image
+a|
+Choose one of the listed images.
+|===
+
+.. Select *Validate* to run the pre-upgrade validation checks.
++
+If any errors or warnings are found during validation, they are displayed along with a list of corrective actions. You must resolve all errors before proceeding with the upgrade.  It is best practice to also resolve warnings.
+
+. Select *Next*, and then select *Update*
++
+Validation is performed again. Any remaining errors or warnings are displayed along with a list of corrective actions.  Errors must be corrected before you can proceed with the upgrade.  If the validation is completed with warnings, you correct the warnings or choose *Update with warnings*.
+
+. If your upgrade pauses because of an error, do the following:
+.. Select the error message to view the details and then correct it.
+.. Resume the upgrade:
++
+Select *Cluster* > *Overview*, and then select *Resume*
+
+.After you finish
+After the upgrade is completed successfully, the node reboots, and you are redirected to the System Manager login page. If the node takes a long time to reboot, you should refresh your browser.
+--
+
+.CLI
+--
+
+. Validate the ONTAP target software image
+
+.. Delete the previous ONTAP software package:
++
+[source, cli]
+----
+cluster image package delete -version <previous_ONTAP_Version>
+----
+
+.. Load the target ONTAP software image into the cluster package repository:
++
+[source, cli]
+----
+cluster image package get -url location
+----
++
+----
+cluster1::> cluster image package get -url http://www.example.com/software/9.20.1/image.tgz
+
+Package download completed.
+Package processing completed.
+----
+
+.. Verify that the software package is available in the cluster package repository:
++
+[source, cli]
+----
+cluster image package show-repository
+----
++
+----
+cluster1::> cluster image package show-repository
+Package Version  Package Build Time
+---------------- ------------------
+9.20.1              MM/DD/YYYY 10:32:15
+----
+
+.. Execute the automated pre-upgrade checks:
++
+[source, cli]
+----
+cluster image validate -version <package_version_number>
+----
+
+.. Monitor the progress of the validation:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+
+.. Complete all required actions identified by the validation.
++
+A list of complete automated upgrade pre-checks is displayed along with any errors or warnings that should be addressed before you begin the upgrade process. You must resolve all errors before proceeding with the upgrade. It is best practice to also resolve warnings.
+
+. Generate a software upgrade estimate:
++
+[source, cli]
+----
+cluster image update -version <package_version_number> -estimate-only
+----
+
+. Perform the software upgrade:
++
+[source, cli]
+----
+cluster image update -version <package_version_number>
+----
++
+After completing each takeover and giveback, the upgrade waits for 8 minutes to enable client applications to recover from the pause in I/O that occurs during the takeover and giveback. If your environment requires more or less time for client stabilization, you can use the `-stabilize-minutes` parameter to specify a different amount of stabilization time.
++
+----
+cluster1::> cluster image update -version 9.20.1
+
+Starting validation for this update. Please wait..
+
+It can take several minutes to complete validation...
+
+WARNING: There are additional manual upgrade validation checks...
+
+Pre-update Check      Status     Error-Action
+--------------------- ---------- --------------------------------------------
+...
+20 entries were displayed
+
+Would you like to proceed with update ? {y|n}: y
+Starting update...
+
+cluster-1::>
+----
+
+. Display the cluster update progress:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+
+. If your upgrade pauses because of an error, do the following:
+
+.. View the error and correct it:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+
+.. Resume the upgrade:
++
+[source, cli]
+----
+cluster image resume-update
+----
+
+. Verify that the upgrade was completed successfully on each node.
++
+[source, cli]
+----
+cluster image show-update-progress
+----
++
+----
+cluster1::> cluster image show-update-progress
+
+                                             Estimated         Elapsed
+Update Phase         Status                   Duration        Duration
+-------------------- ----------------- --------------- ---------------
+Pre-update checks    completed                00:10:00        00:02:07
+Data ONTAP updates   completed                01:31:00        01:39:00
+Post-update checks   completed                00:10:00        00:02:00
+3 entries were displayed.
+
+Updated nodes: node0, node1.
+----
+
+. Trigger an AutoSupport notification:
++
+[source, cli]
+----
+autosupport invoke -node * -type all -message "Finishing_NDU"
+----
++
+If your cluster is not configured to send AutoSupport messages, a copy of the notification is saved locally.
+
+--
+====
+
+.What's next?
+
+If you pre-staged your firmware, use the `system node firmware bootmedia show` command to verify that the intended firmware version is active on each node.
