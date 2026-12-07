@@ -1,0 +1,22 @@
+---
+sidebar: sidebar
+permalink: administer/set-tenant-capacity.html
+keywords: tenant capacity, namespace capacity, ODS tenant, Deploy Manager
+summary: "Set the capacity for a tenant namespace when you add the tenant in Deploy Manager so that the tenant has a defined storage allocation."
+---
+= Set the capacity for a Novus tenant namespace
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+To control how much storage each tenant can consume, set the capacity for the tenant's namespace when you add the tenant.
+
+.About this task
+One tenant is one namespace. The capacity that you enter applies to the whole namespace of the tenant. 
+
+.Steps
+. On the *Configure* page, under *Tenants*, select *Add details*.
+. In *Tenant details*, under *Namespace*, select *Create new ODS tenant*.
+. Select the ONTAP data server cluster and the nodes.
+. Enter the *Capacity (TiB)* for the tenant.
