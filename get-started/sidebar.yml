@@ -11,5 +11,7 @@ entries:
       url: /get-started/novus-environment-processing.html
   - title: Novus requirements
     url: /get-started/requirements.html
+  - title: Novus multitenancy
+    url: /get-started/novus-multitenancy.html
   - title: Novus deployment example
     url: /get-started/deployment-example.html
