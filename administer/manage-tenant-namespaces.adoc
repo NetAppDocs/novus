@@ -4,13 +4,13 @@ permalink: administer/manage-tenant-namespaces.html
 keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete
 summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, update a tenant namespace, and delete a tenant namespace."
 ---
-= Manage and monitor Novus tenant namespaces
+= Manage Novus tenant namespaces
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-List, monitor, update, and remove Novus tenant namespaces to inventory tenants, plan capacity, find the cause of slow performance, maintain namespaces, and off-board tenants.
+Update and remove Novus tenant namespaces to maintain namespaces and off-board tenants.
 
 .About this task
 A tenant has one global namespace, so a namespace and a tenant instance map one to one. 
@@ -18,78 +18,6 @@ A tenant has one global namespace, so a namespace and a tenant instance map one 
 .Before you begin
 
 You must have access to the Novus Data Director (NDD) command-line interface.
-
-== List tenants and namespaces
-
-Listing tenants and namespaces gives you an inventory of the tenants in your deployment and where each namespace is served. You can use it for inventory, root cause analysis, and break-fix work.
-
-.Steps
-. List the tenants, with their name, state, and virtual IP address. Replace `<ns>` with the namespace name before you run the command:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- tenant list
-----
-+
-A state of `inactive` means the tenant's daemon isn't running.
-
-. List the data servers:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- ds list
-----
-
-== Monitor tenant namespace usage and health
-
-Monitoring a tenant's namespace shows whether the NDD instance is healthy and how much of its quota and capacity the tenant uses. You can use it for routine monitoring, capacity planning, and root cause analysis.
-
-Usage for a tenant is assembled from several commands. There's no per-tenant usage report.
-
-.Steps
-. Check the status of the head and the cluster. Replace `<ns>` with the namespace name before you run the command:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- status
-----
-
-. List the tenant states:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- tenant list
-----
-
-. Show the details of the tenant. Replace `<name>` with the tenant name:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- tenant show <name>
-----
-
-. View live metrics for the namespace:
-+
-[source,cli]
-----
-ndd-admin namespace mds-top --namespace <ns>
-----
-
-== Monitor tenant namespace performance
-
-Monitoring performance shows how a tenant's metadata operations, layout grants, and data server health are behaving. You can use it to narrow a slow tenant or client down to the NDD, the data server, or the client.
-
-.Steps
-. View the live performance of the namespace, and refresh it every two seconds. Replace `<ns>` with the namespace name before you run the command:
-+
-[source,cli]
-----
-ndd-admin namespace mds-top --namespace <ns> -- -w 2
-----
-
-. Review the metadata operations, layout grants, and data server health in the output.
-
-. Compare the results with the expected performance of the tenant to determine whether the slowdown is in the NDD, the data server, or the client.
 
 == Update a tenant namespace
 

@@ -1,10 +1,12 @@
 section: administer
 title: Administer
 entries:
-  - title: Upgrade ONTAP software
-    url: /administer/upgrade-ontap.html
-  - title: Upgrade NDD software
-    url: /administer/upgrade-ndd.html   
+  - title: Upgrade
+    entries:
+    - title: Upgrade ONTAP software
+      url: /administer/upgrade-ontap.html
+    - title: Upgrade NDD software
+      url: /administer/upgrade-ndd.html   
   - title: Manage AFF A90 for NetApp Novus systems
     url: /administer/manage-a90-systems.html
   - title: Manage tenants in Deployment Manager
@@ -15,12 +17,16 @@ entries:
     url: /administer/add-ndd-node-group.html
   - title: View and remove Novus Data Director nodes
     url: /administer/manage-ndd-nodes.html
-  - title: Create a global namespace for a tenant
-    url: /administer/create-tenant-global-namespace.html
   - title: Manage and monitor tenant namespaces
-    url: /administer/manage-tenant-namespaces.html
-  - title: Set the capacity for a tenant namespace
-    url: /administer/set-tenant-capacity.html
-  - title: Set the QoS for a tenant namespace
-    url: /administer/set-tenant-qos.html
+    entries:  
+    - title: Create a global namespace for a tenant
+      url: /administer/create-tenant-global-namespace.html
+    - title: Manage tenant namespaces
+      url: /administer/manage-tenant-namespaces.html
+    - title: Monitor tenant namespaces
+      url: /administer/monitor-tenant-namespaces.html   
+    - title: Set the capacity for a tenant namespace
+      url: /administer/set-tenant-capacity.html
+    - title: Set the QoS for a tenant namespace
+      url: /administer/set-tenant-qos.html
 
