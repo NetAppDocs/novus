@@ -4,7 +4,11 @@ entries:
   - title: Upgrade ONTAP software
     url: /administer/upgrade-ontap.html
   - title: Upgrade NDD software
-    url: /administer/upgrade-ndd.html      
+    url: /administer/upgrade-ndd.html   
+  - title: Manage AFF A90 for NetApp Novus systems
+    url: /administer/task-manage-a90-systems.html
+  - title: Manage tenants in Deployment Manager
+    url: /administer/task-manage-ndd-tenants.html      
   - title: Delete a Novus tenant
     url: /administer/task-delete-tenant.html
   - title: Add a Novus Data Director node group
@@ -19,3 +23,4 @@ entries:
     url: /administer/set-tenant-capacity.html
   - title: Set the QoS for a tenant namespace
     url: /administer/set-tenant-qos.html
+
