@@ -11,3 +11,5 @@ entries:
     url: /administer/task-add-ndd-node-group.html
   - title: View and remove Novus Data Director nodes
     url: /administer/task-manage-ndd-nodes.html
+  - title: Create a global namespace for a tenant
+    url: /administer/create-tenant-global-namespace.html
