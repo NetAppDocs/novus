@@ -15,3 +15,23 @@ entries:
     url: /get-started/novus-multitenancy.html
   - title: Novus deployment example
     url: /get-started/deployment-example.html
+  - title: Install AFF A90 for NetApp Novus
+    entries:
+    - title: Install workflow
+      url: /install-a90-novus/install-overview.html
+    - title: Review hardware requirements
+      url: /install-a90-novus/install-requirements.html
+    - title: Prepare to install
+      url: /install-a90-novus/install-prepare.html
+    - title: Install switches and hardware
+      url: /install-a90-novus/install-hardware.html
+    - title: Cabling
+      entries:
+        - title: Review supported configurations
+          url: /install-a90-novus/a90-novus-cable-overview.html
+        - title: Gather network information
+          url: /install-a90-novus/install-network-reqs.html
+        - title: Cable hardware
+          url: /install-a90-novus/install-cable.html
+    - title: Power on switches and system
+      url: /install-a90-novus/install-power-hardware.html
