@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/create-tenant-global-namespace.html
+permalink: use/create-tenant-global-namespace.html
 keywords: global namespace, tenant, Novus Data Director, onboard tenant
 summary: "Create a global namespace for a new tenant in Novus Data Director so the tenant has its own daemon, schema, and VIP and is ready to mount."
 ---

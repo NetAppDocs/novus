@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/set-tenant-qos.html
+permalink: use/set-tenant-qos.html
 keywords: QoS, read throughput, write throughput, tenant, Deploy Manager
 summary: "Set the read and write throughput for a tenant namespace when you add the tenant in Deploy Manager so that the tenant gets the performance that you allocate."
 ---

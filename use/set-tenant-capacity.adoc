@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: administer/set-tenant-capacity.html
+permalink: use/set-tenant-capacity.html
 keywords: tenant capacity, namespace capacity, ODS tenant, Deploy Manager
 summary: "Set the capacity for a tenant namespace when you add the tenant in Deploy Manager so that the tenant has a defined storage allocation."
 ---
