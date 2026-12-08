@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: deploy/deploy-config-validate.html
-keywords: novus, deploy manager, validate, validate deployment, end-to-end, health checks
+keywords: novus, deploy manager, validate, validate deployment, health checks
 summary: "You should validate the Novus deployment to confirm that it's healthy and clients are able to access a tenant namespace."
 ---
 

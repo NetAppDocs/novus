@@ -14,8 +14,7 @@ You can view the status of the Novus Data Director (NDD) nodes to determine if y
 
 .Before you begin
 
-* The end-to-end validation run is complete.
-* You have access to the NDD command-line interface.
+You have access to the NDD command-line interface.
 
 == View NDD node status
 

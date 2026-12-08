@@ -111,4 +111,4 @@ If the deployment fails, the status is *Failed* and the progress window shows th
 
 .What's next
 
-After the tenants are in the _Ready_ status, run the end-to-end validation to confirm that the cluster is healthy and that clients can write to the namespace.
+After the tenants are in the _Ready_ status, confirm that the cluster is healthy and that clients can write to the namespace.
