@@ -46,6 +46,7 @@ You need to prepare the environment before you start the deployment. This includ
 
 Deploy Manager runs on a Linux host that must be able to reach every system it deploys. The host has the following requirements or characteristics:
 
+* Ubuntu 24.04 LTS.
 * The installer runs with root access.
 * A running Docker daemon and Docker Compose v2 (`docker compose` command). The installer doesn't install Docker.
 * The `openssl`, `python3`, and `systemctl` commands and supporting packages.
