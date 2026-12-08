@@ -1,0 +1,154 @@
+---
+sidebar: sidebar
+permalink: administer/manage-tenant-namespaces.html
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete
+summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, update a tenant namespace, and delete a tenant namespace."
+---
+= Manage Novus tenant namespaces
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+Update and remove Novus tenant namespaces to maintain namespaces and off-board tenants.
+
+.About this task
+A tenant has one global namespace, so a namespace and a tenant instance map one to one. 
+
+.Before you begin
+
+You must have access to the Novus Data Director (NDD) command-line interface.
+
+== Update a tenant namespace
+
+Update a tenant namespace to pause or resume it, back up its metadata store, or rotate the volume keys of the store. Use these updates to adjust capacity and performance, repair failures, or resize your Novus cluster. Other tenants aren't affected.
+
+Before you change a namespace, confirm that the cluster is healthy, and then take a recovery point.
+
+. Confirm that the cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+=== Pause and resume a tenant namespace
+
+Pausing a tenant namespace stops it and keeps its data. You resume the namespace by applying its configuration again.
+
+.Steps
+. Pause the namespace:
++
+[source,cli]
+----
+ndd-admin namespace offline --config site.py --namespace <ns> --yes
+----
+
+. When you're ready to resume the namespace, apply its configuration:
++
+[source,cli]
+----
+ndd-admin namespace apply --config site.py --namespace <ns> --yes
+----
++
+The command completes and displays a message like the following, where `N` is the generation number:
++
+----
+Applied namespace <ns> (generation N)
+----
+
+. Check the status of the namespace:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- status
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- tenant list
+----
+
+=== Back up the metadata store
+
+Backing up the metadata store protects the metadata for the namespaces that use it.
+
+.Steps
+. Back up the metadata store. Replace `<store>` with the name of the metadata store before you run the command:
++
+[source,cli]
+----
+ndd-admin metadata-store backup --config site.py --metadata-store <store>
+----
+
+=== Rotate the volume keys of the metadata store
+
+Rotating the volume keys replaces the encryption keys of the metadata store volume.
+
+.Steps
+. Rotate the keys. Replace `<store>` with the name of the metadata store before you run the command:
++
+[source,cli]
+----
+ndd-admin metadata-store rotate-key --config site.py --metadata-store <store> --yes
+----
+
+== Delete a tenant namespace
+
+Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. You can use it to off-board a tenant, reclaim capacity, or recover from a failure.
+
+[CAUTION]
+Deleting a namespace is destructive. Deleting a whole tenant also requires manual cleanup of the AFF A90 for NetApp Novus systems and ONTAP.
+
+.Before you begin
+
+* Confirm that the cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+* Confirm the data servers:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- ds list
+----
+
+.Steps
+. Stop the namespace and keep its data. Replace `<ns>` with the namespace name before you run the command:
++
+[source,cli]
+----
+ndd-admin namespace offline --config site.py --namespace <ns> --yes
+----
+
+. Destroy the namespace:
++
+[source,cli]
+----
+ndd-admin namespace destroy --config site.py --namespace <ns> --yes
+----
++
+If this is the last namespace in the metadata store, add the `--destroy-metadata-store` option to the command.
+
+.Result
+The command completes and displays the following message:
+
+----
+Destroyed namespace <ns>
+----
+
+.What's next
+If you used the `--destroy-metadata-store` option and you want to reuse the name, wipe the volume through Tenancy first.

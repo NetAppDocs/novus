@@ -1,0 +1,75 @@
+---
+sidebar: sidebar
+permalink: administer/add-ndd-node-group.html
+keywords: novus, novus data director, ndd, node group, add, host prepare, namespace apply
+summary: "Add a node group of Novus Data Director nodes to an existing Novus cluster to expand its metadata capacity or replace failed nodes."
+---
+= Add a Novus Data Director node group to a Novus cluster
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+Add a node group of Novus Data Director (NDD) nodes to an existing Novus cluster to change the size of the cluster or to replace failed nodes.
+
+.Before you begin
+
+* The end-to-end validation run is complete.
+* Passwordless `sudo` works from an existing NDD node to the new host.
+* The cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+----
+
+.Steps
+. Add the new host to the site configuration:
+.. Append the host to the hosts list.
+.. Append the host to the network domain attachments of the namespace.
+.. Append the host to the data hosts of the metadata store, in multiples of the replica count.
+.. Append the host to the MDS hosts of the protocol service.
++
+Keep the existing entries in order. The lists are append-only.
+
+. Prepare only the new host. Replace `<ADDR>` with the address of the new host before you run the command:
++
+[source,cli]
+----
+ndd-admin host prepare --config site.py --host <ADDR> --packages-dir /root/rpms --yes
+----
+
+. Preview the change:
++
+[source,cli]
+----
+ndd-admin namespace apply --config site.py --namespace <ns> --check
+----
+
+. Apply the change:
++
+[source,cli]
+----
+ndd-admin namespace apply --config site.py --namespace <ns> --yes
+----
++
+The apply command joins the new host into the namespace. It doesn't redeploy the nodes that are already in the namespace. When it completes, it displays a message like the following, where `N` is the generation number:
++
+----
+Applied namespace <ns> (generation N)
+----
+
+. Verify that the new node is live:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <ns> -- status
+----
+
+.Result
+Every node, including the new one, is at the new lifecycle state in the status output, and the checks pass.
