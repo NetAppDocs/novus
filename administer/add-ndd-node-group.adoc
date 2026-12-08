@@ -16,20 +16,23 @@ Add a node group of Novus Data Director (NDD) nodes to an existing Novus cluster
 
 * The end-to-end validation run is complete.
 * Passwordless `sudo` works from an existing NDD node to the new host.
-* The cluster is healthy. Replace `<ns>` with the namespace name before you run the commands:
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- doctor
-----
-+
-[source,cli]
-----
-ndd-admin namespace mds-admin --namespace <ns> -- cluster status
+
 ----
 
 .Steps
-. Add the new host to the site configuration:
+. Verify that the cluster is healthy:
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source,cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+.Add the new host to the site configuration:
 .. Append the host to the hosts list.
 .. Append the host to the network domain attachments of the namespace.
 .. Append the host to the data hosts of the metadata store, in multiples of the replica count.
@@ -37,38 +40,38 @@ ndd-admin namespace mds-admin --namespace <ns> -- cluster status
 +
 Keep the existing entries in order. The lists are append-only.
 
-. Prepare only the new host. Replace `<ADDR>` with the address of the new host before you run the command:
+. Prepare only the new host:
 +
 [source,cli]
 ----
-ndd-admin host prepare --config site.py --host <ADDR> --packages-dir /root/rpms --yes
+ndd-admin host prepare --config site.py --host <new-host-address> --packages-dir /root/rpms --yes
 ----
 
 . Preview the change:
 +
 [source,cli]
 ----
-ndd-admin namespace apply --config site.py --namespace <ns> --check
+ndd-admin namespace apply --config site.py --namespace <namespace> --check
 ----
 
 . Apply the change:
 +
 [source,cli]
 ----
-ndd-admin namespace apply --config site.py --namespace <ns> --yes
+ndd-admin namespace apply --config site.py --namespace <namespace> --yes
 ----
 +
 The apply command joins the new host into the namespace. It doesn't redeploy the nodes that are already in the namespace. When it completes, it displays a message like the following, where `N` is the generation number:
 +
 ----
-Applied namespace <ns> (generation N)
+Applied namespace <namespace> (generation N)
 ----
 
 . Verify that the new node is live:
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> -- status
+ndd-admin namespace mds-admin --namespace <namespace> -- status
 ----
 
 .Result

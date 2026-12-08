@@ -24,11 +24,11 @@ Deleting a tenant is destructive. You can't undo this procedure.
 * You have ONTAP administrator access to the ONTAP data servers that back the tenant.
 
 .Steps
-. List the data servers that the namespace uses. Replace `<ns>` with the namespace name before you run the command:
+. List the data servers that the namespace uses. 
 +
 [source,cli]
 ----
-ndd-admin namespace mds-admin --namespace <ns> -- ds list
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
 ----
 +
 Each entry is an ONTAP data server, shown as a LIF and a junction path. Note the data servers and the metadata store, because you need them later. Run this command before you destroy the namespace, because the list isn't available afterward.
@@ -37,14 +37,14 @@ Each entry is an ONTAP data server, shown as a LIF and a junction path. Note the
 +
 [source,cli]
 ----
-ndd-admin namespace offline --config site.py --namespace <ns> --yes
+ndd-admin namespace offline --config site.py --namespace <namespace> --yes
 ----
 
 . Destroy the namespace:
 +
 [source,cli]
 ----
-ndd-admin namespace destroy --config site.py --namespace <ns> --yes
+ndd-admin namespace destroy --config site.py --namespace <namespace> --yes
 ----
 +
 If this is the last namespace in the metadata store, add the `--destroy-metadata-store` option to the command.
@@ -52,10 +52,10 @@ If this is the last namespace in the metadata store, add the `--destroy-metadata
 When the command completes, it displays the following message:
 +
 ----
-Destroyed namespace <ns>
+Destroyed namespace <namespace>
 ----
 
-. On each ONTAP data server that you noted in the first step, delete the volumes that backed the tenant. Replace `<svm_name>` and `<volume_name>` with the names of the storage VM and the volume before you run the commands:
+. On each ONTAP data server that you noted in the first step, delete the volumes that backed the tenant:
 +
 [source,cli]
 ----

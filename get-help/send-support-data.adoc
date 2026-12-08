@@ -43,11 +43,11 @@ Use NetApp Console local to send the AutoSupport message.
 Use the ONTAP CLI to send the AutoSupport message.
 
 .Steps
-. Send the message. Replace `<subject>` with a subject for the message before you run the command:
+. Send the message:
 +
 [source,cli]
 ----
-system node autosupport invoke -node * -type all -message "<subject>"
+system node autosupport invoke -node * -type all -message "<message-subject>"
 ----
 
 . Confirm that the AutoSupport history shows the status `sent-successful`:
@@ -67,11 +67,11 @@ AutoSupport sends a message from every node, and the history shows the status `s
 An NDD support bundle gives NetApp Support the diagnostic data of your Novus Data Director deployment. Tag the bundle with the case number so that it's associated with your case.
 
 .Steps
-. Collect the bundle for your case. Replace `<ns>` with the namespace name and `<N>` with the case number before you run the command:
+. Collect the bundle for your case:
 +
 [source,cli]
 ----
-ndd-admin namespace support-bundle --namespace <ns> --asup --case-number <N>
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <case-number>
 ----
 +
 The command writes the bundle and tags it with the case number.
@@ -80,17 +80,17 @@ The command writes the bundle and tags it with the case number.
 +
 [source,cli]
 ----
-ndd-admin namespace support-bundle --namespace <ns> --asup --case-number <N> --send
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <N> --send
 ----
 
-. Optionally, collect a general bundle for one namespace or for all namespaces. Replace `<ns>` with the namespace name before you run the command:
+. Optionally, collect a general bundle for one namespace or for all namespaces:
 +
 [source,cli]
 ----
-ndd-admin namespace support-bundle --namespace <ns>
+ndd-admin namespace support-bundle --namespace <namespace>
 ----
 +
-To collect the bundle for all namespaces, use the `--all` option instead of the `--namespace` option. To limit the bundle to one host, add the `--host <ADDR>` option and replace `<ADDR>` with the address of the host.
+To collect the bundle for all namespaces, use the `--all` option instead of the `--namespace` option. To limit the bundle to one host, add the `--host <host-address>` option.
 
 .Result
 The command writes the bundle. If you used the `--asup` and `--case-number` options, the bundle is tagged with the case number. If you used the `--send` option, the bundle is uploaded to NetApp.
