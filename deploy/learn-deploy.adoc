@@ -1,0 +1,119 @@
+---
+sidebar: sidebar
+permalink: deploy/learn-deploy.html
+keywords: novus deploy manager, deploy manager, novus, deployment, ndd, novus data director
+summary: "You can deploy Novus using the Novus Deploy Manager, a web-based utility that helps automate the installation and configuration of the storage system. Before attempting a deployment, you should understand the utility and prepare the necessary hardware, network, and server configurations."
+---
+
+= Learn about deploying Novus
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+You can deploy Novus using the Novus Deploy Manager, a web-based utility that helps automate the installation and configuration of the storage system. Before attempting a deployment, you should understand the utility and prepare the necessary hardware, network, and server configurations.
+
+== Overview of Novus Deploy Manager
+
+Deploy Manager configures and sets up a Novus storage system in two stages that you need to perform sequentially. In the first stage, it forms the AFF A90 for Novus clusters and provisions storage for each tenant. These systems run a special version of ONTAP optimized for Novus and hold the tenant data. You configure each cluster in a wizard or upload the definitions in a JSON or CSV file. In the second stage, Deploy Manager installs the required software on the NDD servers and connects them to the ONTAP storage. The NDD servers manage metadata and present each tenant's global namespace to NFS storage clients.
+
+The second stage uses the volumes that are created in the first stage, so the first stage must finish successfully before you start the second. After your initial deployment, you can add tenants to an existing cluster without repeating the initial cluster-level steps. The following table provides a summary of what Deploy Manager sets up during a deployment. 
+
+[cols="1,3" options="header"]
+|===
+| Novus tier or component
+| What Deploy Manager configures
+
+| AFF A90 for Novus clusters
+| Each HA pair is transformed into a two-node ONTAP cluster, with aggregates, a cluster management network, DNS, NTP, and licenses.
+
+| Tenant storage on Novus A90
+| For each tenant, there is a storage VM (SVM) with NFS service, data network interfaces, export policies, and QoS policies that enforce the contracted throughput. The FlexVol volumes are allocated based on the tenant's capacity and throughput.
+
+| Novus Data Directors
+| The NDD software, storage for the metadata service, and the eBGP and VLAN networking are set up on each host. The network mode is one of the following: host network with BGP, VLAN, or VLAN with BGP. eBGP and VLAN are not both configured for every deployment.
+
+| Tenant namespaces
+| One namespace is created for each tenant (one-to-one mapping) and clients mount using NFSv4.1. A virtual IP is used only when the network mode includes BGP. In the VLAN with BGP mode, tenants can share the IP address. Deploy Manager assigns the NFS port beginning with 2049; the operator does not provide the port.
+|===
+
+Deploy Manager validates the addresses, serial numbers, and capacity. It rejects configuration combinations that won't work and calculates the number and size of FlexVol volumes and QoS values from each tenant's contract. For the AFF A90 for Novus clusters, you can optionally perform a _dry run_ that validates the deployment without making any changes. Each step checks the current state before making a change, so you can repeat a run that stopped after you fix the error cause.
+
+== Preparing to deploy Novus
+
+You need to prepare the environment before you start the deployment. This includes ensuring that the hardware, network, servers, and necessary files are ready. Deploy Manager configures the AFF A90 for Novus clusters and the NDD software, but cannot perform prerequisite actions such as preparing the host operating system on NDD servers or configuring the network switches.
+
+=== Deployment host
+
+Deploy Manager runs on a Linux host that must be able to reach every system it deploys. The host has the following requirements or characteristics:
+
+* The installer runs with root access.
+* A running Docker daemon and Docker Compose v2 (`docker compose` command). The installer doesn't install Docker.
+* The `openssl`, `python3`, and `systemctl` commands and supporting packages.
+* Available TCP ports 5011 for the browser interface and 5012 for the REST API.
+* Network access to the management address of every AFF A90 for Novus node and to every NDD server.
+* The latest Deploy Manager package copied to the host, such as `NetApp_Novus_Deploy_Automation_1.0.0_linux_x64.tar.gz.
+
+Deploy Manager uses a self-signed certificate so your browser displays a warning the first time you connect. You can install your own certificate if needed.
+
+=== NetApp AFF A90 for Novus hardware
+
+You need to complete the following physical installation of the equipment before attempting a deployment. This includes:
+
+* Rack, cable, and power on every AFF A90 for Novus node. Connect power, data, and management (BMC) cables as planned.
+* Assign each node a management IP address through its BMC, and use the same management credentials on every node.
+* Record the hardware serial number of each node. Deploy Manager uses the serial numbers to identify the nodes in each HA pair.
+* Leave the nodes unclustered. Deploy Manager creates the clusters.
+* Use internal drives only, all the same size, in a fully populated (48 drives) or half-populated (24 drives) configuration.
+* Don't bond the two front-end ports on each node.
+
+=== NDD servers
+
+Prepare at least three physical NDD servers as follows:
+
+* Install Red Hat Enterprise Linux (RHEL) 9.8 or later with NFS v4 on every server. 
+* Configure the network ports on every server. Deploy Manager doesn't install or configure the operating system.
+* Provide root access, or an account that can run `dnf` and manage LVM without a password prompt.
+* Make sure the servers are reachable over SSH from the deployment host.
+* Identify two unused drives on each server; Deploy Manager erases the drives you select.
+* Place the NDD RPM files in one directory on the deployment host. Use the RPMs for RHEL 9, not a `.tar.gz` file or `.deb` files.
+
+=== Network
+
+Choose the network mode, which must be one of the following: host network with BGP, VLAN, or VLAN with BGP. Before you deploy Novus, set up the network as follows:
+
+* Configure the front-end network according to NetApp guidelines, with ports available for the AFF A90 for Novus nodes and NDD servers.
+* Configure eBGP peering on the switch over point-to-point links, one link for each NDD server. The deployment doesn't configure the switch, so peering must already be up.
+* Assign each tenant a unique VLAN ID. Tenants can share a virtual IP address if each one uses a different NFS port.
+* Keep the management network separate from the data network.
+* Open TCP ports 2049, 50051, and 1186 for the NDD servers. Allow TCP 2049 from each NDD server to the AFF A90 for Novus data network interfaces.
+
+== Summary of required information
+
+Make sure to gather all the required configuration information before you begin a deployment. The following table summarizes what you'll need.
+
+[TIP]
+Deploy Manager prompts for the passwords so don't store them in the configuration files.
+
+[cols="2,3" options="header"]
+|===
+| Item
+| Details
+
+| ONTAP license file
+| Required for a new AFF A90 for Novus cluster. Copy the file to the deployment host.
+
+| AFF A90 for Novus cluster information
+| Cluster name, node management IP addresses and serial numbers, cluster management IP address, netmask, and gateway, DNS domain and servers, NTP servers, and the data network netmask and gateway. For a new cluster, the ONTAP administrator account must be `admin`.
+
+| Tenant information
+| For each tenant, the name, storage VM name, VLAN ID, virtual IP address, data network IP addresses, data ports, read and write throughput, and capacity. The minimum size of each FlexVol volume is 100 GB.
+
+| NDD server information
+| The management IP address of each server, SSH user, parent network interface name, local and switch /31 addresses, drive serial numbers, memory, and number of vCPUs.
+
+| eBGP information
+| The autonomous system number (ASN) of the NDD servers and of the switch.
+
+| Passwords
+| The ONTAP administrator password and the SSH password for the NDD servers. Each must be at least eight characters.
+|===
