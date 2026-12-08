@@ -35,7 +35,7 @@ entries:
           url: /install-a90-novus/install-cable.html
     - title: Power on switches and system
       url: /install-a90-novus/install-power-hardware.html
-  - title: Create a Novus deployment
+  - title: Deploy NetApp Novus
     entries:
     - title: Learn about deploying Novus
       url: /deploy/learn-deploy.html
@@ -43,7 +43,7 @@ entries:
       url: /deploy/deploy-install.html
     - title: Configure ONTAP data servers
       url: /deploy/deploy-config-ods.html
-    - title: Configure Novus data directors
+    - title: Configure Novus Data Directors
       url: /deploy/deploy-config-ndd.html
     - title: Validate a Novus deployment
       url: /deploy/deploy-config-validate.html
