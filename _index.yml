@@ -14,6 +14,16 @@ indexpage:
           url: /get-started/requirements.html
         - title: Install AFF A90 for NetApp Novus
           url: /install-a90-novus/install-overview.html
+        - title: Install and start Novus Deploy Manager
+          url: /deploy/deploy-install.html          
+    - title: Administer and monitor
+      links: 
+        - title: Provision an NDD deployment
+          url: /use/provision-ndd-deployment.html
+        - title: Create a global namespace
+          url: /use/create-tenant-global-namespace.html  
+        - title: Monitor tenant namespaces
+          url: /administer/monitor-tenant-namespaces.html                  
     - title: Get more information
       links: 
         - title: FAQ for Novus systems
