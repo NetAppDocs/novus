@@ -1,0 +1,21 @@
+---
+sidebar: sidebar
+permalink: administer/view-tenant-deployments.html
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager
+summary: "View each NDD deployment, its tenants, and the AFF A90 for NetApp Novus nodes that are dedicated to the tenant."
+---
+= View Novus tenant deployments and their data server nodes
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+View each NDD deployment, its tenants, and the AFF A90 for NetApp Novus nodes that are dedicated to the tenant.
+
+.Steps
+. Open *Novus Data Director*.
++
+The page lists each deployment, its tenants, and its status: queued, validating, deploying, ready, or failed.
+. To see the details of a deployment, open its record.
++
+The record shows the saved name, IPs, throughput, and selected AFF A90 for NetApp Novus nodes. It also shows the topology, the NDD host health, and the path to the nodes.

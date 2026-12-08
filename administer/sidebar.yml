@@ -1,31 +1,33 @@
 section: administer
 title: Administer
-entries:
+entries: 
+  - title: Provision an NDD deployment for a Novus tenant
+    url: /administer/provision-ndd-deployment.html  
+  - title: Manage and monitor tenants
+    entries:  
+    - title: Create a global namespace for a tenant
+      url: /administer/create-tenant-global-namespace.html
+    - title: Set the capacity for a tenant namespace
+      url: /administer/set-tenant-capacity.html
+    - title: Set the QoS for a tenant namespace
+      url: /administer/set-tenant-qos.html                 
+    - title: Manage tenant namespaces
+      url: /administer/manage-tenant-namespaces.html
+    - title: Monitor tenant namespaces
+      url: /administer/monitor-tenant-namespaces.html   
+    - title: View Novus tenant deployments and their data server nodes
+      url: /administer/view-tenant-deployments.html      
+    - title: Delete a Novus tenant
+      url: /administer/delete-tenant.html  
+  - title: Add a Novus Data Director node group
+    url: /administer/add-ndd-node-group.html
+  - title: View and remove Novus Data Director nodes
+    url: /administer/manage-ndd-nodes.html         
+  - title: Manage AFF A90 for NetApp Novus systems
+    url: /administer/manage-a90-systems.html     
   - title: Upgrade
     entries:
     - title: Upgrade ONTAP software
       url: /administer/upgrade-ontap.html
     - title: Upgrade NDD software
-      url: /administer/upgrade-ndd.html   
-  - title: Manage AFF A90 for NetApp Novus systems
-    url: /administer/manage-a90-systems.html
-  - title: Manage Novus tenants
-    url: /administer/manage-ndd-tenants.html      
-  - title: Add a Novus Data Director node group
-    url: /administer/add-ndd-node-group.html
-  - title: View and remove Novus Data Director nodes
-    url: /administer/manage-ndd-nodes.html
-  - title: Manage and monitor tenant
-    entries:  
-    - title: Create a global namespace for a tenant
-      url: /administer/create-tenant-global-namespace.html
-    - title: Delete a Novus tenant
-      url: /administer/delete-tenant.html      
-    - title: Set the capacity for a tenant namespace
-      url: /administer/set-tenant-capacity.html
-    - title: Set the QoS for a tenant namespace
-      url: /administer/set-tenant-qos.html           
-    - title: Manage tenant namespaces
-      url: /administer/manage-tenant-namespaces.html
-    - title: Monitor tenant namespaces
-      url: /administer/monitor-tenant-namespaces.html   
+      url: /administer/upgrade-ndd.html        

@@ -1,28 +1,23 @@
 ---
 sidebar: sidebar
-permalink: administer/manage-ndd-tenants.html
-keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete
-summary: "Use Novus Deploy Manager to provision a Novus Data Director deployment for a tenant, view tenant deployments and their data server nodes, and delete a deployment."
+permalink: administer/provision-ndd-deployment.html
+keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete, provision
+summary: "Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp Novus nodes to a tenant so that the tenant gets the throughput it needs."
 ---
-= Manage Novus tenants
+= Provision an NDD deployment for a tenant
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/
 
 [.lead]
-Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp Novus nodes to a tenant so that the tenant gets the throughput it needs.
-
-.Before you begin
-
-* You're signed in to Novus Deploy Manager.
-* At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
-
-== Provision an NDD deployment for a tenant
+Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp Novus nodes to a tenant so that the tenant gets the throughput it needs. 
 
 Provisioning an NDD deployment reserves AFF A90 for NetApp Novus nodes for the tenant. The throughput that you enter determines how many nodes are required, at up to 50 GBps per node.
 
 .Before you begin
 
+* You're signed in to Novus Deploy Manager.
+* At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
 * You must have enough free nodes remain for the throughput that you need. A node that's assigned to another tenant can't be used.
 * The three NDD hosts, one primary and two replicas, must be reachable by SSH from the console server.
 * The NDD package must be available to install on the hosts.
@@ -44,18 +39,6 @@ You can't use a duplicate tenant name, a duplicate IP, a wrong node count, or a 
 
 .Result
 When provisioning finishes, the deployment shows a green status tag and a completed step list. If provisioning fails, the status is *Failed* and the progress dialog shows the step that failed.
-
-== View tenant deployments and their data server nodes
-
-View each NDD deployment, its tenants, and the AFF A90 for NetApp Novus nodes that are dedicated to the tenant.
-
-.Steps
-. Open *Novus Data Director*.
-+
-The page lists each deployment, its tenants, and its status: queued, validating, deploying, ready, or failed.
-. To see the details of a deployment, open its record.
-+
-The record shows the saved name, IPs, throughput, and selected AFF A90 for NetApp Novus nodes. It also shows the topology, the NDD host health, and the path to the nodes.
 
 == Delete an NDD deployment
 
