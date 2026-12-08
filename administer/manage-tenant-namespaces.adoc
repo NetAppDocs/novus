@@ -13,7 +13,7 @@ summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace
 Update and remove Novus tenant namespaces to maintain namespaces and off-board tenants.
 
 .About this task
-A tenant has one global namespace, so a namespace and a tenant instance map one to one. 
+A tenant has one global namespace, so a namespace and tenant instances map one to one. 
 
 .Before you begin
 
