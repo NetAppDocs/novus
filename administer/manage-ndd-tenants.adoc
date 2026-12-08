@@ -4,7 +4,7 @@ permalink: administer/manage-ndd-tenants.html
 keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete
 summary: "Use Novus Deploy Manager to provision a Novus Data Director deployment for a tenant, view tenant deployments and their data server nodes, and delete a deployment."
 ---
-= Manage tenants in Novus Deploy Manager
+= Manage Novus tenants
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/
