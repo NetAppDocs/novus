@@ -67,7 +67,7 @@ ndd-admin upgrade apply \
 ----
 +
 * `packages-dir` refers to the directory containing the target build's bundle RPMs and w6-matrix.tsv file.
-* `rollback-packages-dir` refers to the directory containing the currently installed build's RPMs (imported as rollback material). If the current release is already in the heads' release store (/var/lib/pmds-releases/), point there. If not available, the currently installed packages on the heads serve as the rollback set.
+* `rollback-packages-dir` refers to the directory containing the currently installed build's RPMs (imported as rollback material). If the current release is already in the head's release store (/var/lib/pmds-releases/), point there. If not available, the currently installed packages on the heads serve as the rollback set.
 * `yes` is required to confirm the operation.
 +
 The command runs serially. Each host shows gate checks, phase transitions, and a completion message. 
