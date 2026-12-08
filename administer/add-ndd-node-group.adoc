@@ -14,8 +14,7 @@ Add a node group of Novus Data Director (NDD) nodes to an existing Novus cluster
 
 .Before you begin
 
-* The end-to-end validation run is complete.
-* Passwordless `sudo` works from an existing NDD node to the new host.
+Passwordless `sudo` works from an existing NDD node to the new host.
 
 .Steps
 
