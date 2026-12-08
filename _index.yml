@@ -12,6 +12,8 @@ indexpage:
           url: /get-started/novus-architecture.html
         - title: Requirements
           url: /get-started/requirements.html
+        - title: Install AFF A90 for NetApp Novus
+          url: /install-a90-novus/install-overview.html
     - title: Get more information
       links: 
         - title: FAQ for Novus systems
