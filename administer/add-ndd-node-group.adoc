@@ -18,6 +18,7 @@ Add a node group of Novus Data Director (NDD) nodes to an existing Novus cluster
 * Passwordless `sudo` works from an existing NDD node to the new host.
 
 .Steps
+
 . Verify that the cluster is healthy:
 +
 [source,cli]
@@ -30,7 +31,8 @@ ndd-admin namespace mds-admin --namespace <namespace> -- doctor
 ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
 ----
 
-.Add the new host to the site configuration:
+. Add the new host to the site configuration:
+
 .. Append the host to the hosts list.
 .. Append the host to the network domain attachments of the namespace.
 .. Append the host to the data hosts of the metadata store, in multiples of the replica count.
