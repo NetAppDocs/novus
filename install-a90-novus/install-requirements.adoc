@@ -1,0 +1,46 @@
+---
+sidebar: sidebar
+permalink: install-a90-novus/install-requirements.html
+keywords: aff a90 for netapp novus, novus, install, setup, cautions
+summary: "Review the equipment, tools, and lifting precautions needed to install an AFF A90 for NetApp Novus storage system."
+---
+= Installation requirements for the AFF A90 for NetApp Novus storage system
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+Before you install your AFF A90 for NetApp Novus storage system, review the equipment you need and the precautions for safely lifting the system and its storage shelves.
+
+== Equipment needed for install
+To install your storage system, you need the following equipment and tools. 
+
+For the supported hardware components and the network information you need, see link:a90-novus-cable-overview.html[Supported configurations for your AFF A90 for NetApp Novus storage system] and link:install-network-reqs.html[Network requirements for your AFF A90 for NetApp Novus storage system].
+
+** Access to a web browser to configure your storage system
+** Electrostatic discharge (ESD) strap 
+** Flashlight
+** Laptop or console with a USB/serial connection
+** Phillips #2 screwdriver 
+
+== Lifting precautions 
+Storage systems are heavy. Exercise caution when lifting and moving them.
+
+=== Storage system weight
+Take the necessary precautions when moving or lifting your storage system.
+
+The storage system can weigh up to 170.4 lbs (77.3 kg), depending on the installed drives and I/O modules. To lift the storage system, use four people or a hydraulic lift.
+
+image::../media/drw_a70-90_weight_icon_ieops-1730.svg[AFF A90 for NetApp Novus weight caution icon]
+
+=== Storage shelf weight
+Take the necessary precautions when moving or lifting your shelf.
+
+An NS224 shelf can weigh up to 66.78 lbs (30.29 kg). To lift the shelf, use two people or a hydraulic lift. Keep all components in the shelf (both front and rear) to prevent unbalancing the shelf weight.
+
+image::../media/drw_ns224_lifting_weight_2_ieops-2960.svg[NS224 NSM100 lifting caution]
+
+.Related information
+*  https://library.netapp.com/ecm/ecm_download_file/ECMP12475945[Safety information and regulatory notices^]
+
+.What's next?
+After you've reviewed the hardware requirements, you link:install-prepare.html[prepare to install your AFF A90 for NetApp Novus storage system].

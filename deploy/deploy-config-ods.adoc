@@ -1,0 +1,118 @@
+---
+sidebar: sidebar
+permalink: deploy/deploy-config-ods.html
+keywords: novus, deploy manager, ontap data servers, deploy cluster, cluster configuration, aggregates, tenants, svm
+summary: "You use Novus Deploy Manager to configure and deploy an AFF A90 for Novus HA pair as a two-node ONTAP cluster, including the aggregates, network, and tenant storage. You need to configure at least one ONTAP cluster before you deploy the Novus Data Director (NDD) servers, because the volumes you create are needed for the NDD deployment."
+---
+
+= Configure an AFF A90 for Novus ONTAP data server cluster
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+You use Novus Deploy Manager to configure and deploy an AFF A90 for Novus HA pair as a two-node ONTAP cluster, including the aggregates, network, and tenant storage. You need to configure at least one ONTAP cluster before you deploy the Novus Data Director (NDD) servers, because the volumes you create are needed for the NDD deployment.
+
+.About this task
+
+You configure one HA pair as a single ONTAP cluster. To configure more than one cluster, complete the steps for each HA pair. Deploy Manager completes the following tasks for each AFF A90 for Novus cluster:
+
+* Creates the HA pair as a two-node cluster
+* Applies the required boot arguments
+* Creates the data aggregates and RAID groups
+* Configures the network ports, VLANs, IPspaces, and broadcast domains
+* Creates a storage VM for each tenant and configures the NFS service
+* If you enable encryption, installs the certificates and enables external key management for each storage VM
+* Creates the data network interfaces, export policies, and static routes
+* Creates the FlexVol volumes and brings them online
+
+Deploy Manager validates your input before it makes any system changes. If you stop and start the deployment again after correcting an issue, the steps that already completed are shown as completed.
+
+.Before you begin
+
+Make sure that you have completed the preparation in xref:./learn-deploy.adoc[Learn about deploying Novus] for the AFF A90 for Novus hardware, network, and site information. In addition, you'll need the following:
+
+* Deploy Manager installed and running. See xref:./deploy-install.adoc[Install and start Novus Deploy Manager].
+* The Deploy Manager address and the credentials of a user who can sign in.
+* A cluster name that isn't already used in Deploy Manager. A duplicate cluster name is rejected.
+* The details for each section of the cluster window: cluster details, node details, credentials, aggregate details, encryption, and tenants.
+* If you plan to enable encryption, the SVM client certificate, the key management interoperability protocol (KMIP) server CA certificate, and the list of key servers for each tenant.
+
+.Steps
+
+. In a browser, navigate to the Deploy Manager and sign in:
++
+`\https://<FQDN_OR_IPADDR>:5011`
+
+. In the left navigation pane, select *ONTAP Data Servers*.
+
+. On the right side of the page, select *Deploy Cluster*.
+
+. Set the number of clusters to configure for your environment.
++
+A new cluster appears in the list.
+
+. Next to the new cluster name, select *Add details*.
++
+A popup window opens with the several drop-down configuration sections.
+
+. Complete each section with the information that you've already prepared and gathered:
++
+[cols="1,3" options="header"]
+|===
+| Section
+| What you provide
+
+| Cluster details
+| The cluster name, the cluster management IP address, netmask, and gateway, the DNS domain and servers, the NTP servers, the data network netmask and gateway, and the path to the ONTAP license file on the deployment host.
+
+| Node details
+| The management IP address and hardware serial number of each node. Deploy Manager uses the serial numbers to identify the nodes in the HA pair.
+
+| Credentials
+| The ONTAP administrator account, which must be `admin` for a new cluster, and the password. The password must be at least eight characters.
+
+| Aggregate details
+| The settings for the data aggregate on each node.
+
+| Encryption
+| Whether to enable volume encryption. If you enable it, provide the certificates and key servers.
+
+| Tenants
+| For each tenant, the tenant name, storage VM name, read and write throughput, capacity, data ports, and data network IP addresses.
+|===
++
+Wait for each address check to show a green check mark before you continue. A green check mark confirms that the address is available.
+
+. If your configuration requires it, select the option to discover the data ports and review the ports that Deploy Manager finds.
+
+. Optional: Select *Validate network* to check the network settings for a new HA pair before you deploy.
+
+. Select *Add cluster*.
++
+The cluster is added to the list and its status shows that it is ready to review.
+
+. Review the cluster details.
++
+To change a value, select *Edit details*. You can edit the details only while the deployment hasn't started and isn't running.
+
+. Optionally select *Dry run* to validate the deployment without changing the system.
++
+Correct any errors that Deploy Manager reports before you continue.
+
+. Select *Deploy cluster*.
+
+. Monitor the progress in the deployment window.
++
+The window lists each step as it runs. Deploy Manager first validates the deployment, then creates the cluster, sets the boot arguments, prepares the network ports, creates the management interface and default route, configures DNS, NTP, and licenses, creates the aggregates, and provisions each tenant.
++
+Deploy Manager restarts each node one at a time to apply the boot arguments. This is expected and the deployment continues automatically.
+
+. When the deployment finishes, verify the result.
++
+On success, the deployment window closes automatically and the cluster appears in the inventory table on the *ONTAP Data Servers* page with the status *Ready*.
++
+If the deployment fails, the status is *Failed* and the progress window shows the step that failed. Correct the cause, and then run the deployment again. The steps that already completed aren't repeated.
+
+.What's next
+
+After all ONTAP clusters display the status *Ready*, you can deploy the NDD servers. Deploy Manager doesn't configure AutoSupport for nightly and weekly transfers to NetApp. You should configure AutoSupport separately after the deployment is completed.

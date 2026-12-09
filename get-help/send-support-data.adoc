@@ -1,0 +1,96 @@
+---
+sidebar: sidebar
+permalink: get-help/send-support-data.html
+keywords: novus, support, autosupport, support bundle, ndd, case, netapp support
+summary: "Send AutoSupport data and Novus Data Director support bundles to NetApp Support so that Customer Support can open and work a case for your Novus system."
+---
+= Send support data to NetApp Support for a Novus system
+:hardbreaks:
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+Send AutoSupport data and Novus Data Director (NDD) support bundles to NetApp Support so that Customer Support can open and work a case for your Novus system.
+
+.Before you begin
+You have reported the problem and asked Customer Support to open a case.
+
+== Send an AutoSupport message from an AFF A90 for NetApp Novus system
+
+An AutoSupport message sends the log package from every node of the AFF A90 for NetApp Novus system to NetApp Support. 
+
+.Before you begin
+
+* AutoSupport is enabled. It's enabled by default.
+* The cluster can reach NetApp Support.
+* You can send the message from NetApp Console local or from the ONTAP command line. If you are using NetApp Console local, you should be signed in on the AFF A90 for NetApp Novus system as the cluster administrator.
+
+[role="tabbed-block"]
+====
+.NetApp Console
+--
+Use NetApp Console local to send the AutoSupport message.
+
+.Steps
+. Select *Cluster* > *Settings*.
+. Next to *AutoSupport*, select *Generate and send*.
+. Enter a subject.
+. Select *Send*.
+. Confirm that the AutoSupport history shows the status `sent-successful`.
+--
+.CLI
+--
+Use the ONTAP CLI to send the AutoSupport message.
+
+.Steps
+. Send the message:
++
+[source,cli]
+----
+system node autosupport invoke -node * -type all -message "<message-subject>"
+----
+
+. Confirm that the AutoSupport history shows the status `sent-successful`:
++
+[source,cli]
+----
+system node autosupport history show -node *
+----
+--
+====
+
+.Result
+AutoSupport sends a message from every node, and the history shows the status `sent-successful`. A failed delivery shows a different status. A test message isn't the full log package.
+
+== Collect an NDD support bundle
+
+An NDD support bundle gives NetApp Support the diagnostic data of your Novus Data Director deployment. Tag the bundle with the case number so that it's associated with your case.
+
+.Steps
+. Collect the bundle for your case:
++
+[source,cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <case-number>
+----
++
+The command writes the bundle and tags it with the case number.
+
+. Optionally, upload the bundle to NetApp by adding the `--send` option to the command:
++
+[source,cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <N> --send
+----
+
+. Optionally, collect a general bundle for one namespace or for all namespaces:
++
+[source,cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace>
+----
++
+To collect the bundle for all namespaces, use the `--all` option instead of the `--namespace` option. To limit the bundle to one host, add the `--host <host-address>` option.
+
+.Result
+The command writes the bundle. If you used the `--asup` and `--case-number` options, the bundle is tagged with the case number. If you used the `--send` option, the bundle is uploaded to NetApp.

@@ -1,0 +1,83 @@
+---
+permalink: install-a90-novus/install-hardware.html
+sidebar: sidebar
+keywords: aff a90 for netapp novus, novus, install hardware, cabinet, rack, front-end switches, 100G, 400G
+summary: "Install the two front-end switches, then install the rail kits and install and secure the AFF A90 for NetApp Novus storage system and any NS224 storage shelves in a cabinet or rack."
+---
+= Install the front-end switches and AFF A90 for NetApp Novus hardware in a cabinet or rack
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+After you prepare to install your AFF A90 for NetApp Novus storage system, install the two front-end switches and the hardware for the system. First, install the front-end switches. Then install the rail kits, and install and secure your platform and any NS224 storage shelves in a cabinet or rack.
+
+The AFF A90 for NetApp Novus storage system supports any compatible 100G/400G front-end switches. The steps for the front-end switches are generic. For model-specific details, see the documentation from your switch vendor.
+
+CAUTION: Always wear a grounded wrist strap connected to a verified ground point during installation and maintenance procedures. Failure to follow proper ESD precautions can cause permanent damage to controllers, storage shelves, and network switches.
+
+NOTE: The AFF A90 for NetApp Novus storage system supports only switchless HA and cluster connections. You do not install cluster or HA switches. Data traffic on the high-performance storage (HPS) network requires two front-end switches, and each controller connects to both of them. You install the two front-end switches only once. Repeat the storage system and shelf installation for each HA pair.
+
+.Before you begin
+
+* Make sure that you have two compatible 100G/400G front-end switches that support RoCEv2. See the https://hwu.netapp.com[Hardware Universe^] for compatibility information.
+
+* Make sure you have the instructions packaged with the rail kits for the front-end switches, the storage system, and the storage shelves.
+
+* Make sure that you have the following components for the front-end switches:
+
+** The rail kit that is supplied by your switch vendor to install each switch in a NetApp cabinet.
+** For each switch, eight 10-32 or 12-24 screws and clip nuts to mount the brackets and slider rails to the front and rear cabinet posts.
+** Two power jumper cords for each switch. Jumper cords are not included with the pass-through panel kit. Contact NetApp to order the right jumper cables if they are not shipped with your switches.
+** If your switches require a pass-through panel kit, the kit that is available from NetApp (part number X8784-R6). The kit contains one pass-through blanking panel, four 10-32 x .75 screws, and four 10-32 clip nuts.
+
+* Be aware of the safety concerns associated with the weight of the front-end switches, the storage system, and the storage shelves.
+
+* Understand that the airflow through the storage system enters from the front where the bezel is installed and exhausts out the rear where the ports are located.
+
+* Make sure that the cabinet or rack is a standard 19-inch, four-post cabinet or rack. A two-post mounting option is not available.
+
+.Steps
+. If the two front-end switches are not yet installed, install them in the cabinet or rack. For model-specific instructions, see the hardware installation guide from your switch vendor.
+
+.. Determine the vertical location of the two switches in the cabinet or rack. Mount the switches in locations that provide efficient access to the controllers and shelves, such as the middle rows.
+
+.. If your switches require a pass-through panel kit, install the pass-through blanking panel:
+
+... Install two clip nuts on each side in the appropriate square holes for the front cabinet rails.
+... Center the panel vertically to prevent intrusion into adjacent rack space, and then tighten the screws.
+... Thread the female connectors of both jumper cords from the rear of the panel through the brush assembly.
+
+.. Install the rack-mount brackets and slider rails for each switch, using the rail kit and instructions from your switch vendor. Use screws with the matching thread type, and tighten them with your fingers first.
+
+.. Install each switch in the cabinet or rack. This step requires two people: one person to support the switch from the front and another to guide the switch into the rear slider rails.
++
+NOTE: If the airflow for your switches is configured for port-side intake, install the switches with the network ports facing the front of the cabinet and the exhaust fans facing the rear. In this configuration, use cables that are long enough to run from the network ports in the front of the cabinet to the storage ports in the rear of the cabinet.
+
+.. Fully tighten the rear screws, and then fully tighten the front screws to the cabinet posts.
+
+.. Connect the jumper cords to the power inlets of each switch, and then connect the other end of each cord to the closest available PDU outlet. To maintain redundancy, connect the two cords of each switch to different PDUs.
+
+.. Connect the management port on each switch to a management switch (if ordered) or directly to your management network. If you installed a pass-through panel, route each management cable through the panel.
+
+. If you connect the storage shelves through storage switches, install the two storage switches in the cabinet or rack near the storage shelves, using the instructions from your switch vendor. Connect the power and management cables in the same way as for the front-end switches.
+
+. Install the rail kits for your storage system and for each NS224 storage shelf, using the instructions included with the kits.
+
+. Install and secure your storage system in the cabinet or rack:
+
+.. Position the storage system onto the rails in the middle of the cabinet or rack, and then support the storage system from the bottom and slide it into place.
+
+.. Make sure that the guiding pins of the cabinet or rack are securely in the chassis guide slots.
+
+.. Secure the storage system to the cabinet or rack using the included mounting screws.
+
+. If your configuration includes NS224 storage shelves, slide each shelf onto the installed rails, and then secure the shelf to the cabinet or rack using the mounting screws included with the rail kit.
+
+. Attach the bezel to the front of the storage system.
+
+. Attach the cable management devices to the rear of the storage system.
++
+image::../media/drw_affa1k_install_cable_mgmt_ieops-1697.svg[Install cable management device]
+
+.What's next?
+After you’ve installed the front-end switches and the hardware for your AFF A90 for NetApp Novus system, you link:a90-novus-cable-overview.html[review the supported cabling configuration for your AFF A90 for NetApp Novus storage system].

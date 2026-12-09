@@ -1,0 +1,82 @@
+---
+sidebar: sidebar
+permalink: deploy/deploy-install.html
+keywords: novus, deploy manager, install, installation, install.sh, deployment host, systemctl, port 5011, port 5012
+summary: "You install Novus Deploy Manager on a Linux deployment host by extracting the package and running the installer. After verifying the service is running, you can sign in at the browser interface to begin your Novus deployment."
+---
+
+= Install and start Novus Deploy Manager
+:icons: font
+:imagesdir: ../media/
+
+[.lead]
+You install Novus Deploy Manager on a Linux deployment host by extracting the package and running the installer. After verifying the service is running, you can sign in at the browser interface to begin your Novus deployment.
+
+.Before you begin
+
+Make sure your deployment environment meets the requirements described in link:../get-started/requirements.html[Novus requirements] as well as xref:./learn-deploy.adoc[Learn about deploying Novus], including the requirement to have Docker installed. In addition, you'll need the following:
+
+* A user account with root access or `sudo` privileges on the deployment host
+* The host name or IP address that browsers will use to connect to Deploy Manager
+* A network path that allows the workstation running your browser to reach TCP ports 5011 and 5012 on the deployment host
+* A supported web browser
+
+.Steps
+
+. Download the desired release of the *NetApp Novus* package at `\https://mysupport.netapp.com/` and make sure to verify the checksum before continuing.
+
+. Sign in to the deployment host as `root` or as a user with `sudo` privileges.
+
+. Extract the Deploy Manager package:
++
+`tar xzf NetApp_Novus_Deploy_Automation_1.0.0_linux_x64.tar.gz`
+
+. Change to the extracted directory:
++
+`cd NetApp_Novus_Deploy_Automation_1.0.0_linux_x64`
+
+. Run the installer:
++
+`sudo ./install.sh`
++
+The installer prompts for the host name or IP address that browsers use to connect to Deploy Manager. It creates a self-signed certificate, installs Deploy Manager in `/opt/netapp/novus-deploy-automation`, and starts the `netapp-novus-deploy-automation` service.
++
+To install without prompts, set the host name on the command line:
++
+`sudo NOVUS_HOSTNAME=<host_name_or_ip> INSTALL_NON_INTERACTIVE=1 ./install.sh`
+
+. Verify that the service is running:
++
+`sudo systemctl status netapp-novus-deploy-automation`
++
+The status should be `active (running)`.
+
+. Verify that the REST API responds:
++
+`curl -sk \https://localhost:5012/health`
++
+The response should be a JSON object indicating the health status of the service:
++
+`{"ok":true,"service":"novus-deploy-automation"}`
+
+. Verify that the browser interface responds:
++
+`curl -sk -o /dev/null -w '%{http_code}\n' \https://localhost:5011/`
++
+The command should return `200`.
+
+. In a browser, navigate to the Deploy Manager address:
++
+`\https://<host_name_or_ip>:5011`
++
+*Example*
++
+`\https://deploy01.example.com:5011`
++
+Your browser displays a certificate warning because Deploy Manager uses a self-signed certificate until you install your own; accept the warning to continue.
+
+. Sign in with the user name `admin` and the password `admin`, and then change the password when prompted.
+
+.What's next
+
+After you sign in, you can use Deploy Manager to deploy your AFF A90 for Novus clusters. When the ONTAP deployment finishes successfully, you can deploy the NDD servers.

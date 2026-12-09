@@ -12,12 +12,20 @@ indexpage:
           url: /get-started/novus-architecture.html
         - title: Requirements
           url: /get-started/requirements.html
-    - title: Use the Novus Data Director
+        - title: Install AFF A90 for NetApp Novus
+          url: /install-a90-novus/install-overview.html
+        - title: Deploy Novus
+          url: /deploy/learn-deploy.html          
+    - title: Administer and monitor
       links: 
-        - title: Learn about using the NDD
-          url: /use-ndd/learn-use-ndd.html
-        - title: Assess NDD health
-          url: /use-ndd/task-check-health.html
+        - title: Provision an NDD deployment
+          url: /use/provision-ndd-deployment.html
+        - title: Create a global namespace
+          url: /use/create-tenant-global-namespace.html  
+        - title: Monitor tenant namespaces
+          url: /administer/monitor-tenant-namespaces.html  
+        - title: Upgrade the NDD software
+          url: /administer/upgrade-ndd.html                          
     - title: Get more information
       links: 
         - title: FAQ for Novus systems

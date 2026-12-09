@@ -1,0 +1,11 @@
+section: use
+title: Use Novus
+entries: 
+  - title: Provision an NDD deployment for a Novus tenant
+    url: /use/provision-ndd-deployment.html  
+  - title: Create a global namespace for a tenant
+    url: /use/create-tenant-global-namespace.html
+  - title: Set the capacity for a tenant namespace
+    url: /use/set-tenant-capacity.html
+  - title: Set the QoS for a tenant namespace
+    url: /use/set-tenant-qos.html

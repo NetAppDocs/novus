@@ -1,0 +1,23 @@
+section: administer
+title: Administer
+entries: 
+  - title: Manage and monitor tenants
+    entries:               
+    - title: Manage tenant namespaces
+      url: /administer/manage-tenant-namespaces.html
+    - title: Monitor tenant namespaces
+      url: /administer/monitor-tenant-namespaces.html   
+    - title: View Novus tenant deployments and their data server nodes
+      url: /administer/view-tenant-deployments.html       
+  - title: Add a Novus Data Director node group
+    url: /administer/add-ndd-node-group.html
+  - title: View and remove Novus Data Director nodes
+    url: /administer/manage-ndd-nodes.html         
+  - title: Manage AFF A90 for NetApp Novus systems
+    url: /administer/manage-a90-systems.html     
+  - title: Upgrade
+    entries:
+    - title: Upgrade ONTAP software
+      url: /administer/upgrade-ontap.html
+    - title: Upgrade NDD software
+      url: /administer/upgrade-ndd.html        
