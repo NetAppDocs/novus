@@ -151,7 +151,7 @@ ndd-admin namespace destroy --config site.py --namespace <namespace> --yes
 If this is the last namespace in the metadata store, add the `--destroy-metadata-store` option to the command.
 +
 The command completes and displays the following message:
-
++
 ----
 Destroyed namespace <namespace>
 ----
