@@ -10,16 +10,17 @@ summary: "Set the read and write throughput for a tenant namespace when you add 
 :imagesdir: ../media/
 
 [.lead]
-To guarantee performance for each tenant, set the read and write throughput, which is the quality of service (QoS), for the tenant's namespace when you add the tenant.
+If you need to guarantee performance for an existing tenant, set the read and write throughput, which is the quality of service (QoS), for the tenant's namespace.
 
 .About this task
 One tenant is one namespace. The QoS settings for the namespace are the *Read throughput* and *Write throughput* values in *Tenant details*. 
 
 Novus Deploy Manager sets a shared QoS ceiling on the SVM of the tenant and a QoS floor on each FlexVol volume. 
 
-A node can take up to 50 GB/s of read throughput and 15 GB/s of write throughput. For example, if you select both nodes, the cluster shows 100 GBps of read throughput and 30 GBps of write throughput.
+A node can take up to 50 GB/s of read throughput and 15 GB/s of write throughput. For example, if you select both nodes, the cluster shows 100 GB/s of read throughput and 30 GBps of write throughput.
 
 .Steps
+. Open Novus Deploy Manager.
 . On the *Configure* page, under *Tenants*, select *Add details*.
 +
 Select *Add tenant* first if the namespace is for a new tenant.

@@ -23,7 +23,7 @@ Each tenant namespace is isolated from the namespaces of other tenants. A tenant
 .Steps
 . Open Novus Data Director in Deploy Manager.
 . Select *Provision Novus Data Director*.
-. On the *Configure* page, open the tenant and select an available tenant, or create a new one.
+. On the *Configure* page, select an available tenant, or select *Add tenant* to create a new one.
 +
 Provide the tenant or namespace ID, the throughput, and the ONTAP data server node mapping. The tenant name must be unique on the cluster. 
 . Enter the file count.

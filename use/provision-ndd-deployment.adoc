@@ -18,7 +18,7 @@ Provisioning an NDD deployment reserves AFF A90 for NetApp Novus nodes for the t
 
 * You're signed in to Novus Deploy Manager.
 * At least one AFF A90 for NetApp Novus deployment has finished successfully. See link:../administer/manage-a90-systems.html[Manage AFF A90 for NetApp Novus systems].
-* You must have enough free nodes remain for the throughput that you need. A node that's assigned to another tenant can't be used.
+* You must have enough free NDD nodes remaining for the throughput that you need. A node that's assigned to another tenant can't be used.
 * The three NDD hosts, one primary and two replicas, must be reachable by SSH from the console server.
 * The NDD package must be available to install on the hosts.
 
