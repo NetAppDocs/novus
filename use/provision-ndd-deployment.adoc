@@ -2,9 +2,9 @@
 sidebar: sidebar
 permalink: use/provision-ndd-deployment.html
 keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete, provision
-summary: "Provision a Novus Data Director (NDD) deployment and dedicate AFF A90 for NetApp Novus nodes to a tenant so that the tenant gets the throughput it needs."
+summary: "Provision a Novus Data Director deployment for a tenant, reserve AFF A90 nodes for the required throughput, and delete the deployment when you no longer need it."
 ---
-= Provision an NDD deployment for a tenant
+= Provision a Novus Data Director deployment for a tenant
 :hardbreaks:
 :icons: font
 :imagesdir: ../media/

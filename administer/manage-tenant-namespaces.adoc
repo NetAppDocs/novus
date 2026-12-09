@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: administer/manage-tenant-namespaces.html
 keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete
-summary: "Use ndd-admin to list tenants and namespaces, monitor tenant namespace usage, health, and performance, update a tenant namespace, and delete a tenant namespace."
+summary: "Pause, resume, back up, and rotate keys for a Novus tenant namespace, and delete a tenant namespace with ndd-admin."
 ---
 = Manage Novus tenant namespaces
 :hardbreaks:
@@ -100,10 +100,16 @@ ndd-admin metadata-store rotate-key --config site.py --metadata-store <metadata-
 
 == Delete a tenant namespace
 
-Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. You can use it to off-board a tenant, reclaim capacity, or recover from a failure.
+Deleting a namespace removes the tenant instance, which includes its daemon, schema, and configuration. Other tenants aren't affected. Delete a namespace to off-board a tenant, reclaim capacity, or recover from a failure. After you delete the namespace, you can optionally delete the tenant to remove the metadata store.
 
 [CAUTION]
-Deleting a namespace is destructive. Deleting a whole tenant also requires manual cleanup of the AFF A90 for NetApp Novus systems and ONTAP.
+Deleting a namespace is destructive. 
+
+.Before you begin
+If you plan to delete the tenant, you should have the following:
+
+* The site configuration file and root SSH access to the NDD admin host.
+* ONTAP administrator access to the ONTAP data servers that back the tenant.
 
 .Steps
 
@@ -119,14 +125,16 @@ ndd-admin namespace mds-admin --namespace <namespace> -- doctor
 ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
 ----
 
-. Confirm the data servers:
+. List the data servers that the namespace uses:
 +
 [source,cli]
 ----
 ndd-admin namespace mds-admin --namespace <namespace> -- ds list
 ----
++
+Each entry is an ONTAP data server, shown as a LIF and a junction path. Note the data servers and the metadata store, because you need them later. Run this command before you destroy the namespace, because the list isn't available afterward.
 
-. Stop the namespace and keep its data. 
+. Stop the namespace and keep its data: 
 +
 [source,cli]
 ----
@@ -141,13 +149,33 @@ ndd-admin namespace destroy --config site.py --namespace <namespace> --yes
 ----
 +
 If this is the last namespace in the metadata store, add the `--destroy-metadata-store` option to the command.
-
-.Result
++
 The command completes and displays the following message:
 
 ----
 Destroyed namespace <namespace>
 ----
 
+. Optionally delete the tenant:
+
+.. On each ONTAP data server that you noted in the first step, delete the volumes that backed the tenant:
++
+[source,cli]
+----
+volume offline -vserver <svm_name> -volume <volume_name>
+----
++
+[source,cli]
+----
+volume delete -vserver <svm_name> -volume <volume_name>
+----
+
+.. Delete the storage VM that backed the tenant:
++
+[source,cli]
+----
+vserver delete -vserver <svm_name>
+----
+
 .What's next
-If you used the `--destroy-metadata-store` option and you want to reuse the name, wipe the volume through Tenancy first.
+If you used the `--destroy-metadata-store` option and you want to reuse the tenant name, use the Tenancy service to erase the metadata-store volume of the deleted namespace before recreating a namespace with the same name as the one you deleted.

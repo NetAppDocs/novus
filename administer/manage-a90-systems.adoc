@@ -53,7 +53,7 @@ Each cluster name must be unique.
 . Select *Node details*, and then enter the node management IP and serial number for both nodes.
 . Select *Credentials*, and then enter your ONTAP admin username and password.
 . Select *Aggregate details*, and then enter the aggregate for each node and the RAID type.
-. If you want to configure an encryption key manager, select *Encryption*, and then select to use the Onboard Key Manager (OKM) or an external key manager (KIMP).
+. If you want to configure an encryption key manager, select *Encryption*, and then select the Onboard Key Manager (OKM) or an external key manager (KIMP).
 . Select *Tenant*, and then enter the required tenant information.
 . Select *Add cluster*.
 . Select *Validate network*, and then complete *Review and deploy*.
@@ -70,7 +70,7 @@ Removing a system deletes its row from Novus Deploy Manager. The system itself r
 Delete removes the row from Novus Deploy Manager only. It doesn't remove the HA pair from the Novus cluster.
 
 .Before you begin
-Make sure that no Novus Data Director uses the system. Novus Deploy Manager refuses to delete a system that a Novus Data Director deployment still uses.
+Confirm that no Novus Data Director uses the system. Novus Deploy Manager refuses to delete a system that a Novus Data Director deployment still uses.
 
 .Steps
 . Open *ONTAP Data Servers*.

@@ -81,10 +81,10 @@ ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
 
 === Remove a healthy NDD node permanently
 
-Before removing a healthy node, you should transfer its metadata-serving responsibilities to another node a healthy node, so the namespace keeps serving.
+Before removing a healthy node, you should transfer its metadata-serving responsibilities to another healthy node, so the namespace keeps serving.
 
 [CAUTION]
-You cannot transfer the metadata-serving responsibilities of an NDD node that owns the namespace root.  There's no supported graceful decommission for that node. Move the ownership of the root first, or plan an outage.
+You cannot transfer the metadata-serving responsibilities of an NDD node that owns the namespace root. Move the ownership of the root first, or plan an outage.
 
 .Steps
 . Move the subtrees off the node:
@@ -132,7 +132,7 @@ ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
 When a node becomes unhealthy and loses its metadata service heartbeat, it also loses its ability to transfer its metadata-serving responsibilities to another node. When this happens, you must use another operational node to remove the unhealthy, nonresponsive node from the cluster.
 
 .Steps
-. Confirm that a operational node still answers. Replace `<operational-host>` with the address of the operational node before you run the command:
+. Confirm that an operational node still answers. Replace `<operational-host>` with the address of the operational node before you run the command:
 +
 [source,cli]
 ----
@@ -148,7 +148,7 @@ ndd-admin namespace mds-admin --namespace <namespace> --host <operational-host> 
 
 === Remove an NDD node in an emergency
 
-It is best practice to transfer a node’s metadata-servicing responsibilities to another operational node, before removing the node from the cluster. You should remove a node without first transferring its metadata-serving responsibilities in an emergency only.
+It is best practice to transfer a node’s metadata-serving responsibilities to another operational node before you remove the node from the cluster. Remove a node without first transferring its metadata-serving responsibilities only in an emergency.
 
 .Steps
 . Remove the node from an operational node. Replace `<operational-host>` and `<mds_id>` with the address of the operational node and the ID of the node to remove before you run the command:

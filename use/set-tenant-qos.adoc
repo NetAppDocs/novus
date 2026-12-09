@@ -17,7 +17,7 @@ One tenant is one namespace. The QoS settings for the namespace are the *Read th
 
 Novus Deploy Manager sets a shared QoS ceiling on the SVM of the tenant and a QoS floor on each FlexVol volume. 
 
-A node can take up to 50 GB/s of read throughput and 15 GB/s of write throughput. For example, if you select both nodes, the cluster shows 100 GB/s of read throughput and 30 GBps of write throughput.
+A node can take up to 50 GB/s of read throughput and 15 GB/s of write throughput. For example, if you select both nodes, the cluster shows 100 GB/s of read throughput and 30 GB/s of write throughput.
 
 .Steps
 . Open Novus Deploy Manager.

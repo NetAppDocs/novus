@@ -10,7 +10,7 @@ summary: "Set the capacity for a tenant namespace when you add the tenant in Dep
 :imagesdir: ../media/
 
 [.lead]
-If you need to control how much storage an existing tenant can consume, you can set the capacity for the tenant's namespace.
+Set the capacity for a tenant's namespace to control how much storage the tenant can consume.
 
 .About this task
 One tenant is one namespace. The capacity that you enter applies to the whole namespace of the tenant. 

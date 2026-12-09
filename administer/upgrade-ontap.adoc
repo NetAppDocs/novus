@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: administer/upgrade-ontap.html
 keywords: novus, upgrade, update, ndu, ontap, software, automatic, automated, nondisruptively, non-disuptive, cluster
-summary: "When you perform an automated nondisruptive upgrade (ANDU), ONTAP automatically installs the target ONTAP image on each node, validates that the cluster can be upgraded successfully, and then executes the upgrade. "
+summary: "Download the ONTAP image, optionally pre-stage firmware, reboot the SP or BMC, and run an automated nondisruptive upgrade (ANDU) on AFF A90 for Novus systems."
 ---
 
 = Upgrade ONTAP software on Novus systems
@@ -25,7 +25,7 @@ AFF A90 for Novus systems require specific ONTAP software images that are provid
 
 == Step 1: Download the ONTAP software image
 
-Before you upgrade ONTAP on your AFF A90 for Novus system, download the ONTAP software image to an HTTPs, HTTP or FTP server on your network, or to a local folder. If you download the image to an HTTPS server, the server's CA certificate must be installed on the local system.
+Before you upgrade ONTAP on your AFF A90 for Novus system, download the ONTAP software image to an HTTPS, HTTP, or FTP server on your network, or to a local folder. If you download the image to an HTTPS server, the server's CA certificate must be installed on the local system.
 
 .About this task
 
@@ -33,7 +33,7 @@ If you are upgrading an AFF A90 for Novus system with data-at-rest encryption, y
 
 .Steps
 
-. Locate the latest Netapp Novus software in the link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab[Software Downloads^] area of the NetApp Support Site.
+. Locate the latest NetApp Novus software in the link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab[Software Downloads^] area of the NetApp Support Site.
 
 . Copy the ONTAP software image to the appropriate location.
 
@@ -86,7 +86,7 @@ The pre-staged firmware version should be higher than the version bundled in you
 
 To prepare for a smooth update, you should reboot the SP or BMC before the upgrade begins. Only reboot one SP or BMC at a time. Wait for the rebooted SP or BMC to completely recycle before rebooting the next.
 
-Use the ONTAP, SP or BMC CLI to reboot.
+Use the ONTAP, SP, or BMC CLI to reboot.
 
 [role="tabbed-block"]
 ====
@@ -186,7 +186,7 @@ If any errors or warnings are found during validation, they are displayed along 
 
 . Select *Next*, and then select *Update*
 +
-Validation is performed again. Any remaining errors or warnings are displayed along with a list of corrective actions.  Errors must be corrected before you can proceed with the upgrade.  If the validation is completed with warnings, you correct the warnings or choose *Update with warnings*.
+Validation is performed again. Any remaining errors or warnings are displayed along with a list of corrective actions.  Errors must be corrected before you can proceed with the upgrade.  If the validation is completed with warnings, you can correct the warnings or choose *Update with warnings*.
 
 . If your upgrade pauses because of an error, do the following:
 .. Select the error message to view the details and then correct it.
@@ -270,7 +270,7 @@ cluster image update -version <package_version_number> -estimate-only
 cluster image update -version <package_version_number>
 ----
 +
-After completing each takeover and giveback, the upgrade waits for 8 minutes to enable client applications to recover from the pause in I/O that occurs during the takeover and giveback. If your environment requires more or less time for client stabilization, you can use the `-stabilize-minutes` parameter to specify a different amount of stabilization time.
+After completing each takeover and giveback, the upgrade waits for eight minutes to enable client applications to recover from the pause in I/O that occurs during the takeover and giveback. If your environment requires more or less time for client stabilization, you can use the `-stabilize-minutes` parameter to specify a different amount of stabilization time.
 +
 ----
 cluster1::> cluster image update -version 9.20.1

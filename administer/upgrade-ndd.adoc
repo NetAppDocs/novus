@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: administer/upgrade-ndd.html
 keywords: novus, upgrade, update, ndd, data director, software
-summary: "There are additional resources you can access to help administer and support Novus as well as learn more about ONTAP and the related NetApp products and services."
+summary: "Upgrade Novus Data Director software with the NDD command line interface, using an orchestrated rolling upgrade that checks cluster health and upgrades one NDD at a time."
 ---
 = Upgrade Novus Data Director software
 :toclevels: 1
@@ -13,7 +13,7 @@ summary: "There are additional resources you can access to help administer and s
 :imagesdir: ../media/
 
 [.lead]
-Use the Novus Data Director (NDD) command line interface to upgrade the NDD software. The NDD software is upgraded with an orchestrated rolling upgrade, driven from a single administration host. The orchestrator plans the upgrade, checks cluster health, and then upgrades one NDD at a time. 
+Use the Novus Data Director (NDD) command line interface to upgrade the NDD software. You drive an orchestrated rolling upgrade from a single administration host. The orchestrator plans the upgrade, checks cluster health, and then upgrades one NDD at a time. 
 
 The metadata store keeps three synchronous replicas in each node group, so it stays online throughout. Clients connected to other NDDs continue without interruption. Clients connected to the NDD being upgraded pause briefly while they reconnect and reclaim their session state, and then resume. File placement does not change, so clients continue to read and write the same data servers after the upgrade. If a node fails to upgrade, the orchestrator rolls back the upgrade and does not continue to the next NDD.
 
@@ -35,7 +35,7 @@ ndd-admin upgrade plan \
   --packages-dir /root/build-<date>/rpmbundle
 ----
 +
-The following example shows the expected output containing the host order, namespace grouping, and version transition:
+The expected output shows the host order, namespace grouping, and version transition:
 +
 ----
 Rolling upgrade plan (apply <version>): 3 host(s), 6 head operation(s) across 2 namespace(s)

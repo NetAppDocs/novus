@@ -8,9 +8,7 @@ entries:
     - title: Monitor tenant namespaces
       url: /administer/monitor-tenant-namespaces.html   
     - title: View Novus tenant deployments and their data server nodes
-      url: /administer/view-tenant-deployments.html      
-    - title: Delete a Novus tenant
-      url: /administer/delete-tenant.html  
+      url: /administer/view-tenant-deployments.html       
   - title: Add a Novus Data Director node group
     url: /administer/add-ndd-node-group.html
   - title: View and remove Novus Data Director nodes
